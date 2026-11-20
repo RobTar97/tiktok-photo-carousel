@@ -40,20 +40,22 @@ node skills/tiktok-photo-carousel/scripts/selftest.js
 | Step | Asserts |
 |---|---|
 | Placeholder photos | drawn by the browser - no bundled test images |
-| Analysis | grids for photo-derived art |
+| Analysis | grids, `aspect`, `subjectBox`, `faceHint`, `bestBand`, `recommendedTemplates`, `suggestedGrade` |
 | Render | every template, preset and generator, 1080x1920, safe zones clear, `upload/` written |
 | Audit | contrast >= 3:1 everywhere after `--fix`, size floors held |
-| Studio | Keep / Change, a note, an inline edit with its highlight, Approve, play mode pauses and steps |
-| apply-edits | the copy lands in the deck, annotation placement is retained, and the request is reported |
-| Video | frames pulled from a generated clip, if ffmpeg is installed |
+| Studio | Keep / Change, notes, inline edit with highlight/italic, Strip (`W`), Grid (`G`), Crop (`F`), UI cycle (`C`), `setSlideTune`, Approve, Play mode |
+| apply-edits | copy lands in deck, string annotations keep placement, visual tunes (`focus`, `zoom`, `scrim`, `grade`), `order` reorder & `annotationPos` merge cleanly |
+| Video | scene-diverse frames + `_frames.html` + `--around` ±0.3 s neighbor beats, if ffmpeg is installed |
+| Multi-format | `ig-4x5` (`1080x1350`) and `ig-3x4` (`1080x1440`) safe-zone clear & strict contrast audit clean |
+| Gallery | `gallery.js` builds single-file showcase cleanly with all 46 templates & 15 presets at 0 page errors |
 
 Steps that need a missing tool are skipped **and named**, never passed
 silently.
 
-The suite covers 315 slides: 39 template cases, all 15 presets, the five new
-layout families across every preset, and 21 art generators. The additional
-template cases exercise alternate content arrangements. Dew annotation text
-is included in editing, copy linting, safe zones and contrast checks.
+The suite covers **372 slides**: 54 template cases across all 46 templates, all
+15 presets, reference-led & Stage 2 cross-preset compatibility, and all 21 art
+generators. Annotation text and repositionable coordinates participate in
+copy linting, safe zones and pixel contrast checks.
 
 ## CI
 

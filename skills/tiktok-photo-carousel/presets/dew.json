@@ -7,9 +7,9 @@
     "googleFonts": [
       "Nunito Sans:wght@700;800"
     ],
-    "display": "Nunito Sans, Arial, sans-serif",
-    "text": "Nunito Sans, Arial, sans-serif",
-    "hand": "Nunito Sans, Arial, sans-serif",
+    "display": "Nunito Sans, sans-serif",
+    "text": "Nunito Sans, sans-serif",
+    "hand": "Nunito Sans, sans-serif",
     "displayWeight": 800,
     "sizeMax": 100,
     "ink": "#FFFFFF",
@@ -28,7 +28,12 @@
   "templates": [
     "cover-routine",
     "routine-pair",
-    "routine-note"
+    "routine-note",
+    "spec-card",
+    "inset-editorial",
+    "native-caption",
+    "whisper-editorial",
+    "photo-close"
   ],
   "css": ".slide[data-preset='dew'] .layer-photo img{filter:saturate(.8) sepia(.04) contrast(.96)}.slide[data-preset='dew'] .headline{font-style:normal;text-transform:none;--tracking:-.02em;--leading:1.02;text-shadow:none}"
 }

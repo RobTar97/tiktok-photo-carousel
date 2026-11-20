@@ -25,12 +25,14 @@ reads them now - your rules override every default.
 
 ## 1 · Source
 
-If you gave it video, it pulls the best stills first: sharp, well exposed,
-not duplicates, spread across the clip, with phone HDR tone-mapped so frames
-are not grey. Then it analyses every photo - palette, the subject's position,
-how bright and busy each region is - and **looks at them itself** to pick and
-order. Dim, cluttered and duplicate frames are dropped. The cover is chosen
-for how hard it stops a thumb, not for how much it explains.
+If you gave it video, it pulls the best stills first: detects scene cuts,
+penalises motion blur, removes duplicates, tone-maps phone HDR, and writes an
+interactive `_frames.html` picker with `--around` ±0.3 s neighbor grabs. Then
+it analyses every photo - palette, subject box, skin-region hint, calmest text
+band (`bestBand`), recommended templates by orientation, and busyness - and
+**looks at them itself** to pick and order. Dim, cluttered and duplicate frames
+are dropped. The cover is chosen for how hard it stops a thumb, not for how
+much it explains.
 
 ## 2 · Hook and copy
 
@@ -57,23 +59,28 @@ The full deck, in your browser.
 
 | Key | |
 |---|---|
-| **P** | **Play** - the deck in a phone frame with TikTok's interface, advancing on its own. Watch it first. |
-| **E** | Edit any headline, sub line or label in place |
-| **X** | Show what TikTok's interface covers, and the profile grid's crop |
-| **C** | Draw TikTok's interface over every slide |
+| **P** | **Play** - the deck in a phone frame with the platform interface, advancing on its own. Watch it first. |
+| **W** | Horizontal **Swipe Strip** vs overview grid (plus HUD preview zoom slider and `← →` slide reorder) |
+| **F** | **Crop & Tune** - drag photo focal points (`focus`), drag positioned annotations, adjust zoom / scrim / SVG film grade |
+| **E** | Edit any headline, sub line, kicker, CTA or annotation copy in place |
+| **X** | Show what the platform's interface covers |
+| **G** | Cycle `1:1` / `3:4` dark profile-grid crop mask on covers |
+| **C** | Cycle Off / TikTok / Instagram UI chrome over every slide |
 | **V** | Check the safe zones |
 
 Under every slide: **Keep** or **Change**, and a note box. When you are done,
 **Approve deck** downloads a small `edits.json`. Hand it back to the agent: it
-merges your text edits and works through every slide you marked Change, then
-the studio comes back for another look. If it is running with live reload,
-the page updates itself as the agent edits, keeping your marks and notes.
+merges your copy edits, tuned focal points/zoom/scrim/grades, annotation coordinates,
+and reordered sequence, then acts on every slide you marked Change. If running with
+live reload, the page updates itself while keeping your verdicts and notes.
 
 Repeat until you approve with nothing marked Change.
 
 ## 5 · Export and audit
 
-The agent exports the slides at exactly 1080x1920 and runs two checks:
+The agent exports slides at the chosen canvas dimensions (`1080x1920` for
+`tiktok-9x16`, `1080x1350` for `ig-4x5`, `1080x1440` for `ig-3x4`, or
+`1080x1080` for `square-1x1`) and runs two checks:
 
 - **Safe zones** - no copy under TikTok's interface.
 - **Readability** - the contrast of every line, measured against the pixels

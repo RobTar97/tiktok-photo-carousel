@@ -17,20 +17,24 @@ python3 scripts/analyze.py --photos ./photos --out work/analysis.json --resize w
 
 ## What it does
 
-1. Samples a few frames a second at low resolution (capped, so a long clip
-   stays quick).
-2. Scores each for **sharpness** (Laplacian spread - motion blur and missed
-   focus score low) and **exposure** (crushed shadows, blown highlights and
-   flat frames are penalised).
-3. Drops near-duplicates by perceptual hash, so a held shot gives one frame,
-   not eight.
-4. Spreads the picks across the clip with a minimum gap, and never keeps a
-   frame scoring under a quarter of the clip's best.
-5. Extracts the winners at full resolution (long edge `--max`, default 2160).
+1. Samples several frames a second at low resolution (capped, so long clips stay
+   quick).
+2. Detects **scene cuts** (perceptual dhash jump) and penalises **motion-blurred**
+   frames whose sharpness drops sharply next to adjacent frames.
+3. Evaluates **sharpness** (Laplacian spread) and **exposure** (penalising
+   crushed shadows, blown highlights and flat frames), picking distinct scenes
+   first before filling up to `--count`.
+4. Extracts winners at full resolution (`--max`, default 2160) with HDR-to-SDR
+   tone mapping.
 
-Frames are named `<clip>_t<seconds>.jpg` so you can find the moment again.
-`_frames.json` records every pick with its scores; `_frames.png` is a contact
-sheet.
+Frames are named `<clip>_t<seconds>.jpg`. `frames.py` writes `_frames.json`
+(with `scene`, `orient`, `sharpness`, `luma`), `_frames.png`, and a self-contained
+`_frames.html` browser where each frame includes a copyable `--around` command
+to pull dense neighbor beats (`±0.3s` around an almost-right expression):
+
+```bash
+python3 scripts/frames.py --video clip.mov --around 4.2 --span 0.6 --step 0.3 --out ./photos
+```
 
 ## HDR
 
@@ -48,6 +52,9 @@ tone-maps HDR to SDR (BT.709) before extracting. The log line says
 | `--min-gap` | spread evenly | minimum seconds between picks |
 | `--max` | 2160 | long edge in pixels |
 | `--format` | jpg | or png |
+| `--around` | - | timestamp in seconds for dense neighbor capture (repeatable) |
+| `--span` | 0.6 | half-window around `--around` |
+| `--step` | 0.3 | interval in seconds inside `--around` window |
 
 ## Installing ffmpeg
 

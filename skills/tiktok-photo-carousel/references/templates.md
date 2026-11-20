@@ -1,8 +1,10 @@
 # Templates
 
-Thirty-seven composition archetypes. A template decides the **layout** of a slide,
-not its font. Fonts, colour and code-drawn art come from the preset and theme, so every template in a
-deck still looks like one deck.
+Forty-six composition archetypes across covers, editorial photography,
+multi-frame sequences, spec cards, native pills, and photo closers. A template
+decides the **layout** of a slide, not its font. Fonts, colour and code-drawn
+art come from the preset and theme, so every template in a deck still looks
+like one deck.
 
 Pick by the job the slide does, not by what looks nice on its own. A carousel
 that uses one template eight times reads as eight identical frames and loses
@@ -13,12 +15,12 @@ people by slide 3.
 | Slide | Job | Reach for |
 |---|---|---|
 | 1 | Stop the thumb, and survive the grid crop | **`cover`**, **`cover-word`**, **`cover-split`**, **`cover-frame`**, **`cover-ribbon`**, **`cover-italic`**, **`cover-brush`**, **`cover-diary`**, **`cover-routine`** |
-| 2..n-1 | Carry one idea each | `editorial-split`, `index-card`, `caption-bar`, `arch-window`, `frosted-card`, `diagonal-split`, `notes-card`, `film-strip` |
+| 2..n-1 | Editorial single photo | `editorial-split`, `whisper-editorial`, `numbered-editorial`, `inset-editorial`, `index-card`, `caption-bar`, `arch-window`, `diagonal-split` |
+| 2..n-1 | Native / candid feed voice | `native-caption`, `notes-card`, `frosted-card`, `spec-card`, `diary-note`, `diary-stack` |
+| any | Video stills / photo sequences | `triptych-strip`, `contact-sheet`, `film-strip`, `bento`, `compare`, `seamless-pan` |
 | any | A line worth hearing | `quote-pull` |
-| any | A real pairing | `compare` |
-| any | Several moments at once | `bento` |
 | n-1 | The payoff | `polaroid-stack`, `full-bleed-hook`, `sticker-chaos` |
-| n | One call to action | `end-card` |
+| n | One call to action | `photo-close` (photo-backed CTA), `soft-close`, `end-card` (flat accent) |
 
 **Slide 1 should normally use a `cover*` template.** On a photo post the first image is the
 cover, and the profile grid crops it to 1:1 - every other template puts the
@@ -397,3 +399,68 @@ optional on supporting slides. Labels use canvas-relative `x`, `y`, `w` and
 `surface: "plain"` or `"glass"`. Repeated `routine-pair` entries are intentional.
 See [Dew](reference-styles.md#dew--annotated-skincare-reference) for placement,
 editing, audit behaviour and source interpretation.
+
+---
+
+## 38. `triptych-strip`
+
+Three stacked 16:9 / cinema video-still letterboxes with crisp gaps and
+optional corner timestamp tags (`labels`).
+
+Fields: `photos` (2–3), `labels?`, `focuses?`, `text`, `sub?`
+
+## 39. `contact-sheet`
+
+A 2x2 or 2x3 proof grid styled like 35mm roll proofs (`01A`–`06A`) above a
+concise caption.
+
+Fields: `photos` (2–6), `labels?`, `focuses?`, `text`, `sub?`
+
+## 40. `inset-editorial`
+
+Full-bleed establishing photo paired with a floating rectangular detail inset
+that keeps clean borders above the main scene.
+
+Fields: `photo`, `photos` (`[bg, inset]`), `insetPos?` (`top-right` | `top-left` | `bottom-right` | `bottom-left`), `insetFocus?`, `text`, `sub?`
+
+## 41. `native-caption`
+
+Feed-native rounded pill lines so real photography stays bright without heavy
+dark gradients. Supports ` // ` line breaks.
+
+Fields: `photo`, `text`, `sub?`, `pillStyle?` (`dark` | `light` | `accent`), `pos?`
+
+## 42. `whisper-editorial`
+
+Open photograph with restrained `whisper`-scale captioning tucked cleanly at
+the lower third.
+
+Fields: `photo`, `kicker?`, `text`, `sub?`
+
+## 43. `numbered-editorial`
+
+Editorial guide step with a crisp top numeral/kicker (`01`) and grounded
+lower story (`editorial` scale mode + italic serif support).
+
+Fields: `photo`, `kicker`, `text`, `sub?`
+
+## 44. `spec-card`
+
+Translucent glass or solid paper fact card holding clean key-value rows
+(`specs`), place info, hours, or camera settings.
+
+Fields: `photo`, `kicker?`, `text`, `sub?`, `specs` (`[{ label, value }]`), `cardStyle?` (`glass` | `paper`)
+
+## 45. `photo-close`
+
+Photo-backed closing slide replacing the flat accent `end-card` when keeping
+real photography through the final swipe matters.
+
+Fields: `photo`, `text`, `sub?`, `cta?`, `role: "cta"`
+
+## 46. `seamless-pan`
+
+One wide landscape photo (`aspect >= 1.5`) sliced cleanly across adjacent
+swipe slides with exact pixel alignment.
+
+Fields: `photo`, `pan` (`left` | `right` for 2-up, or `left-3` | `mid` | `right-3` for 3-up), `focus?`, `text`, `sub?`

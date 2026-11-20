@@ -51,6 +51,11 @@
     "polaroid-stack",
     "caption-bar",
     "full-bleed-hook",
+    "contact-sheet",
+    "triptych-strip",
+    "native-caption",
+    "seamless-pan",
+    "photo-close",
     "end-card"
   ],
   "css": ".slide[data-preset='photodump'] .headline{--tracking:-0.045em;--leading:.98}"

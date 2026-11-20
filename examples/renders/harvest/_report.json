@@ -1,4 +1,11 @@
 {
+  "canvas": {
+    "format": "tiktok-9x16",
+    "w": 1080,
+    "h": 1920,
+    "chrome": "tiktok",
+    "gridCrop": "1:1"
+  },
   "slides": [
     "01.jpg",
     "02.jpg",
@@ -66,7 +73,7 @@
       "ownBg": "rgba(0, 0, 0, 0)",
       "ownBgImage": false,
       "fontSize": 176,
-      "scrim": 0.62,
+      "scrim": 0.74,
       "hasPhoto": true,
       "weight": "400",
       "text": "By thewater"
@@ -87,7 +94,7 @@
       "ownBg": "rgb(255, 243, 204)",
       "ownBgImage": false,
       "fontSize": 34,
-      "scrim": 0.62,
+      "scrim": 0.74,
       "hasPhoto": true,
       "weight": "400",
       "text": "SEA AIR"
@@ -102,13 +109,13 @@
         539,
         1046,
         879,
-        1087
+        1086
       ],
       "color": "rgb(48, 44, 36)",
       "ownBg": "rgb(255, 243, 204)",
       "ownBgImage": false,
       "fontSize": 34,
-      "scrim": 0.62,
+      "scrim": 0.74,
       "hasPhoto": true,
       "weight": "400",
       "text": "AND A LITTLE TIME"
@@ -129,7 +136,7 @@
       "ownBg": "rgba(0, 0, 0, 0)",
       "ownBgImage": false,
       "fontSize": 162,
-      "scrim": 0.62,
+      "scrim": 0.74,
       "hasPhoto": true,
       "weight": "400",
       "text": "Look closer"
@@ -150,7 +157,7 @@
       "ownBg": "rgb(255, 243, 204)",
       "ownBgImage": false,
       "fontSize": 34,
-      "scrim": 0.62,
+      "scrim": 0.74,
       "hasPhoto": true,
       "weight": "400",
       "text": "SAVE THESE VIEWS"
@@ -171,7 +178,7 @@
       "ownBg": "rgb(255, 243, 204)",
       "ownBgImage": false,
       "fontSize": 34,
-      "scrim": 0.62,
+      "scrim": 0.74,
       "hasPhoto": true,
       "weight": "400",
       "text": "FOR ANOTHER DAY"

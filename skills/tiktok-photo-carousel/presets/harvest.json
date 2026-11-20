@@ -6,11 +6,11 @@
   "theme": {
     "googleFonts": [
       "Caveat Brush",
-      "Roboto Mono:wght@400"
+      "IBM Plex Mono:wght@400;500"
     ],
     "display": "Caveat Brush, cursive",
-    "text": "Roboto Mono, monospace",
-    "mono": "Roboto Mono, monospace",
+    "text": "IBM Plex Mono, monospace",
+    "mono": "IBM Plex Mono, monospace",
     "hand": "Caveat Brush, cursive",
     "displayWeight": 400,
     "sizeMax": 176,
@@ -30,7 +30,11 @@
   "templates": [
     "cover-brush",
     "collage-right",
-    "collage-foot"
+    "collage-foot",
+    "inset-editorial",
+    "contact-sheet",
+    "spec-card",
+    "photo-close"
   ],
   "css": ".slide[data-preset='harvest'] .layer-photo img{filter:sepia(.12) saturate(.92) contrast(1.02)}.slide[data-preset='harvest'] .headline{font-style:normal;text-shadow:none;--leading:.98;--tracking:.005em}.slide[data-preset='harvest'] .sub{font-style:normal}"
 }

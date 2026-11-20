@@ -2,190 +2,179 @@
 
 # tiktok-photo-carousel
 
-**Turn your own photos and video clips into finished TikTok photo-mode carousels.**<br>
-Styled, reviewed, approved, exported and checked for readability - by an agent skill, in your browser.
+**Turn your own photos and camera-roll clips into finished TikTok and Instagram carousels.**<br>
+Designed, reviewed in your browser, exported to exact safe zones, and audited pixel-by-pixel for readability — with **zero AI-generated imagery**.
 
 [![skills.sh](https://skills.sh/b/RobTar97/tiktok-photo-carousel)](https://skills.sh/RobTar97/tiktok-photo-carousel)
 [![test](https://github.com/RobTar97/tiktok-photo-carousel/actions/workflows/test.yml/badge.svg)](https://github.com/RobTar97/tiktok-photo-carousel/actions/workflows/test.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![no AI images](https://img.shields.io/badge/AI%20images-none-black)
-![platforms](https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-555)
+![platforms](https://img.shields.io/badge/platforms-TikTok%209:16%20%C2%B7%20IG%204:5%20%C2%B7%203:4%20%C2%B7%201:1-3d7dff)
 
-[Get started](docs/getting-started.md) · [How it works](docs/how-it-works.md) · [Presets](skills/tiktok-photo-carousel/references/presets.md) · [Templates](skills/tiktok-photo-carousel/references/templates.md) · [All docs](docs/README.md)
+[Start in 60 seconds](#start-in-60-seconds) · [Presets & templates](#46-templates--15-presets) · [Interactive gallery](examples/gallery.html) · [Docs](docs/README.md) · [Changelog](CHANGELOG.md)
 
-<img src="examples/renders/presets.png" alt="Fifteen style presets applied to the same demo photo" width="100%">
+<br>
 
-<sub>Fifteen ready-made presets, one demo photo. <code>contour</code> traces the photo's own light as a topographic map, <code>riso</code> re-screens it as two-ink halftone, <code>terminal</code> rebuilds it in ASCII, <code>photodump</code> tiles it round a sharp window.</sub>
+<table>
+<tr>
+<td width="34%" align="center" valign="top">
+<img src="examples/renders/presets-loop.gif" alt="15 presets cycling on the same demo photograph" width="280">
+<br>
+<sub><b>Same photo, one-word style change.</b><br>15 presets from editorial serif to Riso halftone and topographic contour lines.</sub>
+</td>
+<td width="66%" align="center" valign="top">
+<img src="examples/renders/studio-loop.gif" alt="Browser review studio modes: swipe strip, crop and tune, TikTok and IG chrome, play mode" width="100%">
+<br>
+<sub><b>Interactive Studio before export.</b><br>Swipe strip (<code>W</code>), drag-to-crop &amp; film grades (<code>F</code>), TikTok/IG UI check (<code>C</code>), profile crop mask (<code>G</code>), auto-play preview (<code>P</code>).</sub>
+</td>
+</tr>
+</table>
 
 </div>
 
 ---
 
-## Why this exists
+## Why creators and builders use this
 
-Carousel tools either paste text on a photo or generate the images for you. This does neither. **Every image is something you shot, a frame pulled from your video, or a drawing made by code *from* your photo** - its light traced as contour lines, re-printed as halftone, rebuilt in characters. No AI image generation, no stock, nothing invented.
+Most carousel workflows force an awkward trade-off: **AI generators** invent plastic photos that look nothing like your brand, while **manual editors** bury text under TikTok's icon column or leave unreadable contrast over bright skies.
 
-And it checks its own work. The safe zones come from TikTok's published specs and were verified on a real phone. A readability audit measures the contrast of every line against the pixels actually behind it, and fixes what it can.
+| | AI Carousel Generators | Manual Canva / Figma | `tiktok-photo-carousel` |
+|---|---|---|---|
+| **Photography source** | Synthetic / stock faces | Your photos | **Strictly yours** (photos, extracted video stills, code-drawn art from your frames) |
+| **Safe-zone compliance** | Guessed | Manual guides per slide | **Verified per pixel** (TikTok specs checked on iPhone 16e + IG `4:5` / `3:4` / `1:1`) |
+| **Contrast over bright photos** | Baked flat or muddy | Trial and error | **Measured WCAG ratio** on background plates + auto-tuned `--fix` scrims |
+| **Review & revision speed** | Regenerate whole deck | Drag layers one by one | **Local browser studio**: edit inline (`E`), pan crops (`F`), preview chrome (`C`), re-export cleanly |
+| **What it won't do** | — | — | **Honest boundary:** never invents scenery, removes objects, or auto-posts to your account |
 
-## What you get
+---
 
-<table>
-<tr>
-<td width="33%" valign="top">
+## Start in 60 seconds
 
-### Imagery from your material
-
-- **Frames from video** - sharpest, best-exposed, distinct; phone HDR tone-mapped
-- **Photos redrawn in code** - contour, halftone, ASCII, dither, mosaic
-- **21 drawing generators** - pen marks that aim at your words, seals, badges, grids, light leaks
-
-</td>
-<td width="33%" valign="top">
-
-### Ready styles
-
-- **15 presets** - one word sets fonts, palette, texture and art
-- **37 templates** - including **9 covers** built for the profile grid's crop
-- **Brand kits** layer your fonts and colours over any preset
-
-</td>
-<td width="33%" valign="top">
-
-### Built for TikTok
-
-- **Safe zones** measured on an iPhone 16e
-- **Copy linting** against the 3-5 s auto-advance
-- **Readability audit** of the shipped pixels, with `--fix`
-- **`upload/`** - files numbered in posting order
-
-</td>
-</tr>
-</table>
-
-## Quick start
+Install the skill once:
 
 ```bash
 npx skills add RobTar97/tiktok-photo-carousel
 ```
 
-Then, from the installed skill folder:
+Install dependencies inside `skills/tiktok-photo-carousel/`:
 
 ```bash
-npm install && npx playwright install chromium   # rendering
-pip install -r requirements.txt                  # photo analysis
-node scripts/selftest.js                         # prints: OK
+npm install && npx playwright install chromium   # browser rendering & export
+pip install -r requirements.txt                  # photo analysis & pixel contrast audit
+node scripts/selftest.js                         # verifies everything locally
 ```
 
-Ask your agent:
+Point your agent at any folder of real photos and phone clips:
 
-> Make a TikTok carousel from `./osaka-trip` - photos and a few clips. Travel guide, goal is saves.
+> Make a carousel from `./osaka-trip` for TikTok and IG 4:5. Architecture walk guide, goal is saves.
 
-Full walkthrough: **[Getting started](docs/getting-started.md)**.
+Want to browse styles before making a deck? Generate and open the local interactive browser showcase:
 
-## How a carousel gets made
+```bash
+npm run gallery   # opens examples/gallery.html (all 46 templates × 15 presets)
+```
+
+Full walkthrough: **[Getting started](docs/getting-started.md)** · **[Workflow](docs/workflow.md)**
+
+---
+
+## How one deck goes from camera roll to `upload/`
+
+Two short review gates keep you in control of look and copy while scripts measure crop safety, typography floors (`48px` headline / `32px` body), and pixel contrast behind your text:
 
 ```mermaid
 flowchart LR
-    A[Brief] --> B[Source<br><sub>frames + photos</sub>]
-    B --> C[Hook<br><sub>scored, top 3</sub>]
-    C --> D{{Concept board<br><sub>3 presets side by side</sub>}}
-    D --> E{{Studio<br><sub>play, keep / change, approve</sub>}}
-    E -->|changes| E
-    E --> F[Export + audit<br><sub>--fix until clean</sub>]
-    F --> G([upload/])
+    A["Brief + Clips/Photos<br><sub>frames.py · analyze.py</sub>"] --> B["3 Hooks + 3-Style Board<br><sub>Gate 1: pick direction</sub>"]
+    B --> C{{"Browser Review Studio<br><sub>P play · W strip · F crop/grade · E edit</sub>"}}
+    C -->|"edits.json"| C
+    C -->|"Approved"| D["Multi-Format Export + Audit<br><sub>export.js · audit.py --fix</sub>"]
+    D --> E(["upload/ + caption.md<br><sub>numbered in posting order</sub>"])
 ```
 
-Two gates where **you** decide: the concept board (which look) and the studio (every slide, Keep or Change, then Approve). Nothing is final until you approve it. → [The workflow](docs/workflow.md)
+---
 
-## Templates
+## 46 templates & 15 presets
 
-<img src="examples/renders/templates.png" alt="All thirty-seven templates" width="100%">
+<img src="examples/renders/presets.png" alt="Fifteen style presets applied to the same demo photo" width="100%">
 
-<sub>All 37 on the repo's generated demo photos. → <a href="skills/tiktok-photo-carousel/references/templates.md">Template catalogue</a></sub>
+<sub><b>15 presets</b> — one keyword sets display/body/italic serif fonts, colour tokens, grain, film grade, and seeded code-drawn art. Every preset stays scannable and adapts its contrast from the photo itself.</sub>
 
-### New: Sunlit travel family
+<br><br>
 
-<img src="examples/renders/sunlit.png" alt="Three Sunlit layouts on synthetic demo photos: opener, destination and tip" width="100%">
+<img src="examples/renders/templates.png" alt="All forty-six carousel layout templates" width="100%">
 
-Inspired by supplied travel references: warm full-bleed photos, cream serif
-headlines, yellow italic labels and flowing vector linework. Includes
-`cover-ribbon`, `ribbon-destination` and `ribbon-tip`.
+<sub><b>46 layouts</b> — including <b>9 covers</b> built for profile-grid crops, video-frame <code>triptych-strip</code> &amp; <code>contact-sheet</code> grids, <code>native-caption</code> pills, <code>spec-card</code> facts, continuous <code>seamless-pan</code> swipes, and <code>photo-close</code> endings. → <a href="skills/tiktok-photo-carousel/references/templates.md">Full template catalogue</a></sub>
 
-[Reference breakdown](skills/tiktok-photo-carousel/references/reference-styles.md) ·
-[Runnable demo deck](examples/decks/sunlit.json)
+### Three fast ways to pick a look
 
-### New: Together editorial family
+1. **Pick a preset name** — e.g. `atlas` (editorial serif), `contour` (topographic photo lines), `riso` (two-ink halftone), `fieldnotes` (hand-circled callouts), or `washi` (Japanese vertical/mincho).
+2. **Filter interactively** — open `examples/gallery.html` (`npm run gallery`), switch between **9:16 / 4:5 / 3:4 / 1:1**, preview film grades, and copy any template's JSON snippet in one click.
+3. **Match your own screenshots (Style-DNA)** — supply real slideshow examples you like; the agent extracts typography, scrim, grade, and geometry via the [Style-DNA schema](skills/tiktok-photo-carousel/references/reference-styles.md#style-dna-reference-schema) into a reusable JSON preset without flattening screenshots into pixels.
 
-<img src="examples/renders/together.png" alt="Together: italic cover, numbered activities and quiet closing prompt" width="100%">
+<details>
+<summary><b>Browse the 5 reference-led style families (Sunlit, Together, Harvest, Weekender, Dew)</b></summary>
 
-Muted photos, pale butter-yellow italic titles, tiny activity numbers and low
-captions. Based on the supplied date-ideas references. Includes `cover-italic`,
-`numbered-moment` and `soft-close`.
+<br>
 
-[Reference breakdown](skills/tiktok-photo-carousel/references/reference-styles.md#together--date-ideas-reference) ·
-[Runnable demo deck](examples/decks/together.json)
+- **Sunlit (travel & island guides)** — warm photos, cream serif headlines, yellow italic ribbon labels (`cover-ribbon`, `ribbon-destination`, `ribbon-tip`).
+  [Demo deck](examples/decks/sunlit.json) · [Reference breakdown](skills/tiktok-photo-carousel/references/reference-styles.md#sunlit--camiguin-travel-reference)<br>
+  <img src="examples/renders/sunlit.png" alt="Sunlit layouts on synthetic demo photos" width="540">
 
-### New: Harvest market family
+- **Together (date ideas & activity lists)** — muted frames, butter-yellow italic serif titles, numbered steps, quiet parenthetical closer (`cover-italic`, `numbered-moment`, `soft-close`).
+  [Demo deck](examples/decks/together.json) · [Reference breakdown](skills/tiktok-photo-carousel/references/reference-styles.md#together--date-ideas-reference)<br>
+  <img src="examples/renders/together.png" alt="Together layouts on synthetic demo photos" width="540">
 
-<img src="examples/renders/harvest.png" alt="Harvest: brush-capital cover and two offset photo collages" width="100%">
+- **Harvest (markets, food & makers)** — cream brush capitals, typewriter strips, offset photo collages (`cover-brush`, `collage-right`, `collage-foot`).
+  [Demo deck](examples/decks/harvest.json) · [Reference breakdown](skills/tiktok-photo-carousel/references/reference-styles.md#harvest--bohol-market-reference)<br>
+  <img src="examples/renders/harvest.png" alt="Harvest layouts on synthetic demo photos" width="540">
 
-Cream brush lettering, typewriter labels and warm offset photo collages.
-Includes `cover-brush`, `collage-right` and `collage-foot`.
+- **Weekender (candid photo diary)** — restrained mono captions, inline emoji, clean 50/50 split stacks (`cover-diary`, `diary-note`, `diary-stack`).
+  [Demo deck](examples/decks/weekender.json) · [Reference breakdown](skills/tiktok-photo-carousel/references/reference-styles.md#weekender--outdoor-date-diary-reference)<br>
+  <img src="examples/renders/weekender.png" alt="Weekender layouts on synthetic demo photos" width="540">
 
-[Reference breakdown](skills/tiktok-photo-carousel/references/reference-styles.md#harvest--bohol-market-reference) ·
-[Runnable demo deck](examples/decks/harvest.json)
+- **Dew (routines & annotated stories)** — stacked frames with rounded white sans type and repositionable translucent callout labels (`cover-routine`, `routine-pair`, `routine-note`).
+  [Demo deck](examples/decks/dew.json) · [Reference breakdown](skills/tiktok-photo-carousel/references/reference-styles.md#dew--annotated-skincare-reference)<br>
+  <img src="examples/renders/dew.png" alt="Dew layouts on synthetic demo photos" width="540">
 
-### New: Weekender photo diary
+</details>
 
-<img src="examples/renders/weekender.png" alt="Weekender: small mono captions over candid-style photos and a two-photo stack" width="100%">
+---
 
-Small white mono captions, muted photography and optional inline emoji.
-Includes `cover-diary`, `diary-note` and `diary-stack`.
+## Built-in safety & quality checks
 
-[Reference breakdown](skills/tiktok-photo-carousel/references/reference-styles.md#weekender--outdoor-date-diary-reference) ·
-[Runnable demo deck](examples/decks/weekender.json)
+- **Video frame extraction (`frames.py`)** — detects scene cuts (`dhash`), penalizes motion-blurred transitions, tone-maps phone HDR (HLG/PQ) to SDR, and builds a clickable `_frames.html` picker with `--around` ±0.3 s neighbor grabs.
+- **Saliency & orientation matching (`analyze.py`)** — measures `subjectBox`, light/skin region hints, calmest text band (`pos: "auto"`), recommended templates by aspect ratio, and photo-derived palettes.
+- **Measured contrast & phone-verified safe zones** — TikTok 9:16 safe margins checked on an iPhone 16e draft post, plus Instagram `4:5`, `3:4`, and `1:1` profiles; every exported slide is audited against background plates before delivery.
+- **Cross-OS CI suite (`selftest.js`)** — renders **372 slides** (54 template cases × 15 presets × 21 code-drawn art generators), drives Studio interactions, tests multi-platform export, video frame capture, and the interactive gallery on Linux, macOS, and Windows.
 
-### New: Dew annotated routine
-
-<img src="examples/renders/dew.png" alt="Dew: paired photos, rounded white title and positioned translucent labels" width="100%">
-
-Soft photo pairs, a bold title across the seam, and independently editable
-labels. Includes `cover-routine`, `routine-pair` and `routine-note`.
-
-[Reference breakdown](skills/tiktok-photo-carousel/references/reference-styles.md#dew--annotated-skincare-reference) ·
-[Runnable demo deck](examples/decks/dew.json)
+---
 
 ## Documentation
 
-| | |
+| Topic | Guides & Specs |
 |---|---|
-| **Start here** | [Getting started](docs/getting-started.md) · [The workflow](docs/workflow.md) · [FAQ](docs/faq.md) |
-| **Style** | [Presets](skills/tiktok-photo-carousel/references/presets.md) · [Templates](skills/tiktok-photo-carousel/references/templates.md) · [Code-drawn art](skills/tiktok-photo-carousel/references/art.md) · [Design system](skills/tiktok-photo-carousel/references/design-system.md) · [Brand kits](skills/tiktok-photo-carousel/references/brand-kit.md) |
-| **Copy** | [Hooks](skills/tiktok-photo-carousel/references/hooks.md) · [Captions](skills/tiktok-photo-carousel/references/captions.md) · [Niches](skills/tiktok-photo-carousel/references/niches.md) |
-| **Under the hood** | [How it works](docs/how-it-works.md) · [deck.json](skills/tiktok-photo-carousel/references/deck-format.md) · [Safe zones](skills/tiktok-photo-carousel/references/safe-zones.md) · [Video](skills/tiktok-photo-carousel/references/video.md) · [Quality and testing](docs/quality.md) |
-| **Help** | [Troubleshooting](docs/troubleshooting.md) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md) |
-| **Project** | [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Examples](examples/README.md) |
-
-The complete, categorised index is **[docs/README.md](docs/README.md)**.
+| **Start & use** | [Getting started](docs/getting-started.md) · [Workflow](docs/workflow.md) · [FAQ](docs/faq.md) · [Troubleshooting](docs/troubleshooting.md) |
+| **Templates & style** | [Templates (46)](skills/tiktok-photo-carousel/references/templates.md) · [Presets (15)](skills/tiktok-photo-carousel/references/presets.md) · [Code-drawn art (21)](skills/tiktok-photo-carousel/references/art.md) · [Design system](skills/tiktok-photo-carousel/references/design-system.md) · [Style-DNA & references](skills/tiktok-photo-carousel/references/reference-styles.md) |
+| **Copy & structure** | [Hooks](skills/tiktok-photo-carousel/references/hooks.md) · [Captions](skills/tiktok-photo-carousel/references/captions.md) · [Niches](skills/tiktok-photo-carousel/references/niches.md) · [Brand kits](skills/tiktok-photo-carousel/references/brand-kit.md) |
+| **Architecture & QA** | [How it works](docs/how-it-works.md) · [deck.json format](skills/tiktok-photo-carousel/references/deck-format.md) · [Safe zones](skills/tiktok-photo-carousel/references/safe-zones.md) · [Review loop](skills/tiktok-photo-carousel/references/review-loop.md) · [Video extraction](skills/tiktok-photo-carousel/references/video.md) · [Quality & testing](docs/quality.md) |
+| **Project** | [Docs index](docs/README.md) · [Examples](examples/README.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md) |
 
 ## Repository layout
 
 ```text
-skills/tiktok-photo-carousel/   the skill - this folder is what gets installed
-  SKILL.md                      the workflow the agent follows
-  html/                         engine: templates, rendering, code-drawn art, studio
-  presets/                      the fifteen looks (JSON - add your own)
-  scripts/                      frames, analyze, build, apply-edits, export, audit, selftest
-  references/                   reference docs the agent reads on demand
-docs/                           guides for people
-examples/                       demo photos, decks, renders, and the script that makes them
-.github/                        CI, issue and pull request templates
+skills/tiktok-photo-carousel/   the installable skill
+  SKILL.md                      agent workflow (Phase 0 to Phase 6)
+  html/                         templates, engine, seeded vector/photo art, studio shell
+  presets/                      15 JSON style presets
+  scripts/                      frames, analyze, build, gallery, apply-edits, export, audit, selftest
+  references/                   agent specifications read on demand
+docs/                           human guides, architecture and FAQ
+examples/                       MIT-licensed demo photos, decks, renders, GIF loops and gallery.html
+.github/                        CI across Linux, macOS and Windows
 ```
 
-## Contributing
+## Contributing & License
 
-Presets, templates, generators and niche playbooks are all welcome. Every one is a small, self-contained addition, and the self-test renders and audits it for you. Start with **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+Presets, templates, art generators, and niche playbooks are welcome — `npm test` renders and audits every addition automatically. Start with **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
-## License
-
-[MIT](LICENSE). Bundled fonts for the legacy renderer are under the SIL Open Font License 1.1 (`skills/tiktok-photo-carousel/fonts/OFL-*.txt`). Demo photos are generated by code and included under this repository's MIT license; supplied reference screenshots are not redistributed.
+[MIT](LICENSE). Bundled fonts for the offline Pillow fallback are under the SIL Open Font License 1.1 (`skills/tiktok-photo-carousel/fonts/OFL-*.txt`). Demo photos in `examples/photos/` are generated by code and included under this repo's MIT license; private photos and reference screenshots are never bundled.

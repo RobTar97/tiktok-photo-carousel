@@ -17,6 +17,7 @@
     ],
     "display": "Shippori Mincho B1",
     "text": "Zen Kaku Gothic New",
+    "serif": "Shippori Mincho B1, serif",
     "mono": "Zen Kaku Gothic New",
     "hand": "Klee One",
     "displayWeight": 800,
@@ -93,6 +94,10 @@
     "index-card",
     "polaroid-stack",
     "torn-reveal",
+    "whisper-editorial",
+    "numbered-editorial",
+    "triptych-strip",
+    "photo-close",
     "end-card"
   ],
   "css": ".slide[data-preset='washi'] .headline{--tracking:.02em}.slide[data-preset='washi'][data-template='end-card']{background:var(--paper);color:var(--ink-dark)}.slide[data-preset='washi'][data-template='end-card'] .sub{color:var(--ink-dark);opacity:.72}.slide[data-preset='washi'][data-template='end-card'] .cta{border-color:var(--accent);color:var(--accent)}.slide[data-preset='washi']:is([data-template='arch-window'],[data-template='polaroid-stack'],[data-template='torn-reveal'],[data-template='end-card']) .kicker{color:#A52A1F}"

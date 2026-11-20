@@ -1,4 +1,11 @@
 {
+  "canvas": {
+    "format": "tiktok-9x16",
+    "w": 1080,
+    "h": 1920,
+    "chrome": "tiktok",
+    "gridCrop": "1:1"
+  },
   "slides": [
     "01.jpg",
     "02.jpg",
@@ -34,9 +41,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         788,
-        896,
+        895,
         1036
       ],
       "color": "rgb(255, 255, 255)",
@@ -88,7 +95,7 @@
       "scrim": 0.86,
       "hasPhoto": true,
       "weight": "500",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     },
     {
       "holes": [
@@ -104,9 +111,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        231,
+        232,
         742,
-        849,
+        848,
         1017
       ],
       "color": "rgb(43, 76, 155)",
@@ -146,9 +153,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        274,
+        275,
         1046,
-        806,
+        805,
         1178
       ],
       "color": "rgb(43, 76, 155)",
@@ -158,7 +165,7 @@
       "scrim": null,
       "hasPhoto": true,
       "weight": "700",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     },
     {
       "holes": [
@@ -174,9 +181,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         597,
-        896,
+        895,
         1162
       ],
       "color": "rgb(255, 233, 194)",
@@ -216,9 +223,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        233,
+        235,
         1191,
-        847,
+        845,
         1323
       ],
       "color": "rgba(255, 233, 194, 0.92)",
@@ -228,7 +235,7 @@
       "scrim": 0.74,
       "hasPhoto": true,
       "weight": "500",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     },
     {
       "holes": [
@@ -244,16 +251,16 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         745,
-        896,
+        895,
         1009
       ],
       "color": "rgb(255, 255, 255)",
       "ownBg": "rgba(0, 0, 0, 0)",
       "ownBgImage": false,
       "fontSize": 132,
-      "scrim": 0.74,
+      "scrim": 0.86,
       "hasPhoto": true,
       "weight": "700",
       "text": "This hallway never ends"
@@ -274,7 +281,7 @@
       "ownBg": "rgba(0, 0, 0, 0)",
       "ownBgImage": false,
       "fontSize": 132,
-      "scrim": 0.74,
+      "scrim": 0.86,
       "hasPhoto": true,
       "weight": "700",
       "text": "never"
@@ -286,19 +293,19 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        233,
+        235,
         1039,
-        847,
+        845,
         1175
       ],
       "color": "rgba(255, 255, 255, 0.93)",
       "ownBg": "rgba(0, 0, 0, 0)",
       "ownBgImage": false,
       "fontSize": 61,
-      "scrim": 0.74,
+      "scrim": 0.86,
       "hasPhoto": true,
       "weight": "700",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     },
     {
       "holes": [
@@ -314,9 +321,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         782,
-        896,
+        895,
         1047
       ],
       "color": "rgb(255, 255, 255)",
@@ -368,7 +375,7 @@
       "scrim": 0.74,
       "hasPhoto": true,
       "weight": "500",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     },
     {
       "holes": [
@@ -384,9 +391,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         780,
-        896,
+        895,
         1044
       ],
       "color": "rgb(255, 255, 255)",
@@ -438,7 +445,7 @@
       "scrim": 0.86,
       "hasPhoto": true,
       "weight": "500",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     },
     {
       "holes": [
@@ -454,9 +461,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         808,
-        896,
+        895,
         1032
       ],
       "color": "rgb(255, 255, 255)",
@@ -508,7 +515,7 @@
       "scrim": 0.74,
       "hasPhoto": true,
       "weight": "500",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     },
     {
       "holes": [
@@ -524,9 +531,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         820,
-        896,
+        895,
         1026
       ],
       "color": "rgb(255, 255, 255)",
@@ -578,7 +585,7 @@
       "scrim": 0.74,
       "hasPhoto": true,
       "weight": "500",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     },
     {
       "holes": [
@@ -594,9 +601,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         671,
-        896,
+        895,
         1163
       ],
       "color": "rgb(255, 255, 255)",
@@ -648,7 +655,7 @@
       "scrim": 0.74,
       "hasPhoto": true,
       "weight": "500",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     },
     {
       "holes": [
@@ -664,9 +671,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         810,
-        896,
+        895,
         1038
       ],
       "color": "rgb(255, 255, 255)",
@@ -718,7 +725,7 @@
       "scrim": 0.74,
       "hasPhoto": true,
       "weight": "500",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     },
     {
       "holes": [
@@ -734,9 +741,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         770,
-        896,
+        895,
         1055
       ],
       "color": "rgb(255, 248, 227)",
@@ -788,7 +795,7 @@
       "scrim": 0.86,
       "hasPhoto": true,
       "weight": "500",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     },
     {
       "holes": [
@@ -804,9 +811,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         788,
-        896,
+        895,
         1036
       ],
       "color": "rgb(245, 240, 184)",
@@ -846,9 +853,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        270,
+        275,
         1065,
-        810,
+        805,
         1132
       ],
       "color": "rgb(245, 240, 184)",
@@ -858,7 +865,7 @@
       "scrim": 0.86,
       "hasPhoto": true,
       "weight": "500",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     },
     {
       "holes": [
@@ -874,9 +881,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         750,
-        896,
+        895,
         1009
       ],
       "color": "rgb(255, 243, 204)",
@@ -916,9 +923,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        233,
+        235,
         1038,
-        847,
+        845,
         1170
       ],
       "color": "rgb(255, 243, 204)",
@@ -928,15 +935,15 @@
       "scrim": 0.86,
       "hasPhoto": true,
       "weight": "500",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     },
     {
       "holes": [
         [
           249,
-          916,
+          917,
           540,
-          1052
+          1051
         ]
       ],
       "slide": 14,
@@ -944,9 +951,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         799,
-        896,
+        895,
         1046
       ],
       "color": "rgb(255, 255, 255)",
@@ -966,9 +973,9 @@
       "template": "cover",
       "box": [
         249,
-        916,
+        917,
         540,
-        1052
+        1051
       ],
       "color": "rgb(255, 255, 255)",
       "ownBg": "rgba(0, 0, 0, 0)",
@@ -998,7 +1005,7 @@
       "scrim": 0.86,
       "hasPhoto": true,
       "weight": "500",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     },
     {
       "holes": [
@@ -1014,9 +1021,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         793,
-        896,
+        895,
         1040
       ],
       "color": "rgb(255, 255, 255)",
@@ -1068,7 +1075,7 @@
       "scrim": 0.86,
       "hasPhoto": true,
       "weight": "500",
-      "text": "or it just feels that way"
+      "text": "or it just feels that way"
     }
   ],
   "pageErrors": []

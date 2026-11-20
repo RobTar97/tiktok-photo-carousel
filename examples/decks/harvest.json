@@ -1,5 +1,5 @@
 {
-  "title": "Harvest \u2014 brush and photo collage",
+  "title": "Harvest — brush and photo collage",
   "photos": "../photos",
   "theme": {
     "preset": "harvest"
@@ -22,7 +22,7 @@
       ],
       "text": "By the // water",
       "sub": "SEA AIR // AND A LITTLE TIME",
-      "scrim": 0.62
+      "scrim": 0.74
     },
     {
       "template": "collage-foot",
@@ -34,7 +34,7 @@
       ],
       "text": "Look closer",
       "sub": "SAVE THESE VIEWS // FOR ANOTHER DAY",
-      "scrim": 0.62
+      "scrim": 0.74
     }
   ]
 }

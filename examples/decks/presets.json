@@ -43,7 +43,8 @@
       "template": "cover",
       "photo": "hallway.jpg",
       "text": "This hallway *never* ends",
-      "sub": "or it just feels that way"
+      "sub": "or it just feels that way",
+      "scrim": 0.86
     },
     {
       "group": "blueprint",

@@ -5,12 +5,12 @@
   "signature": "Small white monospaced captions over muted candid photos; optional inline emoji, low location credits and an edge-to-edge two-frame stack. Based on supplied outdoor date references.",
   "theme": {
     "googleFonts": [
-      "Roboto Mono:wght@500;600"
+      "IBM Plex Mono:wght@400;500"
     ],
-    "display": "Roboto Mono, monospace",
-    "text": "Roboto Mono, monospace",
-    "mono": "Roboto Mono, monospace",
-    "hand": "Roboto Mono, monospace",
+    "display": "IBM Plex Mono, monospace",
+    "text": "IBM Plex Mono, monospace",
+    "mono": "IBM Plex Mono, monospace",
+    "hand": "IBM Plex Mono, monospace",
     "displayWeight": 500,
     "sizeMax": 56,
     "ink": "#FFFFFF",
@@ -29,7 +29,12 @@
   "templates": [
     "cover-diary",
     "diary-note",
-    "diary-stack"
+    "diary-stack",
+    "native-caption",
+    "triptych-strip",
+    "contact-sheet",
+    "seamless-pan",
+    "photo-close"
   ],
   "css": ".slide[data-preset='weekender'] .layer-photo img{filter:saturate(.74) sepia(.06) contrast(.96)}.slide[data-preset='weekender'] .headline,.slide[data-preset='weekender'] .sub{font-style:normal;text-transform:none;text-shadow:0 1px 6px rgba(0,0,0,.28);--tracking:-.035em;--leading:1.2}"
 }

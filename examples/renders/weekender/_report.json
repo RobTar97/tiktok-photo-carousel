@@ -1,4 +1,11 @@
 {
+  "canvas": {
+    "format": "tiktok-9x16",
+    "w": 1080,
+    "h": 1920,
+    "chrome": "tiktok",
+    "gridCrop": "1:1"
+  },
   "slides": [
     "01.jpg",
     "02.jpg",
@@ -91,7 +98,7 @@
       "scrim": 0.68,
       "hasPhoto": true,
       "weight": "500",
-      "text": "two views, one day"
+      "text": "two views, one day"
     },
     {
       "holes": [],
@@ -130,7 +137,7 @@
       "ownBg": "rgba(0, 0, 0, 0)",
       "ownBgImage": false,
       "fontSize": 56,
-      "scrim": 0.68,
+      "scrim": 0.86,
       "hasPhoto": true,
       "weight": "500",
       "text": "save this fora slower day"

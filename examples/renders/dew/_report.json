@@ -1,4 +1,11 @@
 {
+  "canvas": {
+    "format": "tiktok-9x16",
+    "w": 1080,
+    "h": 1920,
+    "chrome": "tiktok",
+    "gridCrop": "1:1"
+  },
   "slides": [
     "01.jpg",
     "02.jpg",

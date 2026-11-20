@@ -16,6 +16,7 @@
     ],
     "display": "Big Shoulders Display",
     "text": "Newsreader",
+    "serif": "Newsreader, Georgia, serif",
     "mono": "IBM Plex Mono",
     "hand": "Newsreader",
     "displayWeight": 800,
@@ -68,6 +69,10 @@
     "caption-bar",
     "arch-window",
     "compare",
+    "triptych-strip",
+    "contact-sheet",
+    "seamless-pan",
+    "spec-card",
     "end-card"
   ],
   "css": ".slide[data-preset='contour'] .headline{text-transform:uppercase;--leading:.94;--tracking:.004em}.slide[data-preset='contour'] .sub{font-style:italic}.slide[data-preset='contour'] .kicker{letter-spacing:.28em}"

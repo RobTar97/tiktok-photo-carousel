@@ -101,7 +101,11 @@ identical across groups so the only thing being compared is the look.
 
 ## Making a preset
 
-Drop a JSON file into `presets/`:
+All built-in presets load editorial Google Fonts (with explicit `serif` tokens
+supporting inline `_italic_` spans and `riso` compatible across all 46
+templates). When deriving a new look from user-supplied real slideshows, map
+extracted tokens via the [Style-DNA schema](reference-styles.md#style-dna-reference-schema)
+and drop the resulting JSON into `presets/`:
 
 ```jsonc
 {

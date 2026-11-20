@@ -1,4 +1,11 @@
 {
+  "canvas": {
+    "format": "tiktok-9x16",
+    "w": 1080,
+    "h": 1920,
+    "chrome": "tiktok",
+    "gridCrop": "1:1"
+  },
   "slides": [
     "01.jpg",
     "02.jpg",
@@ -43,9 +50,9 @@
       "role": "cover",
       "template": "cover",
       "box": [
-        184,
+        185,
         849,
-        896,
+        895,
         1091
       ],
       "color": "rgb(255, 255, 255)",
@@ -86,15 +93,15 @@
       "template": "index-card",
       "box": [
         103,
-        1267,
-        171,
+        1261,
+        174,
         1574
       ],
       "color": "rgb(14, 14, 16)",
       "ownBg": "rgb(242, 183, 5)",
       "ownBgImage": false,
       "fontSize": 32,
-      "scrim": 0.66,
+      "scrim": 0.57,
       "hasPhoto": true,
       "weight": "400",
       "text": "nanko bay"
@@ -115,7 +122,7 @@
       "ownBg": "rgba(0, 0, 0, 0)",
       "ownBgImage": false,
       "fontSize": 107,
-      "scrim": 0.66,
+      "scrim": 0.57,
       "hasPhoto": true,
       "weight": "800",
       "text": "A rule, a vertical label"
@@ -136,10 +143,10 @@
       "ownBg": "rgba(0, 0, 0, 0)",
       "ownBgImage": false,
       "fontSize": 41,
-      "scrim": 0.66,
+      "scrim": 0.57,
       "hasPhoto": true,
       "weight": "500",
-      "text": "and the headline hanging off it"
+      "text": "and the headline hanging off it"
     },
     {
       "holes": [],
@@ -274,10 +281,10 @@
       "role": "payoff",
       "template": "compare",
       "box": [
-        0,
-        1534,
-        214,
-        1614
+        22,
+        1530,
+        236,
+        1610
       ],
       "color": "rgb(14, 14, 16)",
       "ownBg": "rgb(242, 183, 5)",
@@ -295,10 +302,10 @@
       "role": "payoff",
       "template": "compare",
       "box": [
-        542,
-        1534,
-        730,
-        1614
+        564,
+        1530,
+        751,
+        1610
       ],
       "color": "rgb(14, 14, 16)",
       "ownBg": "rgb(242, 183, 5)",
@@ -610,9 +617,9 @@
       "role": "cover",
       "template": "cover-frame",
       "box": [
-        184,
+        185,
         1194,
-        896,
+        895,
         1411
       ],
       "color": "rgb(22, 24, 29)",

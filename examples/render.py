@@ -93,7 +93,7 @@ def main():
     run([PY, os.path.join(SKILL, "analyze.py"), "--photos", PHOTOS,
          "--out", os.path.join(DECKS, "analysis.json")])
     print("renders")
-    for name in ("templates-1", "templates-2", "presets", "sunlit", "together", "harvest", "weekender", "dew"):
+    for name in ("templates-1", "templates-2", "templates-3", "presets", "sunlit", "together", "harvest", "weekender", "dew"):
         render(name)
     print("overviews")
     compose(slides_in(os.path.join(RENDERS, "dew")), os.path.join(RENDERS, "dew.png"), cols=4,
@@ -108,7 +108,7 @@ def main():
             labels=["cover-ribbon", "ribbon-destination", "ribbon-tip"], w=360, h=640)
     # One example per template, including the five reference-led families.
     template_files, template_labels = [], []
-    for name in ("templates-1", "templates-2", "sunlit", "together", "harvest", "weekender", "dew"):
+    for name in ("templates-1", "templates-2", "templates-3", "sunlit", "together", "harvest", "weekender", "dew"):
         with open(os.path.join(DECKS, name + ".json"), encoding="utf-8") as f:
             deck = json.load(f)
         for slide, image in zip(deck["slides"], slides_in(os.path.join(RENDERS, name))):
@@ -120,6 +120,9 @@ def main():
     presets = json.load(open(os.path.join(DECKS, "presets.json"), encoding="utf-8"))
     compose(slides_in(os.path.join(RENDERS, "presets")), os.path.join(RENDERS, "presets.png"), cols=5,
             labels=[s.get("preset", "") for s in presets["slides"]], w=270, h=480)
+    print("gallery")
+    run([NODE, os.path.join(SKILL, "gallery.js"), "--photos", PHOTOS,
+         "--analysis", os.path.join(DECKS, "analysis.json"), "--out", os.path.join(HERE, "gallery.html")])
     print("done")
 
 

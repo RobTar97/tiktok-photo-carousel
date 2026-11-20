@@ -1,15 +1,16 @@
 ---
 name: tiktok-photo-carousel
-description: Create TikTok photo-mode carousels from the user's photos and video clips. Includes fifteen style presets, thirty-seven layouts, reference-led styling, frame extraction, code-drawn art, a review studio, 1080x1920 export, safe-zone checks and readability audits. Use for photo carousels, travel or tips slides, photo dumps, and text over the user's photos; does not generate or source replacement photography.
+description: Create TikTok and Instagram photo-mode carousels from the user's photos and video clips. Includes fifteen style presets, forty-six layouts, multi-platform canvases (9:16, 4:5, 3:4, 1:1), non-destructive film grades, interactive showcase gallery, frame extraction, code-drawn art, an upgraded review studio, and readability audits. Use for photo carousels, travel or tips slides, photo dumps, and text over real photography; does not generate or source stock/AI replacement imagery.
 license: MIT
 metadata:
-  version: "3.1.1"
+  version: "3.2.0"
 ---
 
-# TikTok Photo Carousel
+# TikTok & IG Photo Carousel
 
-Turns the user's photos and clips into a finished 9:16 carousel: designed,
-reviewed, approved, exported, and checked.
+Turns the user's photos and clips into a finished carousel (`tiktok-9x16`,
+`ig-4x5`, `ig-3x4`, `square-1x1`, or `editorial-clean`): designed, reviewed,
+approved, exported, and checked.
 
 **Imagery comes only from what the user shot.** Photos, frames pulled from
 their video, and drawings made by code from those photos. Never generate
@@ -34,9 +35,10 @@ node scripts/selftest.js            # prints: OK
 
 ## Phase 0 - Brief
 
-Ask what you do not already know, **in one AskUserQuestion call**: niche,
-goal, language, slide count. Ask where the photos and clips are if it is not
-obvious. Niches: [references/niches.md](references/niches.md).
+Ask what you do not already know, **in one AskUserQuestion call**: target
+platform (`tiktok-9x16`, `ig-4x5`, `ig-3x4`, `square-1x1`), niche, goal,
+language, slide count. Ask where the photos and clips are if it is not obvious.
+Niches: [references/niches.md](references/niches.md).
 
 Read any brand context the user has - a brand kit, guidelines, a design system
 file. **Their rules beat every default here.**
@@ -50,15 +52,20 @@ Clips first, if there are any:
 python3 scripts/frames.py --videos <clips> --out <photos> --count 8
 ```
 
-Sharpest, well-exposed, distinct frames, HDR tone-mapped. Then everything:
+Scene-cut and motion-blur aware extraction with HDR tone-mapping, generating
+`_frames.png` and an interactive `_frames.html` picker. Use `--around <sec>`
+(`--span 0.6 --step 0.3`) to grab `+/-0.3s` neighbor beats around a strong
+moment. Then analyse everything:
 
 ```bash
 python3 scripts/analyze.py --photos <photos> \
         --out work/<name>/analysis.json --resize work/<name>/photos
 ```
 
-`--resize` matters: it writes upright, web-sized copies (phone photos carry
-EXIF rotation that Pillow ignores) and keeps the studio fast.
+`--resize` writes upright, web-sized copies (fixing EXIF rotation) and keeps
+the studio fast. `analyze.py` outputs `orient`, `aspect`, `subjectBox`,
+`faceHint`, `bestBand`, `recommendedTemplates`, and `suggestedGrade` alongside
+the pixel luminance bands and code-art grids.
 
 Then **look at every photo** on a contact sheet. Reject dim, cluttered and
 duplicated frames. Choose the cover for how strongly it stops a thumb, not how
@@ -79,19 +86,16 @@ action. Caption rules: [references/captions.md](references/captions.md).
 Never invent facts - prices, rankings, counts, dates, measurements. Use what
 the user or their notes provide, or what the photos plainly show.
 
-## Reference-led styling
+## Reference-led styling & Style-DNA
 
-When the user supplies visual references, read
+When the user supplies visual references or real slideshow screenshots, read
 [references/reference-styles.md](references/reference-styles.md). Extract their
-photo treatment, typography, labels and composition. Use the `sunlit` preset
-and ribbon layouts for warm travel photography with cream serif titles,
-yellow italic labels and flowing yellow linework. Use `together` for muted
-lifestyle photos, butter-yellow italic titles, numbered activities and a quiet
-parenthetical close. Use `harvest` for cream brush capitals, typewriter paper
-labels and offset photo collages for markets and makers. Use `weekender` for
-candid photo diaries with small white mono captions and two-photo stacks. Use
-`dew` for paired product/routine photos with rounded sans type and movable
-translucent annotations.
+Style-DNA tokens (canvas, palette, typography, photo treatment, layout geometry,
+copy pattern, and template map) into a reusable preset instead of baking
+reference screenshots into pixels. Use the built-in reference presets too:
+`sunlit` (warm travel + yellow ribbons), `together` (butter-yellow italic serif
+and numbered moments), `harvest` (brush capitals + offset collages), `weekender`
+(small mono captions + diary stack), and `dew` (paired frames + movable labels).
 
 An explicitly selected reference is already a style direction: build its
 preview directly; offer alternatives only when useful or requested. Review
@@ -125,40 +129,47 @@ grid crops it to 1:1. Vary the cover across a user's posts, or their grid become
 Schema: [references/deck-format.md](references/deck-format.md).
 
 ```bash
-node scripts/build.js --deck work/<name>/deck.json --out work/<name>/carousel.html
+node scripts/build.js --deck work/<name>/deck.json --out work/<name>/carousel.html --format tiktok-9x16
 ```
 
-The build lints the copy - and `caption.md`, once you have written it -
-against TikTok's limits. Fix every error it prints. While the user reviews,
-build with `--watch`: the studio reloads itself on every change and keeps
-their verdicts and notes.
+Pass `--format` (`tiktok-9x16`, `ig-4x5`, `ig-3x4`, `square-1x1`, or
+`editorial-clean`) to target a platform. The build lints the copy - and
+`caption.md`, once you have written it - against platform limits. Fix every
+error it prints. While the user reviews, build with `--watch`: the studio
+reloads itself on every change and keeps their verdicts and notes.
 Then open `carousel.html` and tell the user:
 
-- **P** plays the deck as a viewer sees it - phone frame, TikTok interface,
+- **P** plays the deck as a viewer sees it - phone frame, platform UI,
   auto-advancing. Judge pacing here.
-- Each slide has **Keep / Change** and a note box. **E** edits any text in place.
-- **Approve deck** downloads `edits.json`. Hand it back to you.
+- **W** toggles horizontal swipe-strip view; the **Zoom** slider adjusts
+  preview size; **← / →** reorders slides.
+- **G** cycles `1:1` / `3:4` profile grid crop masks on covers; **C** cycles
+  Off / TikTok / Instagram UI overlays; **X** shows safe zones.
+- **F** opens Crop & Tune mode to drag photo focus / annotation coordinates
+  or adjust zoom, scrim, and film grades; **E** edits text in place.
+- **Keep / Change** and note box under each slide; **Approve deck** downloads
+  `edits.json`.
 
 ```bash
 node scripts/apply-edits.js --deck work/<name>/deck.json --edits <edits.json>
 ```
 
-It merges the copy and lists what the reviewer asked for. Act on every
-request, rebuild, send the studio back. Repeat until it prints APPROVED with
-no requests. ([references/review-loop.md](references/review-loop.md))
+It merges copy edits, `focus`/`secondFocus`/`insetFocus`, `zoom`, `scrim`,
+`grade`, `annotationPos`, and slide `order`, and lists what the reviewer asked
+for. Repeat until it prints APPROVED. ([references/review-loop.md](references/review-loop.md))
 
 ## Phase 5 - Export and audit
 
 ```bash
-node scripts/export.js --html work/<name>/carousel.html --out <out>
-python3 scripts/audit.py --out <out> --fix work/<name>/deck.json
+node scripts/export.js --deck work/<name>/deck.json --formats tiktok-9x16,ig-4x5 --out <out>
+python3 scripts/audit.py --out <out>/tiktok-9x16 --fix work/<name>/deck.json
 ```
 
-`export.js` checks the safe zones. `audit.py` measures real contrast for every
-line against the pixels behind it and the 48px / 32px size floors; `--fix`
-raises the scrim on slides that fall short. **Rebuild, export and audit again
-until it reports clean.** When it says raising the scrim did not help,
-something above the scrim is in the way - fix that by hand.
+`export.js` checks the safe zones (pass `--html` for single-format export or
+`--deck ... --formats ...` for multi-platform batches). `audit.py` measures real
+contrast for every line against the pixels behind it and the 48px / 32px size
+floors; `--fix` raises the scrim on slides that fall short. **Rebuild, export
+and audit again until it reports clean.**
 
 Then look: the contact sheet, `_cover_grid.png` (the cover as the profile grid
 shows it), and any slide you doubt at full size. Copy must not sit on a face
@@ -182,14 +193,15 @@ Do not post anything for the user.
 
 | Path | What it is |
 |---|---|
-| `scripts/frames.py` | clips -> best still frames (ffmpeg, HDR tone-mapped) |
-| `scripts/analyze.py` | photos -> palette, focus, contrast bands, grids for art; upright resized copies |
-| `scripts/build.js` | deck.json -> one self-contained carousel.html; lints copy and caption; `--watch` serves it with live reload |
-| `scripts/apply-edits.js` | merges the studio's edits.json into deck.json |
-| `scripts/export.js` | slides, `upload/`, cover, contact sheet, safe-zone report |
-| `scripts/audit.py` | contrast and size audit of the shipped pixels; `--fix` |
-| `scripts/selftest.js` | renders every template, preset and generator and checks them |
-| `html/templates.css` `engine.js` `art.js` `shell.html` | the engine |
+| `scripts/frames.py` | clips -> scene-diverse best frames (ffmpeg, HDR tone-mapped), `_frames.html` picker, `--around` beats |
+| `scripts/analyze.py` | photos -> palette, focus, `subjectBox`, `faceHint`, `bestBand`, `recommendedTemplates`, `suggestedGrade`, grids; upright resized copies |
+| `scripts/build.js` | deck.json -> self-contained carousel.html (`--format`, `pos: "auto"`, copy lint, `--watch` live reload) |
+| `scripts/gallery.js` | interactive filterable showcase of all 46 templates × 15 presets on any photo folder |
+| `scripts/apply-edits.js` | merges `edits.json` copy, visual tunes (`focus`, `zoom`, `scrim`, `grade`), annotation positions, and slide `order` into `deck.json` |
+| `scripts/export.js` | single or multi-platform export (`--formats`), `upload/`, cover, contact sheet, safe-zone report |
+| `scripts/audit.py` | format-aware contrast and size audit of the shipped pixels; `--fix` |
+| `scripts/selftest.js` | renders every template, preset, gallery, video grab and generator and checks them |
+| `html/templates.css` `engine.js` `art.js` `shell.html` | the engine and interactive review studio |
 | `presets/*.json` | the fifteen ready-made looks |
 | `brand/` | brand kits |
 | `scripts/carousel.py` | legacy Pillow renderer - offline, text over photo only |

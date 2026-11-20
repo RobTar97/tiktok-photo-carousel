@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Pull the best still frames out of video clips - no AI, just ffmpeg.
 
-For each clip it samples a few frames a second, scores every one for
-sharpness and exposure, drops near-duplicates, spreads the picks across the
-clip, then extracts the winners at full resolution. Phone HDR (HLG / PQ) is
-tone-mapped to SDR, so frames do not come out washed-out grey.
+For each clip it samples a few frames a second, detects scene cuts and
+motion-blurred transitions, drops near-duplicates, spreads the picks across
+scenes and time, then extracts the winners at full resolution. Phone HDR
+(HLG / PQ) is tone-mapped to SDR, so frames do not come out washed-out grey.
+Use --around <sec> to extract tight neighbor beats (+/-0.3s) around a moment.
 
 Usage:
     python scripts/frames.py --video clip.mov --out ./photos
     python scripts/frames.py --videos ./clips --out ./photos --count 8
+    python scripts/frames.py --video clip.mov --around 4.2 --span 0.6 --step 0.3 --out ./photos
 
 Then run analyze.py on --out like any other photo folder.
 
@@ -17,12 +19,16 @@ Options:
     --min-gap S    minimum seconds between picks (default: spread evenly)
     --max PX       long edge of the extracted frames (default 2160)
     --format       jpg | png (default jpg)
+    --around S     extract dense neighbor frames around timestamp S (repeatable)
+    --span S       half-window in seconds for --around (default 0.6)
+    --step S       step in seconds for --around (default 0.3)
 
 Needs ffmpeg and ffprobe on PATH:
     Windows: winget install Gyan.FFmpeg     macOS: brew install ffmpeg
     Linux:   apt install ffmpeg
 """
 import argparse
+import html as html_lib
 import json
 import os
 import shutil
@@ -31,7 +37,7 @@ import sys
 import tempfile
 
 try:
-    from PIL import Image, ImageFilter, ImageStat
+    from PIL import Image, ImageFilter, ImageOps, ImageStat
 except ImportError:
     sys.exit("Pillow is required: pip install -r requirements.txt")
 
@@ -105,6 +111,29 @@ def hamming(a, b):
     return bin(a ^ b).count("1")
 
 
+def fmt_ts(sec):
+    mins = int(sec // 60)
+    rem = sec - mins * 60
+    return "%02d:%04.1f" % (mins, rem)
+
+
+def orient_of(w, h):
+    if h > w * 1.05:
+        return "portrait"
+    if w > h * 1.05:
+        return "landscape"
+    return "square"
+
+
+def extract_frame(video, t, dest, max_px, fmt, hdr):
+    vf = tonemap_chain(hdr) + ("scale='if(gt(iw,ih),min(%d,iw),-2)':'if(gt(iw,ih),-2,min(%d,ih))'" % (max_px, max_px))
+    cmd = ["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % t, "-i", video, "-frames:v", "1", "-vf", vf]
+    cmd += (["-q:v", "2"] if fmt == "jpg" else [])
+    cmd.append(dest)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return r.returncode == 0 and os.path.exists(dest)
+
+
 def pick(video, out_dir, count, min_gap, max_px, fmt):
     dur, hdr = probe(video)
     if dur <= 0:
@@ -129,43 +158,100 @@ def pick(video, out_dir, count, min_gap, max_px, fmt):
             with Image.open(os.path.join(tmp, f)) as im:
                 im.load()
                 sc, sharp, mean = score(im)
-                cands.append({"t": round(min(t, dur - 0.05), 2), "score": sc, "sharp": sharp,
-                              "luma": mean, "hash": dhash(im)})
+                cands.append({"t": round(min(t, max(0.05, dur - 0.05)), 2), "score": sc,
+                              "sharp": sharp, "luma": mean, "hash": dhash(im)})
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
     if not cands:
         return []
+    cands.sort(key=lambda c: c["t"])
+    scene = 1
+    for idx, c in enumerate(cands):
+        if idx > 0 and hamming(cands[idx - 1]["hash"], c["hash"]) >= 18:
+            scene += 1
+        c["scene"] = scene
+    for idx, c in enumerate(cands):
+        nbrs = [cands[j]["sharp"] for j in (idx - 1, idx + 1)
+                if 0 <= j < len(cands) and cands[j]["scene"] == c["scene"]]
+        c["eff_score"] = c["score"] * 0.65 if (nbrs and c["sharp"] < 0.70 * max(nbrs)) else c["score"]
+
     gap = min_gap if min_gap is not None else max(0.6, dur / (count * 1.6))
-    best = sorted(cands, key=lambda c: -c["score"])
-    floor = best[0]["score"] * 0.25          # never keep a frame 4x worse than the best
+    best = sorted(cands, key=lambda c: -c["eff_score"])
+    floor = best[0]["eff_score"] * 0.25          # never keep a frame 4x worse than the best
     chosen = []
-    for c in best:
-        if len(chosen) >= count or c["score"] < floor:
-            break
+
+    def accept(c):
+        if len(chosen) >= count or c["eff_score"] < floor:
+            return False
         if any(abs(c["t"] - k["t"]) < gap for k in chosen):
-            continue
+            return False
         if any(hamming(c["hash"], k["hash"]) < 10 for k in chosen):
-            continue                          # the same shot, a moment later
+            return False
         chosen.append(c)
+        return True
+
+    # Pass 1: pull the sharpest clean frame from distinct scenes first.
+    seen_scenes = {}
+    for c in best:
+        if c["scene"] not in seen_scenes:
+            seen_scenes[c["scene"]] = c
+    for c in seen_scenes.values():
+        if len(chosen) >= count:
+            break
+        accept(c)
+    # Pass 2: fill remaining budget with the highest overall frames.
+    for c in best:
+        if len(chosen) >= count:
+            break
+        if c not in chosen:
+            accept(c)
     chosen.sort(key=lambda c: c["t"])
 
     saved = []
     for c in chosen:
         name = "%s_t%06.2f.%s" % (stem, c["t"], fmt)
         dest = os.path.join(out_dir, name)
-        vf = tonemap_chain(hdr) + ("scale='if(gt(iw,ih),min(%d,iw),-2)':'if(gt(iw,ih),-2,min(%d,ih))'" % (max_px, max_px))
-        cmd = ["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % c["t"], "-i", video,
-               "-frames:v", "1", "-vf", vf]
-        cmd += (["-q:v", "2"] if fmt == "jpg" else [])
-        cmd.append(dest)
-        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
-        if r.returncode == 0 and os.path.exists(dest):
+        if extract_frame(video, c["t"], dest, max_px, fmt, hdr):
+            with Image.open(dest) as ex:
+                ew, eh = ex.size
             saved.append({"file": name, "video": os.path.basename(video), "t": c["t"],
-                          "score": round(c["score"], 1), "sharpness": round(c["sharp"], 1),
+                          "scene": c["scene"], "orient": orient_of(ew, eh),
+                          "score": round(c["eff_score"], 1), "sharpness": round(c["sharp"], 1),
                           "luma": round(c["luma"], 1), "hdr": hdr})
-    print("  %-40s %5.1fs  %s%d candidates -> %d frames" %
-          (os.path.basename(video)[:40], dur, "HDR->SDR  " if hdr else "", len(cands), len(saved)))
+    print("  %-40s %5.1fs  %s%d candidates -> %d scenes -> %d frames" %
+          (os.path.basename(video)[:40], dur, "HDR->SDR  " if hdr else "", len(cands), scene, len(saved)))
+    return saved
+
+
+def pick_around(video, out_dir, around_times, span, step, max_px, fmt):
+    dur, hdr = probe(video)
+    if dur <= 0:
+        print("  SKIP %s (no duration)" % os.path.basename(video))
+        return []
+    stem = os.path.splitext(os.path.basename(video))[0]
+    step = max(0.05, step)
+    stamps = set()
+    for center in around_times:
+        t = center - span
+        while t <= center + span + 1e-6:
+            stamps.add(round(max(0.05, min(max(0.05, dur - 0.05), t)), 2))
+            t += step
+    saved = []
+    for t in sorted(stamps):
+        name = "%s_around_t%06.2f.%s" % (stem, t, fmt)
+        dest = os.path.join(out_dir, name)
+        if extract_frame(video, t, dest, max_px, fmt, hdr):
+            with Image.open(dest) as ex:
+                sc, sharp, mean = score(ex)
+                ew, eh = ex.size
+            saved.append({"file": name, "video": os.path.basename(video), "t": t,
+                          "scene": 0, "orient": orient_of(ew, eh),
+                          "score": round(sc, 1), "sharpness": round(sharp, 1),
+                          "luma": round(mean, 1), "hdr": hdr})
+    print("  %-40s %5.1fs  %saround %s -> %d neighbor frame(s)" %
+          (os.path.basename(video)[:40], dur, "HDR->SDR  " if hdr else "",
+           ",".join("%.2f" % x for x in around_times), len(saved)))
     return saved
 
 
@@ -175,17 +261,68 @@ def contact(out_dir, rows):
     from PIL import ImageDraw
     cols, cw, ch = 4, 270, 480
     n = len(rows)
-    sheet = Image.new("RGB", (cols * cw, ((n + cols - 1) // cols) * (ch + 26)), (14, 14, 16))
+    sheet = Image.new("RGB", (cols * cw, ((n + cols - 1) // cols) * (ch + 28)), (14, 14, 16))
     d = ImageDraw.Draw(sheet)
     for i, r in enumerate(rows):
         with Image.open(os.path.join(out_dir, r["file"])) as im:
-            im = im.convert("RGB")
-            im.thumbnail((cw - 8, ch - 8))
-            x, y = (i % cols) * cw, (i // cols) * (ch + 26)
-            sheet.paste(im, (x + 4, y + 4))
-            d.text((x + 6, y + ch + 6), "%s  %.1fs  sharp %d" % (r["video"][:18], r["t"], r["sharpness"]),
-                   fill=(220, 220, 220))
+            im = ImageOps.contain(im.convert("RGB"), (cw - 10, ch - 10), Image.LANCZOS)
+            x, y = (i % cols) * cw, (i // cols) * (ch + 28)
+            d.rectangle((x + 4, y + 4, x + cw - 5, y + ch - 5), fill=(24, 24, 28))
+            sheet.paste(im, (x + 5 + (cw - 10 - im.width) // 2, y + 5 + (ch - 10 - im.height) // 2))
+            sc_tag = "S%d" % r["scene"] if r.get("scene") else "ADJ"
+            ori = {"portrait": "9:16", "landscape": "16:9", "square": "1:1"}.get(r.get("orient", ""), "")
+            label = "%s %s %s s%d" % (fmt_ts(r["t"]), sc_tag, ori, r["sharpness"])
+            d.text((x + 8, y + ch + 7), label[:34], fill=(225, 225, 225))
     sheet.save(os.path.join(out_dir, "_frames.png"))
+
+
+def picker_html(out_dir, rows):
+    if not rows:
+        return
+    cards = []
+    for r in rows:
+        cmd = 'python scripts/frames.py --video "%s" --around %.2f --out "%s"' % (
+            r["video"], r["t"], os.path.basename(os.path.abspath(out_dir)) or "photos")
+        sc_badge = ("Scene " + str(r["scene"])) if r.get("scene") else "Neighbor"
+        cards.append(
+            '<article class="card">'
+            '<div class="thumb"><img src="' + html_lib.escape(r["file"]) + '" alt=""></div>'
+            '<div class="meta">'
+            '<div class="top"><b>' + html_lib.escape(fmt_ts(r["t"])) + '</b>'
+            '<span>' + html_lib.escape(sc_badge) + ' · ' + html_lib.escape(r.get("orient", "")) + '</span></div>'
+            '<div class="sub">' + html_lib.escape(r["file"]) + '</div>'
+            '<div class="stats">sharp ' + str(r["sharpness"]) + ' · luma ' + str(r["luma"]) + '</div>'
+            '<button type="button" data-cmd="' + html_lib.escape(cmd) + '">Copy --around cmd</button>'
+            '</div></article>'
+        )
+    doc = (
+        "<!DOCTYPE html><html><head><meta charset='utf-8'>"
+        "<title>Extracted Video Frames</title><style>"
+        "*{box-sizing:border-box}body{margin:0;background:#101013;color:#eae8e3;"
+        "font:13.5px/1.45 ui-sans-serif,system-ui,sans-serif;padding:24px}"
+        "header{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}"
+        "h1{margin:0;font-size:18px}header span{color:#8e8b85}"
+        ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}"
+        ".card{background:#18181d;border:1px solid #2a2a32;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}"
+        ".thumb{aspect-ratio:3/4;background:#0c0c0f;display:grid;place-items:center;overflow:hidden}"
+        ".thumb img{width:100%;height:100%;object-fit:contain}"
+        ".meta{padding:10px 12px;display:flex;flex-direction:column;gap:5px}"
+        ".top{display:flex;justify-content:space-between;align-items:center}.top span{font-size:11.5px;color:#9a9790}"
+        ".sub{font-size:11px;color:#8e8b85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+        ".stats{font-size:11.5px;color:#c9c5bc}"
+        "button{margin-top:4px;font:inherit;font-size:11.5px;padding:6px 8px;border-radius:7px;"
+        "border:1px solid #32323c;background:#23232a;color:#eae8e3;cursor:pointer}"
+        "button:hover{background:#30303a}"
+        "</style></head><body><header><h1>Video Frame Picker</h1>"
+        "<span>" + str(len(rows)) + " frame(s) · copy --around command to grab ±0.3s beats</span></header>"
+        "<div class='grid'>" + "".join(cards) + "</div><script>"
+        "document.querySelectorAll('[data-cmd]').forEach(function(b){b.onclick=function(){"
+        "if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.cmd);"
+        "b.textContent='Copied!';setTimeout(function(){b.textContent='Copy --around cmd';},1400);};});"
+        "</script></body></html>"
+    )
+    with open(os.path.join(out_dir, "_frames.html"), "w", encoding="utf-8") as fh:
+        fh.write(doc)
 
 
 def main():
@@ -198,6 +335,9 @@ def main():
     ap.add_argument("--min-gap", type=float, default=None)
     ap.add_argument("--max", type=int, default=2160)
     ap.add_argument("--format", choices=["jpg", "png"], default="jpg")
+    ap.add_argument("--around", type=float, action="append", default=[], help="grab neighbor frames around timestamp (s)")
+    ap.add_argument("--span", type=float, default=0.6, help="half-window in seconds for --around")
+    ap.add_argument("--step", type=float, default=0.3, help="step in seconds for --around")
     a = ap.parse_args()
 
     need("ffmpeg"); need("ffprobe")
@@ -214,7 +354,10 @@ def main():
     rows = []
     for c in clips:
         try:
-            rows += pick(c, a.out, a.count, a.min_gap, a.max, a.format)
+            if a.around:
+                rows += pick_around(c, a.out, a.around, a.span, a.step, a.max, a.format)
+            else:
+                rows += pick(c, a.out, a.count, a.min_gap, a.max, a.format)
         except Exception as e:                       # one bad clip must not stop the rest
             print("  SKIP %s (%s)" % (os.path.basename(c), e))
 
@@ -222,9 +365,11 @@ def main():
     with open(log, "w", encoding="utf-8") as fh:
         json.dump(rows, fh, indent=1, ensure_ascii=False)
     contact(a.out, rows)
+    picker_html(a.out, rows)
     print("\n%d frame(s) -> %s" % (len(rows), a.out))
     if rows:
         print("contact sheet: %s" % os.path.join(a.out, "_frames.png"))
+        print("frame picker:  %s" % os.path.join(a.out, "_frames.html"))
         print("next: python scripts/analyze.py --photos %s --out <work>/analysis.json --resize <work>/photos" % a.out)
 
 

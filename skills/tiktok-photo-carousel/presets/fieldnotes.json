@@ -96,5 +96,5 @@
     "caption-bar",
     "end-card"
   ],
-  "css": ".slide[data-preset='fieldnotes'] .sub{font-family:var(--font-hand);font-size:max(40px,calc(var(--fs)*.46));font-weight:700;line-height:1.12}.slide[data-preset='fieldnotes'][data-template='end-card']{background:var(--paper);color:var(--ink-dark)}.slide[data-preset='fieldnotes'][data-template='end-card'] .sub{color:var(--accent);opacity:1}.slide[data-preset='fieldnotes'][data-template='end-card'] .cta{border-color:var(--accent);color:var(--accent)}.slide[data-preset='fieldnotes'] .headline mark{color:inherit}"
+  "css": ".slide[data-preset='fieldnotes'] .sub{font-family:var(--font-hand);font-size:max(40px,calc(var(--fs)*.46));font-weight:700;line-height:1.12}.slide[data-preset='fieldnotes'][data-template='end-card']{background:var(--paper);color:var(--ink-dark)}.slide[data-preset='fieldnotes'][data-template='end-card'] .sub{color:var(--accent);opacity:1}.slide[data-preset='fieldnotes'][data-template='end-card'] .cta{border-color:var(--accent);color:var(--accent)}.slide[data-preset='fieldnotes'][data-hl='plain'] .headline mark{color:inherit}"
 }

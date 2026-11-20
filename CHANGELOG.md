@@ -1,12 +1,29 @@
 # Changelog
 
-## Unreleased
+## 3.2.0
+
+Major engine, template, studio, gallery, and pipeline upgrade (still 100% real user photos, video frames, and code-drawn art — zero AI imagery). Also rolls up the five reference-led families (`Sunlit`, `Together`, `Harvest`, `Weekender`, `Dew`) alongside:
+
+### Added
+- **Multi-platform canvases & safe zones**: `build.js --format` and `export.js --formats` now target `tiktok-9x16` (`1080x1920`), `ig-4x5` (`1080x1350`), `ig-3x4` (`1080x1440`), `square-1x1` (`1080x1080`), and `editorial-clean` (`1080x1350`) with Instagram chrome previews and format-aware audits.
+- **9 new real-photo & video-still templates (46 total)**: `triptych-strip`, `contact-sheet`, `inset-editorial`, `native-caption`, `whisper-editorial`, `numbered-editorial`, `spec-card`, `photo-close`, and `seamless-pan` (`left`/`right`/`mid`/`left-3`/`right-3`).
+- **Interactive HTML Showcase Gallery (`scripts/gallery.js`)**: builds a standalone single-file `examples/gallery.html` (`npm run gallery`) to filter all 46 templates × 15 presets, switch formats & grades live, inspect phones, and copy `deck.json` snippets.
+- **Upgraded Review Studio (`html/shell.html`, `engine.js`, `apply-edits.js`)**: swipe-strip view (`W`), profile grid crop masks (`G`: `1:1`/`3:4`), platform UI cycling (`C`: Off/TikTok/IG), Crop & Tune mode (`F`: drag photo focus & annotation coordinates, zoom/scrim/grade controls), preview zoom slider, and slide reordering — all merged cleanly back into `deck.json`.
+- **Non-destructive SVG photo grades & typography controls**: 7 sRGB SVG colour grades (`natural`, `kodak-warm`, `fuji-matte`, `cafe-amber`, `editorial-muted`, `disposable-flash`, `silver-bw`), photo-tinted multi-stop scrims (`--scrim-rgb`), `scaleMode` (`poster`/`editorial`/`native`/`whisper`), inline `_italic_` serif emphasis, `italic`/`pill`/`glass` highlights, and Latin orphan guard.
+- **Smarter video & photo pipeline (`frames.py`, `analyze.py`)**: scene-cut detection, motion-blur neighbor stability penalty, `--around` ±0.3 s capture mode, and `_frames.html` picker in `frames.py`; `aspect`, `subjectBox`, `faceHint`, `bestBand` (`pos: "auto"`), `recommendedTemplates`, and `suggestedGrade` in `analyze.py`.
+- **Style-DNA Reference Schema & showcase GIFs**: structured preset extraction spec in `references/reference-styles.md`, plus `examples/make_gifs.py` (`presets-loop.gif`, `studio-loop.gif`).
+
+### Changed
+- Polished 8 legacy templates (`notes-card`, `frosted-card`, `film-strip` SVG sprockets, `torn-reveal` multi-layer tear, `polaroid-stack` translucent tape, `compare`, `bento`, `index-card`).
+- Decoupled `riso.json` from its 17-template allowlist and broadened preset template compatibility + Google Font hygiene (`serif` tokens added, generic fallbacks replaced).
+- Expanded `selftest.js` to **372 slides** across **54 template cases, 15 presets, 21 generators**, plus multi-format exports, gallery rendering, visual studio edits, and `frames.py --around`.
+
+## Earlier Unreleased Notes (rolled into 3.2.0)
 
 - Keep generated sparkles clear of annotation labels, including when Liminal
   is paired with Dew layouts. Add a geometry regression check.
 
-Five reference-led families add 15 layouts, bringing the library to **15
-presets, 37 templates and 9 covers**. Includes runnable decks, refreshed
+Five reference-led families add 15 layouts, bringing the library from 22 to 37 templates before the 3.2.0 expansion to **15 presets, 46 templates and 9 covers**. Includes runnable decks, refreshed
 full-library galleries, reference breakdowns and a style selection guide.
 
 - Add Dew: paired routine photos, rounded sans type and positioned annotations. Include label copy in studio editing, edits merging, copy lint, safe zones and pixel contrast auditing.

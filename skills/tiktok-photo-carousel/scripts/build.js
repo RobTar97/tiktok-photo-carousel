@@ -8,6 +8,7 @@
  * Options:
  *   --deck      the deck (required)
  *   --out       output html (default: next to the deck, carousel.html)
+ *   --format    canvas profile: tiktok-9x16 | ig-4x5 | ig-3x4 | square-1x1 | editorial-clean
  *   --analysis  analysis.json from scripts/analyze.py (default: beside the deck)
  *   --brand     brand kit to merge under the deck's own theme
  *   --photos    photo folder, if deck.photos is not set
@@ -54,6 +55,51 @@ const brand = brandArg && brandArg !== true ? readJSON(path.resolve(brandArg)) :
 
 const warnings = [];
 const errors = [];
+
+/* --- canvas formats & safe-zone profiles ------------------------------- */
+const FORMATS = {
+  "tiktok-9x16": {
+    format: "tiktok-9x16", w: 1080, h: 1920, chrome: "tiktok", gridCrop: "1:1",
+    maxSlides: 35, maxCaption: 4000,
+    safe: { top: 0.085, bottom: 0.15, side: 0.07, rail: 0.16, railTop: 0.42, counter: 0.12 },
+  },
+  "ig-4x5": {
+    format: "ig-4x5", w: 1080, h: 1350, chrome: "instagram", gridCrop: "1:1",
+    maxSlides: 20, maxCaption: 2200,
+    safe: { top: 0.055, bottom: 0.075, side: 0.065, rail: 0, railTop: 1, counter: 0 },
+  },
+  "ig-3x4": {
+    format: "ig-3x4", w: 1080, h: 1440, chrome: "instagram", gridCrop: "3:4",
+    maxSlides: 20, maxCaption: 2200,
+    safe: { top: 0.055, bottom: 0.075, side: 0.065, rail: 0, railTop: 1, counter: 0 },
+  },
+  "square-1x1": {
+    format: "square-1x1", w: 1080, h: 1080, chrome: "instagram", gridCrop: "1:1",
+    maxSlides: 20, maxCaption: 2200,
+    safe: { top: 0.065, bottom: 0.065, side: 0.065, rail: 0, railTop: 1, counter: 0 },
+  },
+  "editorial-clean": {
+    format: "editorial-clean", w: 1080, h: 1350, chrome: "none", gridCrop: "none",
+    maxSlides: 35, maxCaption: 4000,
+    safe: { top: 0.05, bottom: 0.05, side: 0.06, rail: 0, railTop: 1, counter: 0 },
+  },
+};
+const FORMAT_ALIASES = {
+  "tiktok": "tiktok-9x16", "9:16": "tiktok-9x16",
+  "instagram": "ig-4x5", "ig": "ig-4x5", "4:5": "ig-4x5",
+  "instagram-3x4": "ig-3x4", "3:4": "ig-3x4",
+  "square": "square-1x1", "1:1": "square-1x1",
+  "clean": "editorial-clean", "universal": "editorial-clean",
+};
+const formatArg = argv("format");
+const rawFormat = String(formatArg && formatArg !== true ? formatArg : (deck.format || "tiktok-9x16")).toLowerCase().trim();
+const canonicalFormat = FORMATS[rawFormat] ? rawFormat : FORMAT_ALIASES[rawFormat];
+if (!canonicalFormat) {
+  errors.push(`unknown format "${rawFormat}" - available: ${Object.keys(FORMATS).join(", ")}`);
+}
+const fmt = FORMATS[canonicalFormat || "tiktok-9x16"];
+deck.canvas = { format: fmt.format, w: fmt.w, h: fmt.h, chrome: fmt.chrome, gridCrop: fmt.gridCrop };
+deck.safe = Object.assign({}, fmt.safe, deck.safe || {});
 
 /* --- presets ------------------------------------------------------------
    A preset is a complete ready-made look: fonts, colours, texture, the art
@@ -111,9 +157,18 @@ if (rel && !rel.endsWith("/")) rel += "/";
 deck.photoBase = deck.photoBase != null ? deck.photoBase : rel;
 
 /* --- per-slide defaults from the photo analysis ----------------------- */
+const DEFAULT_POS = {
+  "native-caption": "middle",
+  "whisper-editorial": "lower",
+  "inset-editorial": "lower",
+  "seamless-pan": "lower",
+  "spec-card": "lower",
+};
 deck.grids = {};
 deck.slides.forEach((s, i) => {
-  s.pos = s.pos || "upper";
+  const a0 = s.photo ? analysis[s.photo] : null;
+  if (s.pos === "auto") s.pos = (a0 && a0.bestBand) || DEFAULT_POS[s.template] || "upper";
+  else s.pos = s.pos || DEFAULT_POS[s.template] || "upper";
   const used = [].concat(s.photo || [], s.photos || []);
   used.forEach((p) => {
     if (!fs.existsSync(path.join(photosDir, p))) warnings.push(`slide ${i + 1}: photo not found - ${p}`);
@@ -122,7 +177,20 @@ deck.slides.forEach((s, i) => {
   const a = s.photo ? analysis[s.photo] : null;
   if (!a) return;
 
-  const band = a.bands[s.pos] || a.bands.upper;
+  const a2 = s.photos && s.photos[1] ? analysis[s.photos[1]] : null;
+  let band = a.bands[s.pos] || a.bands.upper;
+  if (["index-card", "film-strip", "inset-editorial"].includes(s.template)) {
+    band = a.bands.lower || band;
+  } else if (["numbered-moment", "diary-note", "numbered-editorial"].includes(s.template)) {
+    const low = a.bands.lower || band;
+    band = low.scrim > band.scrim ? low : band;
+  } else if (s.template === "diary-stack") {
+    const mid = a.bands.middle || band;
+    const low = (a2 && a2.bands.lower) || a.bands.lower || band;
+    band = low.scrim > mid.scrim ? low : mid;
+  } else if (["cover", "cover-italic", "cover-diary", "cover-word", "soft-close", "photo-close"].includes(s.template)) {
+    band = a.bands.middle || band;
+  }
   if (s.scrim == null) s.scrim = band.scrim;
   if (s.shadow == null) s.shadow = band.needsShadow;
   if (!s.focus) s.focus = a.focus;
@@ -153,17 +221,26 @@ function fontsTag() {
     if (!fam || GENERIC.test(fam) || specs.has(fam)) return;
     specs.set(fam, fam + ":wght@" + weights);
   };
+  const addSerif = (css) => {
+    const fam = familyOf(css);
+    if (!fam || GENERIC.test(fam) || specs.has(fam)) return;
+    specs.set(fam, fam + ":ital,wght@0,400;0,600;1,400;1,600");
+  };
   const fromTheme = (t) => {
     if (!t) return;
     (t.googleFonts || []).forEach(addSpec);
     addFam(t.display, "400;600;700;800;900");
     addFam(t.text, "300;400;500;600");
+    addSerif(t.serif);
     addFam(t.hand, "400;700");
     addFam(t.mono, "400;700");
   };
   fromTheme(theme);
   Object.values(deck.presets).forEach((p) => fromTheme(p.theme));
   deck.slides.forEach((s) => s.fonts && fromTheme(s.fonts));
+  const needsItalicSerif = theme.highlight === "italic" ||
+    deck.slides.some((s) => s.highlight === "italic" || /(^|[^A-Za-z0-9_])_[^_\n]+_(?=$|[^A-Za-z0-9_])/.test(String(s.text || "")));
+  if (needsItalicSerif && !theme.serif) addSerif("Cormorant Garamond");
   if (!specs.size) return "";
   const q = [...specs.values()].map((v) => "family=" + v.replace(/ /g, "+")).join("&");
   return (
@@ -177,7 +254,7 @@ function fontsTag() {
    Photo mode auto-advances every few seconds and most people read on a
    phone at arm's length. These are mechanical checks; the judgement of
    whether a hook is any good lives in references/hooks.md.              */
-const words = (s) => String(s || "").replace(/\*|\/\//g, " ").trim().split(/\s+/).filter(Boolean);
+const words = (s) => String(s || "").replace(/\*|_|\/\//g, " ").trim().split(/\s+/).filter(Boolean);
 const FILLER = ["amazing", "must-see", "must see", "hidden gem", "unlock", "elevate", "seamless",
   "unleash", "game-changer", "game changer", "next-level", "next level", "breathtaking",
   "stunning", "incredible", "you won't believe", "insane", "ultimate"];
@@ -192,26 +269,32 @@ function lintCopy() {
   // judge each slide's copy, skip the rules about the deck as a whole.
   const board = deck.board === true;
   if (!board && n < 3) lint.push(["warn", `only ${n} slide(s) - a carousel needs at least 3 to earn a swipe`]);
-  if (!board && n > 35) lint.push(["error", `${n} slides - TikTok photo mode takes at most 35`]);
-  else if (!board && n > 12) lint.push(["warn", `${n} slides - swipe-through drops off past ~10; cut or split into a part 2`]);
+  if (!board && n > fmt.maxSlides) {
+    lint.push(["error", fmt.format === "tiktok-9x16"
+      ? `${n} slides - TikTok photo mode takes at most ${fmt.maxSlides}`
+      : `${n} slides - ${fmt.format} takes at most ${fmt.maxSlides}`]);
+  } else if (!board && n > 12) lint.push(["warn", `${n} slides - swipe-through drops off past ~10; cut or split into a part 2`]);
 
   const first = deck.slides[0] || {};
-  if (!board && !/^cover/.test(first.template || "")) {
-    lint.push(["warn", `slide 1 is "${first.template}" - the first image is the cover and the profile grid crops it to 1:1; use the cover template`]);
+  if (!board && fmt.gridCrop !== "none" && !/^cover/.test(first.template || "")) {
+    lint.push(["warn", `slide 1 is "${first.template}" - the first image is the cover and the profile grid crops it to ${fmt.gridCrop}; use the cover template`]);
   }
   const hook = words(first.text);
   if (!ja && hook.length > 12) lint.push(["error", `hook is ${hook.length} words - keep it under 9 so it reads before the thumb moves`]);
   else if (!ja && hook.length > 9) lint.push(["warn", `hook is ${hook.length} words - aim for 5-9`]);
-  if (ja && String(first.text || "").replace(/\*|\s|\/\//g, "").length > 20) {
-    lint.push(["warn", `hook is ${String(first.text).replace(/\*|\s|\/\//g, "").length} characters - Japanese hooks read best under ~16`]);
+  if (ja && String(first.text || "").replace(/\*|_|\s|\/\//g, "").length > 20) {
+    lint.push(["warn", `hook is ${String(first.text).replace(/\*|_|\s|\/\//g, "").length} characters - Japanese hooks read best under ~16`]);
   }
 
   let ctas = 0, loud = 0;
   const never = ((deck.brandRules && deck.brandRules.never) || []).map((w) => w.toLowerCase());
   deck.slides.forEach((s, i) => {
     const at = `slide ${i + 1}`;
-    const all = [s.kicker, s.text, s.sub, s.cta].concat((s.annotations || []).map((a) => a.text)).filter(Boolean).join(" ");
-    const count = ja ? all.replace(/\s|\*|\/\//g, "").length / 2.5 : words(all).length;
+    const specVals = Array.isArray(s.specs) ? s.specs.map((r) => r && r.value).filter(Boolean) : [];
+    const all = [s.kicker, s.text, s.sub, s.cta]
+      .concat((s.annotations || []).map((a) => a.text), specVals)
+      .filter(Boolean).join(" ");
+    const count = ja ? all.replace(/\s|\*|_|\/\//g, "").length / 2.5 : words(all).length;
     // ~4 words a second on a phone; photo mode moves on after 3-5 seconds.
     if (count > 18) lint.push(["error", `${at}: ~${Math.round(count)} words - nobody reads that before it advances; split the slide`]);
     else if (count > 14) lint.push(["warn", `${at}: ~${Math.round(count)} words - tight for a 3-4 second slide`]);
@@ -219,8 +302,9 @@ function lintCopy() {
     if (marks > 1) lint.push(["warn", `${at}: ${marks} highlights - one per slide, or none of them stands out`]);
     if (s.cta || s.role === "cta") ctas++;
     if (LOUD.indexOf(s.template) >= 0) loud++;
-    // Numbered lists and candid diaries deliberately repeat their composition.
-    if (!board && i > 0 && s.template === deck.slides[i - 1].template && !["numbered-moment", "diary-note", "routine-pair"].includes(s.template)) {
+    // Numbered lists, candid diaries, pans and native series can repeat intentionally.
+    if (!board && i > 0 && s.template === deck.slides[i - 1].template &&
+        !["numbered-moment", "diary-note", "routine-pair", "numbered-editorial", "native-caption", "triptych-strip", "seamless-pan", "spec-card"].includes(s.template)) {
       lint.push(["warn", `${at}: same template as the slide before - neighbours should differ`]);
     }
     const low = all.toLowerCase();
@@ -253,8 +337,10 @@ const css = fs.readFileSync(path.join(HERE, "html", "templates.css"), "utf8") +
 const js = fs.readFileSync(path.join(HERE, "html", "art.js"), "utf8") + "\n" +
   fs.readFileSync(path.join(HERE, "html", "engine.js"), "utf8");
 
+const formatLabel = fmt.format !== "tiktok-9x16" ? `${fmt.format} (${fmt.w}x${fmt.h}) · ` : "";
 const meta =
   deck.slides.length + " slides · " +
+  formatLabel +
   (deck.preset ? deck.preset.name + " · " : "") +
   [...new Set(deck.slides.map((s) => s.template))].join(" · ");
 
@@ -303,7 +389,11 @@ function lintCaption() {
   const lines = body.split("\n").map((l) => l.trim()).filter(Boolean);
   const first = lines[0] || "";
   const tags = body.match(/(^|\s)#[^\s#]+/g) || [];
-  if (body.length > 4000) out.push(["error", `caption is ${body.length} characters - TikTok's limit is 4,000`]);
+  if (body.length > fmt.maxCaption) {
+    out.push(["error", fmt.format === "tiktok-9x16"
+      ? `caption is ${body.length} characters - TikTok's limit is 4,000`
+      : `caption is ${body.length} characters - ${fmt.format}'s limit is ${fmt.maxCaption.toLocaleString()}`]);
+  }
   if (first.length > 100) out.push(["warn", `caption's first line is ${first.length} characters - most people only see the first line before "more"`]);
   if (/#/.test(first)) out.push(["warn", "caption opens with a hashtag - lead with the hook and its search keyword"]);
   if (tags.length && (tags.length < 3 || tags.length > 5)) out.push(["warn", `${tags.length} hashtags - 3-5 that match the photos beat a wall of them`]);

@@ -31,7 +31,8 @@
       "photo": "sea.jpg",
       "edgeLabel": "nanko bay",
       "text": "A rule, a vertical label",
-      "sub": "and the headline hanging off it"
+      "sub": "and the headline hanging off it",
+      "scrim": 0.57
     },
     {
       "role": "build",

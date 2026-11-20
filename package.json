@@ -1,8 +1,8 @@
 {
   "name": "tiktok-photo-carousel",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "private": true,
-  "description": "Agent skill that turns your own photos and video clips into TikTok photo-mode carousels - fifteen style presets, 37 templates, code-drawn art, a review studio, and a readability audit. No AI image generation.",
+  "description": "Agent skill that turns your own photos and video clips into TikTok photo-mode carousels - fifteen style presets, 46 templates, code-drawn art, an interactive review studio, and a readability audit. No AI image generation.",
   "keywords": [
     "tiktok",
     "carousel",
@@ -30,7 +30,9 @@
   "scripts": {
     "test": "node skills/tiktok-photo-carousel/scripts/selftest.js",
     "selftest": "node skills/tiktok-photo-carousel/scripts/selftest.js",
-    "examples": "python examples/render.py"
+    "gallery": "node skills/tiktok-photo-carousel/scripts/gallery.js",
+    "examples": "python examples/render.py",
+    "gifs": "python examples/make_gifs.py"
   },
   "devDependencies": {
     "playwright": "^1.49.0"

@@ -110,11 +110,16 @@ def background_under(bg_img, box, text_rgb, own_bg=False, holes=(), body=False):
         hgt = y2 - y1
         y1, y2 = y1 + int(hgt * 0.24), y2 - int(hgt * 0.26)
     if own_bg:
-        # Sample inside the chip or band. A marker band is inset from the top
-        # and bottom of the line box, and those slivers hold no glyph - they
-        # would otherwise report the ground as the word's background.
+        # Sample inside the chip or band. A marker band or rounded pill is
+        # inset from the edge of the line box, where outer corners would
+        # otherwise sample the photo behind the chip instead of the chip.
         iy = max(3, int((y2 - y1) * 0.18))
-        x1, y1, x2, y2 = x1 + 3, y1 + iy, x2 - 3, y2 - iy
+        ix = max(3, min(14, int((y2 - y1) * 0.18)))
+        if x2 - x1 > ix * 2 + 4:
+            x1, x2 = x1 + ix, x2 - ix
+        else:
+            x1, x2 = x1 + 3, x2 - 3
+        y1, y2 = y1 + iy, y2 - iy
     else:
         x1, y1 = max(0, x1 - 2), max(0, y1 - 2)
         x2, y2 = min(bg_img.width, x2 + 2), min(bg_img.height, y2 + 2)
@@ -141,14 +146,23 @@ def background_under(bg_img, box, text_rgb, own_bg=False, holes=(), body=False):
 
 
 def audit_cover(out_dir, rep):
-    """Write the 1:1 crop the profile grid applies, and say what it loses."""
+    """Write the profile grid crop, and say what it loses."""
     name = rep.get("cover")
     if not name or not os.path.exists(os.path.join(out_dir, name)):
         return []
+    grid_crop = (rep.get("canvas") or {}).get("gridCrop", "1:1")
+    if grid_crop == "none":
+        return []
     im = Image.open(os.path.join(out_dir, name)).convert("RGB")
-    side = im.width
-    top = (im.height - side) // 2
-    im.crop((0, top, side, top + side)).save(os.path.join(out_dir, "_cover_grid.png"))
+    if grid_crop == "3:4":
+        crop_h = int(round(im.width * 4 / 3))
+    else:
+        crop_h = im.width
+    if im.height <= crop_h + 2:
+        im.save(os.path.join(out_dir, "_cover_grid.png"))
+        return []
+    top = (im.height - crop_h) // 2
+    im.crop((0, top, im.width, top + crop_h)).save(os.path.join(out_dir, "_cover_grid.png"))
 
     notes = []
     for b in rep.get("boxes", []):
@@ -157,9 +171,9 @@ def audit_cover(out_dir, rep):
         if b["el"] == "swipe":
             continue
         y1, y2 = b["box"][1], b["box"][3]
-        if y1 < top or y2 > top + side:
-            notes.append("cover %s leaves the 1:1 grid crop (y %d-%d, crop is %d-%d)"
-                         % (b["el"], y1, y2, top, top + side))
+        if y1 < top or y2 > top + crop_h:
+            notes.append("cover %s leaves the %s grid crop (y %d-%d, crop is %d-%d)"
+                         % (b["el"], grid_crop, y1, y2, top, top + crop_h))
     return notes
 
 
@@ -294,14 +308,15 @@ def main():
     cover_notes = audit_cover(a.out, rep)
 
     print()
+    grid_crop = (rep.get("canvas") or {}).get("gridCrop", "1:1")
     if cover_notes:
         print("cover:")
         for n in cover_notes:
             print("  ! " + n)
         warns += cover_notes
-    elif rep.get("cover"):
-        print("cover: %s survives the 1:1 profile crop  -> _cover_grid.png"
-              % rep["cover"])
+    elif rep.get("cover") and grid_crop != "none":
+        print("cover: %s survives the %s profile crop  -> _cover_grid.png"
+              % (rep["cover"], grid_crop))
 
     if fails:
         print("\nFAIL (%d):" % len(fails))

@@ -1,4 +1,11 @@
 {
+  "canvas": {
+    "format": "tiktok-9x16",
+    "w": 1080,
+    "h": 1920,
+    "chrome": "tiktok",
+    "gridCrop": "1:1"
+  },
   "slides": [
     "01.jpg",
     "02.jpg",
@@ -190,7 +197,7 @@
       "scrim": null,
       "hasPhoto": true,
       "weight": "500",
-      "text": "A window on the bay"
+      "text": "A window on the bay"
     },
     {
       "holes": [],
@@ -283,10 +290,10 @@
       "role": "build",
       "template": "notes-card",
       "box": [
-        136,
-        1114,
-        804,
-        1394
+        132,
+        1118,
+        808,
+        1398
       ],
       "color": "rgb(26, 26, 26)",
       "ownBg": "rgba(0, 0, 0, 0)",
@@ -304,12 +311,12 @@
       "role": "build",
       "template": "notes-card",
       "box": [
-        136,
-        1423,
-        710,
-        1555
+        132,
+        1427,
+        713,
+        1560
       ],
-      "color": "rgba(26, 26, 26, 0.6)",
+      "color": "rgba(26, 26, 26, 0.62)",
       "ownBg": "rgba(0, 0, 0, 0)",
       "ownBgImage": false,
       "fontSize": 50,
@@ -442,7 +449,7 @@
       "scrim": 0.66,
       "hasPhoto": true,
       "weight": "800",
-      "text": "look at this bit"
+      "text": "look at this bit"
     },
     {
       "holes": [],
@@ -463,7 +470,7 @@
       "scrim": null,
       "hasPhoto": true,
       "weight": "700",
-      "text": "and you get itto yourself"
+      "text": "and you get itto yourself"
     },
     {
       "holes": [],

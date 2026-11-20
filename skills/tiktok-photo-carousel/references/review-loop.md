@@ -31,13 +31,17 @@ none of it reaches the export.
 
 | Key | Button | What it does |
 |---|---|---|
-| `P` | Play | The deck as a viewer meets it: phone frame, TikTok interface, auto-advancing. Arrows move, space pauses, Esc closes. |
-| `X` | Safe zones | Shades what TikTok covers, and the 1:1 crop the profile grid keeps |
-| `C` | TikTok UI | Draws the interface over every slide in the grid |
+| `P` | Play | The deck as a viewer meets it: phone frame, active platform UI, auto-advancing. Arrows move, space pauses, Esc closes. |
+| `W` | Strip | Toggles horizontal swipe-strip scrolling vs grid overview |
+| `X` | Safe zones | Shades what the target platform covers, and the profile grid crop band |
+| `G` | Grid crop | Cycles Off / `1:1` / `3:4` translucent profile-grid mask on covers |
+| `C` | UI | Cycles Off / TikTok / Instagram chrome overlay over every slide |
 | `E` | Edit text | Every headline, sub, kicker, CTA and annotation editable in place |
+| `F` | Crop / Tune | Drag photo pans (`focus` / `secondFocus` / `insetFocus`), drag `.annotation` coordinates, Shift+wheel zoom, and opens Zoom / Scrim / Film-Grade sliders (`Tune` opens per slide anytime) |
 | `V` | Check | Runs the safe-zone verifier |
 | `Ctrl+S` | Save edits | Downloads `edits.json`, not yet approved |
 | | **Approve deck** | Downloads `edits.json` marked approved |
+| | Zoom / `← →` | Toolbar preview zoom slider (`--k`) and per-card left/right slide reorder |
 
 Under every slide: **Keep / Change** and a note box. A note marks the slide
 Change on its own. The tally in the toolbar says how much is reviewed.
@@ -63,10 +67,12 @@ what they marked. It serves read-only, on 127.0.0.1 only.
 node scripts/apply-edits.js --deck work/deck.json --edits ~/Downloads/edits.json
 ```
 
-Copy edits are written into the deck (the old one is kept as `.bak`). Every
-slide marked Change is listed with its note, for you to act on: a new crop
-(`focus`), a different photo, a template, a word. Rebuild and send the studio
-back. Repeat until it prints **APPROVED** with no requests - then export.
+Copy edits (`text`, `sub`, `kicker`, `cta`), tuned visuals (`focus`,
+`secondFocus`, `insetFocus`, `zoom`, `scrim`, `grade`), repositioned
+annotations (`annotationPos`), and slide reorder (`order`) are merged into
+`deck.json` (the old file is kept as `.bak`). Every slide marked Change is
+listed with its note for you to act on. Rebuild and send the studio back until
+it prints **APPROVED** with no requests - then export.
 
 ---
 

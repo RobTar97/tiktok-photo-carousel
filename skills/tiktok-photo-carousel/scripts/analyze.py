@@ -95,23 +95,100 @@ def duotone_pair(palette):
     return [at(0.14), at(0.62)]
 
 
-def focus_point(img, grid=16):
-    """Centroid of the busiest cells - a cheap stand-in for a saliency map."""
+def salient_region(img, grid=16):
+    """Centroid and bounding box of the busiest cells - cheap saliency map."""
     g = img.convert("L").resize((grid * 8, grid * 8))
     edges = g.filter(ImageFilter.FIND_EDGES).resize((grid, grid))
     px = list(edges.tobytes())          # getdata() is deprecated in Pillow 12
     if not px:
-        return [0.5, 0.5]
+        return [0.5, 0.5], [0.25, 0.25, 0.75, 0.75]
     thresh = sorted(px)[int(len(px) * 0.80)]
     hot = [(i % grid, i // grid, v) for i, v in enumerate(px) if v >= thresh and v > 8]
     if not hot:
-        return [0.5, 0.5]
+        return [0.5, 0.5], [0.25, 0.25, 0.75, 0.75]
     tw = sum(h[2] for h in hot)
     x = sum((h[0] + 0.5) * h[2] for h in hot) / tw / grid
     y = sum((h[1] + 0.5) * h[2] for h in hot) / tw / grid
-    # Keep the crop sane: never push the focus right to an edge.
     clamp = lambda v: max(0.22, min(0.78, v))
-    return [round(clamp(x), 3), round(clamp(y), 3)]
+    box = [
+        round(min(h[0] for h in hot) / grid, 3),
+        round(min(h[1] for h in hot) / grid, 3),
+        round((max(h[0] for h in hot) + 1) / grid, 3),
+        round((max(h[1] for h in hot) + 1) / grid, 3),
+    ]
+    return [round(clamp(x), 3), round(clamp(y), 3)], box
+
+
+def face_hint(img):
+    """Lightweight YCbCr skin-tone check in upper 75% to avoid putting copy over faces."""
+    w, h = img.size
+    upper_h = max(1, int(h * 0.75))
+    small = img.crop((0, 0, w, upper_h)).convert("YCbCr").resize((64, 48))
+    raw = small.tobytes()
+    total = 64 * 48
+    xs, ys = [], []
+    for idx in range(0, len(raw), 3):
+        y, cb, cr = raw[idx], raw[idx + 1], raw[idx + 2]
+        if 80 <= y <= 235 and 77 <= cb <= 127 and 133 <= cr <= 173:
+            p = idx // 3
+            xs.append((p % 64 + 0.5) / 64.0)
+            ys.append(((p // 64 + 0.5) / 48.0) * 0.75)
+    ratio = len(xs) / float(total)
+    detected = 0.035 <= ratio <= 0.45 and len(xs) > 0
+    center = [round(sum(xs) / len(xs), 3), round(sum(ys) / len(ys), 3)] if detected else None
+    return {"detected": bool(detected), "ratio": round(ratio, 3), "center": center}
+
+
+def choose_best_band(bands, subject_box, face):
+    """Pick the calmest band that avoids the main subject box and any detected face."""
+    scores = {}
+    sy1, sy2 = subject_box[1], subject_box[3]
+    fc = face.get("center") if face and face.get("detected") else None
+    for name, (y1, y2) in BANDS.items():
+        b = bands[name]
+        overlap = max(0.0, min(y2, sy2) - max(y1, sy1)) / max(0.01, y2 - y1)
+        face_pen = 65.0 if (fc and (y1 - 0.06) <= fc[1] <= (y2 + 0.06)) else 0.0
+        scores[name] = b["busy"] + max(0.0, b["luma"] - 125.0) * 0.45 + overlap * 42.0 + face_pen
+    return min(scores, key=scores.get)
+
+
+def recommend_templates(orient, aspect, best_band):
+    """Orientation- and free-space-aware template suggestions."""
+    if aspect >= 1.6:
+        return ["seamless-pan", "triptych-strip", "editorial-split", "film-strip", "inset-editorial"]
+    if orient == "landscape":
+        return ["editorial-split", "triptych-strip", "contact-sheet", "film-strip", "polaroid-stack"]
+    if orient == "square":
+        return ["polaroid-stack", "bento", "inset-editorial", "frosted-card", "editorial-split"]
+    if best_band == "lower":
+        return ["whisper-editorial", "native-caption", "inset-editorial", "cover", "photo-close"]
+    return ["cover", "cover-italic", "full-bleed-hook", "numbered-editorial", "spec-card"]
+
+
+def suggest_grade(img):
+    """Heuristic colour grade suggestion based on warmth, luminance and saturation."""
+    small = img.convert("RGB").resize((40, 40))
+    raw = small.tobytes()
+    n = 40 * 40
+    sr = sg = sb = ssat = slum = 0.0
+    for i in range(0, len(raw), 3):
+        r, g, b = raw[i], raw[i + 1], raw[i + 2]
+        sr += r; sg += g; sb += b
+        mx, mn = max(r, g, b), min(r, g, b)
+        ssat += 0.0 if mx == 0 else (mx - mn) / mx
+        slum += 0.2126 * r + 0.7152 * g + 0.0722 * b
+    warmth = (sr - sb) / (n * 255.0)
+    sat = ssat / n
+    luma = slum / n
+    if sat < 0.14:
+        return "editorial-muted"
+    if warmth > 0.12 and (sr / n) > 125:
+        return "cafe-amber" if luma < 115 else "kodak-warm"
+    if luma < 95:
+        return "fuji-matte"
+    if warmth < -0.02:
+        return "fuji-matte"
+    return "natural"
 
 
 def band_stats(img, y1, y2):
@@ -168,16 +245,26 @@ def analyze(path):
         raw.load()
         im = upright(raw)
         w, h = im.size
+        aspect = round(w / float(max(1, h)), 3)
+        orient = "portrait" if h > w * 1.05 else ("landscape" if w > h * 1.05 else "square")
         thumb = im.copy()
         thumb.thumbnail((560, 560))
         pal = dominant_palette(thumb)
+        focus, subject_box = salient_region(thumb)
+        bands = {k: band_stats(thumb, a, b) for k, (a, b) in BANDS.items()}
+        face = face_hint(thumb)
+        best_band = choose_best_band(bands, subject_box, face)
         return {
-            "w": w, "h": h,
-            "orient": "portrait" if h > w * 1.05 else ("landscape" if w > h * 1.05 else "square"),
+            "w": w, "h": h, "aspect": aspect, "orient": orient,
             "palette": pal,
             "duotone": duotone_pair(pal),
-            "focus": focus_point(thumb),
-            "bands": {k: band_stats(thumb, a, b) for k, (a, b) in BANDS.items()},
+            "focus": focus,
+            "subjectBox": subject_box,
+            "faceHint": face,
+            "bestBand": best_band,
+            "recommendedTemplates": recommend_templates(orient, aspect, best_band),
+            "suggestedGrade": suggest_grade(thumb),
+            "bands": bands,
             "grid": grids(thumb),
         }
 

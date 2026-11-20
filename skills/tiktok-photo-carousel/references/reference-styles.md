@@ -233,5 +233,70 @@ its own opaque paper and dark ink. No decorative stickers or callout arrows.
 The screenshots are approximately 3:4; adapt to 9:16 and move right-side
 labels inside the icon rail. Caption content must come from the user or
 verified product details; do not repurpose these skincare claims for other
-products. Public demo: `examples/decks/dew.json`, with neutral photo-walk copy
-on synthetic sample images.
+Do not repurpose these skincare claims for other products. Public demo:
+`examples/decks/dew.json`, with neutral photo-walk copy on synthetic sample
+images.
+
+---
+
+## Style-DNA Reference Schema
+
+When a user supplies real-world carousel or slideshow screenshots later, extract
+their visual system into a structured **Style-DNA spec** first before building
+or extending a preset in `presets/`:
+
+```jsonc
+{
+  "name": "style-slug",
+  "origin": "where the examples came from + aspect ratio observed",
+  "canvas": {
+    "targetFormats": ["tiktok-9x16", "ig-4x5"],
+    "gridCropSafety": true
+  },
+  "palette": {
+    "bg": "#0e0e10",
+    "paper": "#f6f2ea",
+    "ink": "#ffffff",
+    "inkDark": "#16181d",
+    "accent": "#f2b705",
+    "scrimColor": "#0c0d10"
+  },
+  "typography": {
+    "display": "Instrument Serif",
+    "text": "Plus Jakarta Sans",
+    "serif": "Cormorant Garamond",
+    "mono": "IBM Plex Mono",
+    "displayWeight": 600,
+    "scaleMode": "editorial",          // poster | editorial | native | whisper
+    "tracking": "-0.025em",
+    "leading": 1.06,
+    "case": "sentence"                 // sentence | uppercase | lowercase
+  },
+  "photoTreatment": {
+    "grade": "kodak-warm",             // none | natural | kodak-warm | fuji-matte | cafe-amber | editorial-muted | disposable-flash | silver-bw
+    "grain": 0.06,
+    "vignette": 0.28,
+    "scrim": { "preferredDir": "bottom", "typicalRange": [0.35, 0.65] },
+    "radius": "14px",
+    "borderColor": "rgba(255,255,255,0.16)"
+  },
+  "layoutGeometry": {
+    "cover": "cover",
+    "middleSlides": ["whisper-editorial", "inset-editorial", "spec-card"],
+    "closer": "photo-close",
+    "align": "left",
+    "pos": "auto"
+  },
+  "copyPattern": {
+    "hookWords": [4, 8],
+    "emphasisStyle": "italic",         // _italic_ inline + *highlight* mode
+    "highlight": "italic",             // plain | box | underline | marker | italic | pill | glass
+    "useBreaks": true                  // intentional " // " breaks
+  }
+}
+```
+
+Translate `typography`, `palette`, `photoTreatment`, and `copyPattern` straight
+into `presets/<name>.json`, list the matching `templates[]` family, test via
+`scripts/gallery.js`, and run `export.js` + `audit.py --strict` across the
+target platforms.

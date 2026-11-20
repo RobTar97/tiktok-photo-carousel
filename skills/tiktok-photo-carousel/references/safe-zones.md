@@ -57,9 +57,23 @@ hard-coded fraction.
 
 ## Seeing it
 
-In the studio, `X` shades the covered areas in red and `C` draws a mock of the
-real interface over the slide. Press `C` - watching your own caption block eat
-the bottom of the frame explains the zones faster than this page does.
+In the studio, `X` shades the covered areas in red, `G` toggles a dark `1:1` /
+`3:4` profile-grid mask over covers, and `C` cycles the mock TikTok and
+Instagram interfaces over every slide. Press `C` - watching your own caption
+block eat the bottom of the frame explains the zones faster than this page does.
+
+## Platform canvas profiles
+
+Pass `--format` to `build.js` or `--formats` to `export.js` to switch canvas
+dimensions, safe margins, slide caps, and profile-grid crops cleanly:
+
+| Format | Canvas | Profile crop | Chrome | Safe margins (`top` / `bottom` / `side` / `rail`) |
+|---|---|---|---|---|
+| `tiktok-9x16` | 1080x1920 | `1:1` | TikTok | `0.085` / `0.15` / `0.07` / `0.16` |
+| `ig-4x5` | 1080x1350 | `1:1` | Instagram | `0.055` / `0.075` / `0.065` / `0` |
+| `ig-3x4` | 1080x1440 | `3:4` | Instagram | `0.055` / `0.075` / `0.065` / `0` |
+| `square-1x1` | 1080x1080 | `1:1` | Instagram | `0.065` / `0.065` / `0.065` / `0` |
+| `editorial-clean` | 1080x1350 | none | none | `0.05` / `0.05` / `0.06` / `0` |
 
 ## The cover is different
 

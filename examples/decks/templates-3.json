@@ -1,0 +1,126 @@
+{
+  "title": "Stage 2 editorial & real-photo templates",
+  "handle": "yourhandle",
+  "caption": "Templates 38-46 for real photography and video stills",
+  "photos": "../photos",
+  "theme": {
+    "display": "Bricolage Grotesque",
+    "text": "Instrument Sans",
+    "serif": "Cormorant Garamond",
+    "hand": "Caveat",
+    "mono": "Space Mono",
+    "displayWeight": 800,
+    "accent": "#f2b705",
+    "highlight": "marker",
+    "grain": 0.07,
+    "vignette": 0.34
+  },
+  "slides": [
+    {
+      "role": "build",
+      "template": "triptych-strip",
+      "photos": [
+        "sunset.jpg",
+        "sea.jpg",
+        "hallway.jpg"
+      ],
+      "labels": [
+        "16:20",
+        "16:35",
+        "16:48"
+      ],
+      "text": "Three cinema frames",
+      "sub": "stacked for video stills"
+    },
+    {
+      "role": "build",
+      "template": "contact-sheet",
+      "photos": [
+        "sunset.jpg",
+        "sea.jpg",
+        "hallway.jpg",
+        "sunset.jpg"
+      ],
+      "text": "Four frames, one roll",
+      "sub": "numbered proof grid"
+    },
+    {
+      "role": "build",
+      "template": "inset-editorial",
+      "photo": "sea.jpg",
+      "photos": [
+        "sea.jpg",
+        "sunset.jpg"
+      ],
+      "text": "Wide view // plus _detail_",
+      "sub": "floating inset frame",
+      "scrim": 0.57
+    },
+    {
+      "role": "build",
+      "template": "native-caption",
+      "photo": "sunset.jpg",
+      "text": "Native phone pill // keeps the photo clear",
+      "sub": "high readability without dark scrims",
+      "pillStyle": "dark"
+    },
+    {
+      "role": "build",
+      "template": "whisper-editorial",
+      "photo": "hallway.jpg",
+      "kicker": "quiet note",
+      "text": "Restrained type, // open photograph",
+      "sub": "whisper scale mode"
+    },
+    {
+      "role": "build",
+      "template": "numbered-editorial",
+      "photo": "sea.jpg",
+      "kicker": "01",
+      "text": "Structured // guide step",
+      "sub": "top numeral, grounded story"
+    },
+    {
+      "role": "build",
+      "template": "spec-card",
+      "photo": "hallway.jpg",
+      "kicker": "field specs",
+      "text": "Place card",
+      "specs": [
+        {
+          "label": "Best time",
+          "value": "16:30"
+        },
+        {
+          "label": "Light",
+          "value": "West water"
+        }
+      ],
+      "cardStyle": "glass"
+    },
+    {
+      "role": "build",
+      "template": "seamless-pan",
+      "photo": "sunset.jpg",
+      "pan": "left",
+      "text": "Continuous // panorama",
+      "sub": "left half"
+    },
+    {
+      "role": "build",
+      "template": "seamless-pan",
+      "photo": "sunset.jpg",
+      "pan": "right",
+      "text": "Exact pixel // continuation",
+      "sub": "right half across swipe"
+    },
+    {
+      "role": "cta",
+      "template": "photo-close",
+      "photo": "sea.jpg",
+      "text": "Save this walk for later",
+      "sub": "real photography to the final frame",
+      "cta": "save"
+    }
+  ]
+}

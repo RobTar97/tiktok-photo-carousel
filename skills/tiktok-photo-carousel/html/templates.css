@@ -39,6 +39,8 @@
   --safe-top: calc(var(--f-top) * 100%);
   --safe-bottom: calc(var(--f-bottom) * 100%);
   --rail: calc(var(--f-rail) * 100%);
+  --crop-band: max(0px, calc((var(--H, 1920px) - var(--W, 1080px)) / 2));
+  --scrim-rgb: 10, 10, 12;
 }
 
 /* === LAYER STACK ======================================================== */
@@ -62,6 +64,8 @@
   width: 100%; height: 100%;
   object-fit: cover;
   object-position: var(--focus, 50% 50%);
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--focus, 50% 50%);
   display: block;
 }
 /* Blur-pad fit: photo letterboxed over a blown-up blurred copy of itself. */
@@ -74,30 +78,71 @@
   filter: blur(48px) saturate(1.2) brightness(0.7);
 }
 
+/* Non-destructive film & editorial colour grades (SVG defs in shell.html). */
+.slide[data-grade]:not([data-template="duotone-poster"]):not([data-template="quote-pull"]):not([data-template="frosted-card"]) :is(.layer-photo img, .layer-art .strip img, .layer-art .pair img, .layer-art .bento img, .layer-art .polaroid img) {
+  filter: var(--grade-filter, none);
+}
+.slide[data-grade="natural"]          { --grade-filter: url(#grade-natural); }
+.slide[data-grade="kodak-warm"]       { --grade-filter: url(#grade-kodak-warm); }
+.slide[data-grade="fuji-matte"]       { --grade-filter: url(#grade-fuji-matte); }
+.slide[data-grade="cafe-amber"]       { --grade-filter: url(#grade-cafe-amber); }
+.slide[data-grade="editorial-muted"]  { --grade-filter: url(#grade-editorial-muted); }
+.slide[data-grade="disposable-flash"] { --grade-filter: url(#grade-disposable-flash); }
+.slide[data-grade="silver-bw"]        { --grade-filter: url(#grade-silver-bw); }
+
 /* === SCRIM =============================================================
    Opacity is computed per slide from the real luminance under the type box
-   (see scripts/analyze.py). --scrim is 0..1, data-dir picks the ramp.      */
+   (see scripts/analyze.py). Multi-stop eased ramps tinted with the photo's
+   darkest tone eliminate hard dark bands across the frame.                */
 .layer-scrim { opacity: var(--scrim, 0.45); }
 .layer-scrim[data-dir="top"] {
-  /* --scrim-mid / --scrim-end are written per slide by fitScrim() so the
-     ramp ends just past the last line, whatever size the copy settled at. */
   background: linear-gradient(to bottom,
-    rgba(0,0,0,1) 0%,
-    rgba(0,0,0,0.96) calc(var(--scrim-mid, 42%) * 0.55),
-    rgba(0,0,0,0.88) var(--scrim-mid, 42%),
-    rgba(0,0,0,0) var(--scrim-end, 62%));
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.98) 0%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.94) calc(var(--scrim-mid, 42%) * 0.60),
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.86) var(--scrim-mid, 42%),
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.58) calc(var(--scrim-mid, 42%) + (var(--scrim-end, 72%) - var(--scrim-mid, 42%)) * 0.24),
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.30) calc(var(--scrim-mid, 42%) + (var(--scrim-end, 72%) - var(--scrim-mid, 42%)) * 0.52),
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.10) calc(var(--scrim-mid, 42%) + (var(--scrim-end, 72%) - var(--scrim-mid, 42%)) * 0.78),
+    rgba(var(--scrim-rgb, 10, 10, 12), 0) var(--scrim-end, 72%));
 }
 .layer-scrim[data-dir="bottom"] {
   background: linear-gradient(to top,
-    rgba(0,0,0,1) 0%,
-    rgba(0,0,0,0.96) calc(var(--scrim-mid, 42%) * 0.55),
-    rgba(0,0,0,0.88) var(--scrim-mid, 42%),
-    rgba(0,0,0,0) var(--scrim-end, 62%));
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.98) 0%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.94) calc(var(--scrim-mid, 42%) * 0.60),
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.86) var(--scrim-mid, 42%),
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.58) calc(var(--scrim-mid, 42%) + (var(--scrim-end, 72%) - var(--scrim-mid, 42%)) * 0.24),
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.30) calc(var(--scrim-mid, 42%) + (var(--scrim-end, 72%) - var(--scrim-mid, 42%)) * 0.52),
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.10) calc(var(--scrim-mid, 42%) + (var(--scrim-end, 72%) - var(--scrim-mid, 42%)) * 0.78),
+    rgba(var(--scrim-rgb, 10, 10, 12), 0) var(--scrim-end, 72%));
 }
-.layer-scrim[data-dir="full"]  { background: rgba(0,0,0,0.55); }
+.layer-scrim[data-dir="center"] {
+  background: linear-gradient(to bottom,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.18) 0%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.42) 16%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.84) 28%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.92) 50%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.82) 72%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.48) 82%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.36) 92%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.46) 100%);
+}
+.layer-scrim[data-dir="edges"] {
+  background: linear-gradient(to bottom,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.92) 0%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.86) 22%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.36) 38%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.14) 50%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.78) 64%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.90) 76%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.95) 100%);
+}
+.layer-scrim[data-dir="full"]  { background: rgba(var(--scrim-rgb, 10, 10, 12), 0.56); }
 .layer-scrim[data-dir="radial"] {
-  background: radial-gradient(60% 42% at 50% 34%,
-    rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.30) 55%, rgba(0,0,0,0) 100%);
+  background: radial-gradient(64% 46% at 50% 38%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.84) 0%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.46) 52%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.14) 80%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0) 100%);
 }
 .layer-scrim[data-dir="none"] { background: none; }
 
@@ -155,6 +200,10 @@
 .slide[data-align="center"] .layer-type { align-items: center; text-align: center; }
 .slide[data-align="right"]  .layer-type { align-items: flex-end; text-align: right; }
 
+.slide[data-scale="editorial"] { --leading: 1.12; --sub-ratio: 0.42; }
+.slide[data-scale="whisper"]   { --leading: 1.18; --tracking: -0.01em; --sub-ratio: 0.54; }
+.slide[data-scale="native"]    { --leading: 1.20; --tracking: -0.015em; --sub-ratio: 0.56; }
+
 .headline {
   font-family: var(--font-display, sans-serif);
   font-size: var(--fs, 96px);
@@ -163,6 +212,12 @@
   letter-spacing: var(--tracking, -0.02em);
   text-wrap: balance;
   max-width: 100%;
+}
+.headline em.em-italic {
+  font-family: var(--font-serif, var(--font-display), Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 .sub {
   font-family: var(--font-text, sans-serif);
@@ -173,6 +228,7 @@
   font-weight: 500;
   color: var(--muted, rgba(255,255,255,0.93));
   letter-spacing: 0.005em;
+  text-wrap: pretty;
   max-width: 86%;
 }
 .kicker {
@@ -207,6 +263,35 @@
   background: linear-gradient(to bottom, transparent 7%, var(--accent, #f2b705) 7%,
                               var(--accent, #f2b705) 96%, transparent 96%);
   padding: 0 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.slide[data-hl="italic"] .headline mark {
+  background: none;
+  font-family: var(--font-serif, var(--font-display), Georgia, serif);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent-on-photo, var(--accent));
+}
+.slide[data-hl="pill"] .headline mark {
+  display: inline-block; line-height: 1.06;
+  color: var(--on-accent, #0e0e10);
+  background: var(--accent, #f2b705);
+  padding: 0.04em 0.22em 0.08em;
+  border-radius: 0.22em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  text-shadow: none;
+}
+.slide[data-hl="glass"] .headline mark {
+  display: inline-block; line-height: 1.08;
+  color: var(--ink, #ffffff);
+  background: rgba(var(--scrim-rgb, 10, 10, 12), 0.56);
+  border: 1.5px solid rgba(255,255,255,0.30);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 0.04em 0.22em 0.08em;
+  border-radius: 0.22em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -287,7 +372,11 @@
 
 /* --- 3. torn-reveal -----------------------------------------------------
    Photo visible through a torn-paper tear; headline on the paper above.    */
-.slide[data-template="torn-reveal"] { background: var(--paper, #efe9dd); color: #141414; }
+.slide[data-template="torn-reveal"] {
+  background: var(--paper, #efe9dd);
+  background-image: var(--linen-url);
+  color: #141414;
+}
 /* The copy sits on paper, not on the photo, so the photo scrim would only
    dirty the paper. Same reasoning as arch-window and polaroid-stack. */
 .slide[data-template="torn-reveal"] .layer-scrim { display: none; }
@@ -357,45 +446,58 @@
 
 /* --- 6. frosted-card ----------------------------------------------------
    Glass card over the blurred photo. The list / tips slide.                */
-.slide[data-template="frosted-card"] .photo { filter: blur(3px) saturate(1.1); transform: scale(1.06); }
+.slide[data-template="frosted-card"] .photo { filter: blur(4px) saturate(1.12); transform: scale(1.06); }
 .slide[data-template="frosted-card"] .layer-type {
   justify-content: center;
   padding-bottom: calc(var(--safe-b) + var(--H) * 0.04);
 }
 .slide[data-template="frosted-card"] .card {
-  background: rgba(14,14,18,0.34);
+  background: linear-gradient(155deg,
+    rgba(var(--scrim-rgb, 14, 14, 18), 0.58),
+    rgba(var(--scrim-rgb, 14, 14, 18), 0.36));
   border: 1px solid rgba(255,255,255,0.26);
-  border-radius: 34px;
-  backdrop-filter: blur(22px) saturate(1.5);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+  border-radius: var(--radius, 32px);
+  backdrop-filter: blur(28px) saturate(1.45);
+  -webkit-backdrop-filter: blur(28px) saturate(1.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 32px 72px rgba(0,0,0,0.42);
   padding: calc(var(--fs) * 0.70) calc(var(--fs) * 0.62);
   display: flex; flex-direction: column; gap: calc(var(--fs) * 0.26);
 }
 
 /* --- 7. film-strip ------------------------------------------------------
-   Two or three frames stacked with sprocket holes and a date stamp.        */
-.slide[data-template="film-strip"] { background: #0b0b0b; }
+   Two or three frames stacked with 35mm sprocket holes and frame codes.    */
+.slide[data-template="film-strip"] { background: var(--bg, #0e0d0c); }
 .slide[data-template="film-strip"] .layer-photo,
 .slide[data-template="film-strip"] .layer-scrim { display: none; }
 .slide[data-template="film-strip"] .strip {
   position: absolute; inset: calc(var(--H) * 0.09) calc(var(--W) * 0.07) calc(var(--H) * 0.38);
-  display: grid; gap: 14px;
-  background: #121212;
-  padding: 26px 46px;
-  border-radius: 6px;
+  display: grid; gap: 16px;
+  background: #141312;
+  padding: 26px 50px;
+  border-radius: 10px;
+  box-shadow: 0 26px 60px rgba(0,0,0,0.48), inset 0 0 0 1px rgba(255,255,255,0.08);
   overflow: hidden;
+}
+.slide[data-template="film-strip"] .strip figure {
+  position: relative; min-height: 0; overflow: hidden; border-radius: 3px;
+  border: 1px solid rgba(255,255,255,0.08);
 }
 .slide[data-template="film-strip"] .strip img {
   width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block;
 }
-.slide[data-template="film-strip"] .sprockets {
-  position: absolute; top: 0; bottom: 0; width: 30px;
-  background-image: radial-gradient(circle, #0b0b0b 38%, transparent 39%);
-  background-size: 30px 46px;
+.slide[data-template="film-strip"] .film-code {
+  position: absolute; left: 10px; top: 8px; z-index: 2;
+  font-family: var(--font-mono, monospace); font-size: 16px; letter-spacing: 0.14em;
+  color: rgba(246,195,108,0.68); text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+  pointer-events: none;
 }
-.slide[data-template="film-strip"] .sprockets.left  { left: 8px; }
-.slide[data-template="film-strip"] .sprockets.right { right: 8px; }
+.slide[data-template="film-strip"] .sprockets {
+  position: absolute; top: 0; bottom: 0; width: 24px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='44'><rect x='4' y='8' width='16' height='24' rx='4' fill='%230b0b0b'/></svg>");
+  background-size: 24px 44px;
+}
+.slide[data-template="film-strip"] .sprockets.left  { left: 13px; }
+.slide[data-template="film-strip"] .sprockets.right { right: 13px; }
 .slide[data-template="film-strip"] .layer-type {
   justify-content: flex-end;
   padding-top: calc(var(--H) * 0.64);      /* the copy sits below the strip */
@@ -403,29 +505,32 @@
 }
 
 /* --- 8. notes-card ------------------------------------------------------
-   Photo on top, an iOS-notes style card underneath holding the line.
-   The most native-feeling format on the app.                               */
+   Full-bleed photo with an iOS-notes card over its lower half.             */
 .slide[data-template="notes-card"] { background: #0e0e10; }
-.slide[data-template="notes-card"] .layer-photo,
-.slide[data-template="notes-card"] .layer-scrim,
-.slide[data-template="notes-card"] .layer-texture { inset: 0 0 34% 0; }
 .slide[data-template="notes-card"] .layer-type {
   justify-content: flex-end;
   padding: calc(var(--H) * 0.40) calc(var(--W) * 0.055) var(--safe-b);
 }
 .slide[data-template="notes-card"] .card {
-  background: var(--note-bg, #fbf7ec);
+  background: var(--note-bg, #fcfaf4);
   color: var(--note-ink, #1a1a1a);
-  border-radius: 26px;
-  padding: calc(var(--fs) * 0.58);
+  border: 1px solid rgba(26,26,26,0.09);
+  border-radius: var(--radius, 28px);
+  padding: calc(var(--fs) * 0.54);
   display: flex; flex-direction: column; gap: calc(var(--fs) * 0.22);
-  box-shadow: 0 -10px 50px rgba(0,0,0,0.45);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.34), 0 2px 10px rgba(0,0,0,0.12);
 }
-.slide[data-template="notes-card"] .card .sub { color: rgba(26,26,26,0.60); }
+.slide[data-template="notes-card"] .card .sub { color: rgba(26,26,26,0.62); }
 .slide[data-template="notes-card"] .note-bar {
-  display: flex; gap: 10px; align-items: center;
+  display: flex; gap: 12px; align-items: center;
   font-family: var(--font-mono); font-size: max(32px, calc(var(--fs) * 0.17));
-  letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.55;
+  letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.72;
+  padding-bottom: 16px; margin-bottom: 4px;
+  border-bottom: 1px solid rgba(26,26,26,0.10);
+}
+.slide[data-template="notes-card"] .note-bar::before {
+  content: ""; width: 12px; height: 12px; border-radius: 50%; flex: none;
+  background: var(--accent, #f2b705);
 }
 
 /* --- 9. polaroid-stack --------------------------------------------------
@@ -441,20 +546,25 @@
 .slide[data-template="polaroid-stack"] .polaroid {
   position: absolute; left: 11%; right: 11%;
   top: calc(var(--H) * 0.11); height: calc(var(--H) * 0.52);
-  background: #fff; padding: 26px 26px 112px;
+  background: #fbfaf6; padding: 26px 26px 112px;
   transform: rotate(var(--tilt, -3deg));
-  box-shadow: 0 26px 54px rgba(0,0,0,0.30);
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 26px 54px rgba(0,0,0,0.28), 0 4px 12px rgba(0,0,0,0.12);
 }
 .slide[data-template="polaroid-stack"] .polaroid.behind {
   transform: rotate(calc(var(--tilt, -3deg) * -1.7)) translateY(10px);
   filter: brightness(0.94);
   box-shadow: 0 14px 30px rgba(0,0,0,0.22);
 }
-.slide[data-template="polaroid-stack"] .polaroid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide[data-template="polaroid-stack"] .polaroid img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  outline: 1px solid rgba(0,0,0,0.07);
+}
 .slide[data-template="polaroid-stack"] .tape {
   position: absolute; width: 180px; height: 52px;
-  background: rgba(255,250,224,0.80);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  background: rgba(255,248,220,0.74);
+  border-top: 1px solid rgba(255,255,255,0.55);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.16);
 }
 .slide[data-template="polaroid-stack"] .layer-type {
   justify-content: flex-end; padding-bottom: var(--safe-b); color: #1d1d1d;
@@ -547,8 +657,9 @@
 .slide[data-template="cover"] .layer-type {
   justify-content: center;
   align-items: center; text-align: center;
-  /* the 1080x1080 band that survives the crop is y 420..1500 */
-  padding: calc(var(--H) * 0.26) calc(var(--W) * 0.17) calc(var(--H) * 0.26);
+  /* Keeps the lockup inside the centre square crop while adapting cleanly to 4:5 and 1:1. */
+  padding: max(calc(var(--crop-band) + var(--H) * 0.04), calc(var(--safe-t) + var(--H) * 0.04))
+           max(var(--safe-x), calc(var(--rail) + 12px));
 }
 .slide[data-template="cover"] .type-box { align-items: center; padding-right: 0; }
 .slide[data-template="cover"] .headline { --leading: 1.0; --tracking: -0.035em; }
@@ -567,7 +678,8 @@
   display: flex; align-items: center; justify-content: center; gap: 14px;
   font-family: var(--font-mono); font-size: 32px;
   letter-spacing: 0.3em; text-transform: uppercase;
-  color: #fff; opacity: 0.82; text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+  color: #fff; opacity: 0.92;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.9), 0 0 24px rgba(0,0,0,0.65);
 }
 .slide[data-template="cover"] .swipe i {
   display: block; width: 46px; height: 2px; background: currentColor;
@@ -602,7 +714,8 @@
   /* A tab on the rule rather than loose letters on the photo: accent text
      straight onto a bright window measured 2.1:1. */
   background: var(--accent, #f2b705); color: var(--on-accent, #0e0e10);
-  padding: 0.7em 0.32em; border-radius: 0 6px 6px 0;
+  padding: 0.8em 0.36em; border-radius: 0 8px 8px 0;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.28);
 }
 .slide[data-template="index-card"] .headline { --tracking: -0.03em; }
 
@@ -736,10 +849,12 @@
   display: grid; gap: 12px;
 }
 .slide[data-template="bento"] .bento figure {
-  position: relative; overflow: hidden; border-radius: 22px;
+  position: relative; overflow: hidden; border-radius: var(--radius, 22px);
   background: rgba(127,127,127,0.18);
-  box-shadow: 0 14px 30px rgba(0,0,0,0.28);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10), 0 14px 30px rgba(0,0,0,0.28);
 }
+.slide[data-template="bento"][data-variant="frameless"] .bento { gap: 5px; }
+.slide[data-template="bento"][data-variant="frameless"] .bento figure { border-radius: 8px; box-shadow: none; }
 .slide[data-template="bento"] .bento img {
   width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block;
 }
@@ -783,7 +898,7 @@
    words get huge. Signature: lines of different sizes locked to one edge. */
 .slide[data-template="cover-word"] .layer-type {
   justify-content: center;
-  padding: calc(var(--H) * 0.235) var(--safe-x) calc(var(--H) * 0.235);
+  padding: max(calc(var(--crop-band) + var(--H) * 0.016), calc(var(--safe-t) + var(--H) * 0.02)) var(--safe-x);
 }
 .slide[data-template="cover-word"] .type-box { gap: calc(var(--fs) * 0.14); }
 .slide[data-template="cover-word"] .headline {
@@ -811,7 +926,7 @@
 .slide[data-template="cover-split"] .layer-type {
   inset: 50% 0 0 0;
   justify-content: flex-start;
-  padding: calc(var(--H) * 0.035) var(--safe-x) calc(var(--H) * 0.23);
+  padding: calc(var(--H) * 0.035) var(--safe-x) max(calc(var(--crop-band) + var(--H) * 0.01), var(--safe-b));
   border-top: 8px solid var(--accent, #f2b705);
 }
 .slide[data-template="cover-split"] .headline { --leading: 1.0; --tracking: -0.03em; }
@@ -822,7 +937,7 @@
    in ink. Quiet and premium; reads as a magazine cover in the grid.       */
 .slide[data-template="cover-frame"] { background: var(--paper, #efe9dd); color: var(--ink-dark, #16181d); }
 .slide[data-template="cover-frame"] .layer-photo {
-  inset: calc(var(--H) * 0.225) calc(var(--W) * 0.09) calc(var(--H) * 0.45);
+  inset: max(calc(var(--crop-band) + var(--H) * 0.006), calc(var(--safe-t) + 12px)) calc(var(--W) * 0.09) calc(var(--H) * 0.45);
   box-shadow: 0 0 0 12px var(--paper, #efe9dd), 0 0 0 18px var(--accent, #f2b705),
               0 26px 50px rgba(0,0,0,0.28);
 }
@@ -830,8 +945,8 @@
 .slide[data-template="cover-frame"] .layer-texture::after { display: none; }
 .slide[data-template="cover-frame"] .layer-type {
   justify-content: flex-start; align-items: center; text-align: center;
-  /* 17% each side keeps a centred title clear of the icon column. */
-  padding: calc(var(--H) * 0.585) calc(var(--W) * 0.17) calc(var(--H) * 0.225);
+  /* Keeps centred title clear of the right icon column when active. */
+  padding: calc(var(--H) * 0.585) max(var(--safe-x), calc(var(--rail) + 12px)) max(calc(var(--crop-band) + var(--H) * 0.006), var(--safe-b));
 }
 .slide[data-template="cover-frame"] .type-box { align-items: center; padding-right: 0; }
 .slide[data-template="cover-frame"] .headline { text-shadow: none; --leading: 1.02; --tracking: -0.025em; }
@@ -845,10 +960,10 @@
   bottom: calc(var(--safe-b) + var(--H) * 0.015);
   display: flex; align-items: center; justify-content: center; gap: 14px;
   font-family: var(--font-mono); font-size: 32px;
-  letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.82;
+  letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.92;
 }
 .slide[data-template="cover-split"] .swipe, .slide[data-template="cover-word"] .swipe {
-  color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+  color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.9), 0 0 24px rgba(0,0,0,0.65);
 }
 .slide:is([data-template="cover-split"],[data-template="cover-word"],[data-template="cover-frame"]) .swipe i {
   display: block; width: 46px; height: 2px; background: currentColor; position: relative;
@@ -858,20 +973,22 @@
   border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg);
 }
 
-/* A plain highlight is coloured text: on a paper ground it takes the
-   accent only where the accent reads on that paper. Specific enough to
+/* A plain or italic highlight is coloured text: on a paper ground it takes
+   the accent only where the accent reads on that paper. Specific enough to
    win over a preset's own mark colour. */
-.slide[data-hl="plain"]:is([data-template="cover-frame"],[data-template="arch-window"],
-  [data-template="polaroid-stack"],[data-template="torn-reveal"]) .headline mark {
+.slide:is([data-hl="plain"], [data-hl="italic"]):is([data-template="cover-frame"],[data-template="arch-window"],
+  [data-template="polaroid-stack"],[data-template="torn-reveal"],
+  [data-template="native-caption"][data-pill="light"],[data-template="spec-card"][data-card-style="paper"]) .headline mark {
   color: var(--accent-on-paper, var(--accent));
 }
 
 /* ...and over a photo it takes a lifted tint of the accent: brass on a
    bright patch of photo measured 1.8:1 however dark the scrim went. */
-.slide[data-hl="plain"]:not(:is([data-template="cover-frame"],[data-template="arch-window"],
+.slide:is([data-hl="plain"], [data-hl="italic"]):not(:is([data-template="cover-frame"],[data-template="arch-window"],
   [data-template="polaroid-stack"],[data-template="torn-reveal"],[data-template="cover-split"],
   [data-template="editorial-split"],[data-template="caption-bar"],[data-template="end-card"],
-  [data-template="notes-card"])) .headline mark {
+  [data-template="notes-card"],[data-template="triptych-strip"],[data-template="contact-sheet"],
+  [data-template="native-caption"][data-pill="light"],[data-template="spec-card"][data-card-style="paper"])) .headline mark {
   color: var(--accent-on-photo, var(--accent));
 }
 
@@ -884,7 +1001,9 @@
   [data-template="polaroid-stack"],[data-template="torn-reveal"],
   [data-template="editorial-split"],[data-template="caption-bar"],
   [data-template="cover-split"],[data-template="cover-frame"],
-  [data-template="end-card"],[data-template="diagonal-split"]) :is(.headline, .sub, .kicker) {
+  [data-template="end-card"],[data-template="diagonal-split"],
+  [data-template="triptych-strip"],[data-template="contact-sheet"],
+  [data-template="spec-card"],[data-template="native-caption"]) :is(.headline, .sub, .kicker, .spec-label, .spec-value) {
   text-shadow: none;
 }
 
@@ -900,19 +1019,27 @@
 
 /* compare: the pair fills the frame and the headline sits on a gradient
    over the tops of both photos, instead of on an empty band above them. */
-.slide[data-template="compare"] .pair { top: 0; bottom: 0; }
+.slide[data-template="compare"] .pair {
+  top: 0; bottom: 0; gap: 3px; background: rgba(255,255,255,0.22);
+}
 .slide[data-template="compare"] .pair::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 44%;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.62) 55%, rgba(0,0,0,0));
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 52%;
+  background: linear-gradient(to bottom,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.94),
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.84) 45%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0.50) 72%,
+    rgba(var(--scrim-rgb, 10, 10, 12), 0));
   pointer-events: none;
 }
-.slide[data-template="compare"] .pair figcaption { bottom: calc(var(--safe-b) + 18px); }
+.slide[data-template="compare"] .pair figcaption {
+  left: 22px; bottom: calc(var(--safe-b) + 22px);
+  border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.32);
+}
 .slide[data-template="compare"] .layer-type { height: calc(var(--H) * 0.34); }
 
-/* frosted-card: the card takes the full width; only its copy keeps clear of
-   the icon column. It sat small and left before. */
+/* frosted-card: full width card; keep copy clear of right icon rail only when active. */
 .slide[data-template="frosted-card"] .type-box { padding-right: 0; }
-.slide[data-template="frosted-card"] .card {
+.slide[data-rail="1"][data-template="frosted-card"] .card {
   padding-right: max(calc(var(--fs) * 0.62), calc(var(--W) * 0.12));
 }
 
@@ -921,7 +1048,7 @@
    Symmetric rail clearance keeps the composition centred on the photo. */
 .slide:is([data-template="cover-ribbon"], [data-template="ribbon-destination"], [data-template="ribbon-tip"]) .layer-type {
   justify-content: flex-start; align-items: center; text-align: center;
-  padding: max(440px, var(--safe-t)) max(var(--safe-x), calc(var(--rail) + 28px)) max(440px, var(--safe-b));
+  padding: max(calc(var(--H) * 0.2292), var(--safe-t)) max(var(--safe-x), calc(var(--rail) + 28px)) max(calc(var(--H) * 0.2292), var(--safe-b));
 }
 .slide:is([data-template="cover-ribbon"], [data-template="ribbon-destination"], [data-template="ribbon-tip"]) .type-box {
   align-items: center; padding-right: 0; gap: 42px;
@@ -929,7 +1056,7 @@
 .slide[data-template="ribbon-destination"] .layer-type { justify-content: center; }
 .slide[data-template="ribbon-tip"] .layer-type {
   justify-content: center;
-  padding-top: max(600px, var(--safe-t)); padding-bottom: max(480px, var(--safe-b));
+  padding-top: max(calc(var(--H) * 0.3125), var(--safe-t)); padding-bottom: max(calc(var(--H) * 0.25), var(--safe-b));
 }
 .slide:is([data-template="cover-ribbon"], [data-template="ribbon-destination"], [data-template="ribbon-tip"]) .headline {
   --leading: 1.08; --tracking: -0.025em; text-transform: none;
@@ -960,7 +1087,7 @@
    min-height (not fixed height) lets autofit detect excessive copy. */
 .slide:is([data-template="cover-italic"], [data-template="numbered-moment"], [data-template="soft-close"]) .layer-type {
   justify-content: flex-start; align-items: center; text-align: center;
-  padding: max(440px, var(--safe-t)) max(var(--safe-x), calc(var(--rail) + 28px)) max(360px, var(--safe-b));
+  padding: max(calc(var(--H) * 0.2292), var(--safe-t)) max(var(--safe-x), calc(var(--rail) + 28px)) max(calc(var(--H) * 0.1875), var(--safe-b));
 }
 .slide:is([data-template="cover-italic"], [data-template="numbered-moment"], [data-template="soft-close"]) .type-box {
   align-items: center; padding-right: 0; gap: 20px; flex-shrink: 0;
@@ -969,9 +1096,9 @@
   /* Leave 2px for rounding when the review studio scales a slide. */
   min-height: calc(100% - 2px);
 }
-.slide[data-template="cover-italic"] .layer-type { padding-bottom: max(440px, var(--safe-b)); }
+.slide[data-template="cover-italic"] .layer-type { padding-bottom: max(calc(var(--H) * 0.2292), var(--safe-b)); }
 .slide[data-template="cover-italic"] .headline { margin-top: auto; margin-bottom: auto; }
-.slide[data-template="numbered-moment"] .layer-type { padding-top: max(280px, var(--safe-t)); }
+.slide[data-template="numbered-moment"] .layer-type { padding-top: max(calc(var(--H) * 0.1458), var(--safe-t)); }
 .slide[data-template="numbered-moment"] .headline { font-size: min(var(--fs), 120px); }
 .slide[data-template="numbered-moment"] .sub { margin-top: auto; }
 .slide:is([data-template="cover-italic"], [data-template="numbered-moment"], [data-template="soft-close"]) .headline {
@@ -987,14 +1114,14 @@
   letter-spacing: -0.045em; max-width: 100%;
 }
 .slide[data-template="soft-close"] .layer-type {
-  justify-content: center; padding-top: max(440px, var(--safe-t)); padding-bottom: max(440px, var(--safe-b));
+  justify-content: center; padding-top: max(calc(var(--H) * 0.2292), var(--safe-t)); padding-bottom: max(calc(var(--H) * 0.2292), var(--safe-b));
 }
 .slide[data-template="soft-close"] .headline { font-size: min(var(--fs), 68px); --leading: 1.08; }
 
 /* --- 29-31. brush market family ----------------------------------------- */
 .slide:is([data-template="cover-brush"], [data-template="collage-right"], [data-template="collage-foot"]) .layer-type {
   justify-content: flex-start; align-items: center; text-align: center;
-  padding: max(440px, var(--safe-t)) max(var(--safe-x), calc(var(--rail) + 28px)) max(440px, var(--safe-b));
+  padding: max(calc(var(--H) * 0.2292), var(--safe-t)) max(var(--safe-x), calc(var(--rail) + 28px)) max(calc(var(--H) * 0.2292), var(--safe-b));
 }
 .slide:is([data-template="cover-brush"], [data-template="collage-right"], [data-template="collage-foot"]) .type-box {
   align-items: center; padding-right: 0; gap: 40px;
@@ -1016,21 +1143,21 @@
   object-fit: cover; display: block;
 }
 .slide[data-template="collage-right"] .layer-type {
-  padding-top: max(620px, var(--safe-t)); padding-left: max(270px, var(--safe-x));
+  padding-top: max(calc(var(--H) * 0.3229), var(--safe-t)); padding-left: max(calc(var(--W) * 0.25), var(--safe-x));
   align-items: flex-end; text-align: right;
 }
 .slide[data-template="collage-right"] .type-box { align-items: flex-end; }
 .slide[data-template="collage-foot"] .collage-photo { left: 29%; width: 64%; top: 7%; height: 84%; }
 .slide[data-template="collage-foot"] .layer-type {
   justify-content: flex-end; align-items: flex-start; text-align: left;
-  padding-left: max(105px, var(--safe-x)); padding-bottom: max(420px, var(--safe-b));
+  padding-left: max(calc(var(--W) * 0.0972), var(--safe-x)); padding-bottom: max(calc(var(--H) * 0.2188), var(--safe-b));
 }
 .slide[data-template="collage-foot"] .type-box { align-items: flex-start; }
 
 /* --- 32-34. candid photo diary ------------------------------------------ */
 .slide:is([data-template="cover-diary"], [data-template="diary-note"], [data-template="diary-stack"]) .layer-type {
   align-items: center; text-align: center; justify-content: flex-start;
-  padding: max(400px, var(--safe-t)) max(var(--safe-x), calc(var(--rail) + 28px)) max(360px, var(--safe-b));
+  padding: max(calc(var(--H) * 0.2083), var(--safe-t)) max(var(--safe-x), calc(var(--rail) + 28px)) max(calc(var(--H) * 0.1875), var(--safe-b));
 }
 .slide:is([data-template="cover-diary"], [data-template="diary-note"], [data-template="diary-stack"]) .type-box {
   align-items: center; padding-right: 0; gap: 24px; flex-shrink: 0;
@@ -1043,36 +1170,308 @@
   font-size: 48px; line-height: 1.2; letter-spacing: -.035em; max-width: 100%;
 }
 .slide[data-template="cover-diary"] .layer-type {
-  justify-content: center; padding-top: max(440px, var(--safe-t)); padding-bottom: max(440px, var(--safe-b));
+  justify-content: center; padding-top: max(calc(var(--H) * 0.2292), var(--safe-t)); padding-bottom: max(calc(var(--H) * 0.2292), var(--safe-b));
 }
 .slide:is([data-template="diary-note"], [data-template="diary-stack"]) .type-box { min-height: calc(100% - 2px); }
 .slide:is([data-template="diary-note"], [data-template="diary-stack"]) .sub { margin-top: auto; }
 .slide[data-template="diary-stack"] .layer-photo > .photo { height: 50%; }
 .diary-second { position: absolute; left: 0; top: 50%; width: 100%; height: 50%; object-fit: cover; }
-.slide[data-template="diary-stack"] .layer-type { padding-top: max(810px, var(--safe-t)); }
+.slide[data-template="diary-stack"] .layer-type { padding-top: max(calc(var(--H) * 0.4219), var(--safe-t)); }
 
 /* --- 35-37. soft annotated routine -------------------------------------- */
 .slide:is([data-template="cover-routine"], [data-template="routine-pair"]) .layer-photo > .photo { height: 50%; }
 .slide:is([data-template="cover-routine"], [data-template="routine-pair"], [data-template="routine-note"]) .layer-type {
   justify-content: center; align-items: center; text-align: center;
-  padding: max(440px, var(--safe-t)) max(var(--safe-x), calc(var(--rail) + 28px)) max(440px, var(--safe-b));
+  padding: max(calc(var(--H) * 0.2292), var(--safe-t)) max(var(--safe-x), calc(var(--rail) + 28px)) max(calc(var(--H) * 0.2292), var(--safe-b));
 }
 .slide:is([data-template="cover-routine"], [data-template="routine-pair"], [data-template="routine-note"]) .type-box { align-items: center; padding-right: 0; gap: 20px; }
 .slide[data-template="cover-routine"] .headline { font-size: min(var(--fs), 100px); --leading: 1.02; --tracking: -.02em; }
 .slide:is([data-template="routine-pair"], [data-template="routine-note"]) .headline { font-size: min(var(--fs), 48px); --leading: 1.1; }
 /* Scattered copy needs coverage at every height, including below the title. */
 .slide:is([data-template="cover-routine"], [data-template="routine-pair"], [data-template="routine-note"]) .layer-scrim {
-  background: #000; opacity: var(--scrim, .45);
+  background: rgb(var(--scrim-rgb, 10, 10, 12)); opacity: var(--scrim, .45);
 }
 .annotation {
   position: absolute; z-index: 1; width: max-content;
   font-family: var(--font-text); font-size: 40px; font-weight: 700;
-  line-height: 1.1; letter-spacing: -.015em; text-align: center;
+  line-height: 1.1; letter-spacing: -.015em; text-align: center; text-wrap: pretty;
   color: #fff; background: rgba(235,233,219,.13);
   padding: 10px 14px; border-radius: 18px;
   text-shadow: 0 1px 5px rgba(0,0,0,.15);
 }
 .annotation[data-surface="plain"] { background: none; padding: 0; border-radius: 0; }
+
+/* --- 38. triptych-strip -------------------------------------------------
+   Two or three widescreen letterbox stills stacked cleanly above the copy. */
+.slide[data-template="triptych-strip"] { background: var(--bg, #0e0e10); }
+.slide[data-template="triptych-strip"] .layer-photo,
+.slide[data-template="triptych-strip"] .layer-scrim { display: none; }
+.slide[data-template="triptych-strip"] .triptych {
+  position: absolute; left: var(--safe-x); right: var(--safe-x);
+  top: calc(var(--safe-t) + var(--H) * 0.01);
+  bottom: calc(var(--safe-b) + var(--H) * 0.22);
+  display: grid; gap: 10px;
+}
+.slide[data-template="triptych-strip"] .triptych figure {
+  position: relative; min-height: 0; overflow: hidden; border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+.slide[data-template="triptych-strip"] .triptych img {
+  width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block;
+}
+.slide[data-template="triptych-strip"] .triptych figcaption {
+  position: absolute; left: 14px; bottom: 12px;
+  background: var(--accent, #f2b705); color: var(--on-accent, #0e0e10);
+  font-family: var(--font-mono); font-size: 32px; letter-spacing: 0.14em;
+  text-transform: uppercase; padding: 0.28em 0.65em; border-radius: 8px;
+}
+.slide[data-template="triptych-strip"] .layer-type {
+  justify-content: flex-end;
+  padding-top: calc(var(--H) - var(--safe-b) - var(--H) * 0.205);
+  padding-bottom: var(--safe-b);
+}
+
+/* --- 39. contact-sheet --------------------------------------------------
+   Four- or six-frame 35mm darkroom grid with subtle frame numbers.         */
+.slide[data-template="contact-sheet"] { background: var(--bg, #0e0e10); }
+.slide[data-template="contact-sheet"] .layer-photo,
+.slide[data-template="contact-sheet"] .layer-scrim { display: none; }
+.slide[data-template="contact-sheet"] .layer-type {
+  inset: 0 0 auto 0; height: calc(var(--H) * 0.27);
+  justify-content: flex-end;
+  padding: var(--safe-t) var(--safe-x) calc(var(--H) * 0.02);
+}
+.slide[data-template="contact-sheet"] .sheet-grid {
+  position: absolute; left: var(--safe-x); right: var(--safe-x);
+  top: calc(var(--H) * 0.285); bottom: calc(var(--safe-b) + var(--H) * 0.015);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr); gap: 12px;
+}
+.slide[data-template="contact-sheet"] .sheet-grid figure {
+  position: relative; min-height: 0; overflow: hidden; border-radius: 6px;
+  border: 1px solid rgba(127,127,127,0.24);
+  background: rgba(127,127,127,0.12);
+}
+.slide[data-template="contact-sheet"] .sheet-grid img {
+  width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block;
+}
+.slide[data-template="contact-sheet"] .film-code {
+  position: absolute; left: 10px; top: 8px; z-index: 2;
+  font-family: var(--font-mono, monospace); font-size: 16px; letter-spacing: 0.14em;
+  color: rgba(255,255,255,0.78); background: rgba(0,0,0,0.48);
+  padding: 2px 6px; border-radius: 4px; pointer-events: none;
+}
+.slide[data-template="contact-sheet"] .sheet-grid figcaption {
+  position: absolute; left: 12px; bottom: 12px;
+  background: var(--accent, #f2b705); color: var(--on-accent, #0e0e10);
+  font-family: var(--font-mono); font-size: 32px; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 0.25em 0.6em; border-radius: 8px;
+}
+
+/* --- 40. inset-editorial ------------------------------------------------
+   Full-bleed establishing shot with a crisp floating detail frame.         */
+.slide[data-template="inset-editorial"] .inset-frame {
+  position: absolute; top: calc(var(--safe-t) + var(--H) * 0.03);
+  right: var(--safe-x); width: 44%; height: 34%;
+  border-radius: var(--radius, 18px); overflow: hidden;
+  border: 2px solid rgba(255,255,255,0.42);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+.slide[data-template="inset-editorial"][data-inset="left"] .inset-frame {
+  right: auto; left: var(--safe-x);
+}
+.slide[data-template="inset-editorial"] .inset-frame img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.slide[data-template="inset-editorial"] .layer-type {
+  justify-content: flex-end;
+  padding-top: calc(var(--H) * 0.50);
+  padding-bottom: calc(var(--safe-b) + var(--H) * 0.03);
+}
+
+/* --- 41. native-caption -------------------------------------------------
+   Authentic TikTok / IG human-typed pill lines, minimal photo dimming.     */
+.slide[data-template="native-caption"] .layer-scrim {
+  opacity: min(var(--scrim, 0.18), 0.18);
+}
+.slide[data-template="native-caption"] .layer-type {
+  justify-content: center; align-items: center; text-align: center;
+  padding: calc(var(--safe-t) + var(--H) * 0.03) max(var(--safe-x), calc(var(--rail) + 12px)) calc(var(--safe-b) + var(--H) * 0.03);
+}
+.slide[data-template="native-caption"][data-pos="top"] .layer-type,
+.slide[data-template="native-caption"][data-pos="upper"] .layer-type {
+  justify-content: flex-start; padding-top: calc(var(--H) * 0.16);
+}
+.slide[data-template="native-caption"][data-pos="lower"] .layer-type {
+  justify-content: flex-end; padding-bottom: calc(var(--safe-b) + var(--H) * 0.04);
+}
+.slide[data-template="native-caption"] .type-box { align-items: center; padding-right: 0; gap: 16px; }
+.slide[data-template="native-caption"][data-align="left"] .layer-type { align-items: flex-start; text-align: left; }
+.slide[data-template="native-caption"][data-align="left"] .type-box { align-items: flex-start; }
+.slide[data-template="native-caption"][data-align="right"] .layer-type { align-items: flex-end; text-align: right; }
+.slide[data-template="native-caption"][data-align="right"] .type-box { align-items: flex-end; }
+.slide[data-template="native-caption"] .headline {
+  font-family: var(--font-text, sans-serif); font-weight: 700;
+  font-size: min(var(--fs), 64px); --leading: 1.32; --tracking: -0.015em;
+  text-transform: none;
+}
+.slide[data-template="native-caption"][data-pill] .native-line {
+  display: inline-block; max-width: 100%; line-height: 1.24;
+  padding: 0.16em 0.44em 0.20em; border-radius: 16px; margin: 4px 0;
+  background: rgba(16, 16, 20, 0.93); color: #ffffff;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.slide[data-template="native-caption"][data-pill="light"] .native-line {
+  background: rgba(255, 255, 255, 0.95); color: #141416;
+}
+.slide[data-template="native-caption"][data-pill="accent"] .native-line {
+  background: var(--accent, #f2b705); color: var(--on-accent, #0e0e10);
+}
+.slide[data-template="native-caption"][data-pill] .sub {
+  display: inline-block; max-width: 88%;
+  font-size: max(32px, calc(var(--fs) * 0.56)); line-height: 1.28;
+  padding: 0.22em 0.6em; border-radius: 14px;
+  background: rgba(16, 16, 20, 0.93); color: rgba(255, 255, 255, 0.94);
+}
+.slide[data-template="native-caption"][data-pill="light"] .sub {
+  background: rgba(255, 255, 255, 0.94); color: rgba(20, 20, 22, 0.88);
+}
+.slide[data-template="native-caption"][data-pill="accent"] .sub {
+  background: rgba(16, 16, 20, 0.93); color: #ffffff;
+}
+
+/* --- 42. whisper-editorial ----------------------------------------------
+   Quiet luxury: generous negative space and restrained serif typography.   */
+.slide[data-template="whisper-editorial"] .headline {
+  font-family: var(--font-serif, var(--font-display), Georgia, serif);
+  font-weight: 500; font-size: min(var(--fs), 70px);
+  --leading: 1.16; --tracking: -0.015em; text-transform: none;
+}
+.slide[data-template="whisper-editorial"] .kicker {
+  letter-spacing: 0.26em; opacity: 0.92;
+  background: none; padding: 0; color: var(--ink, #ffffff);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.65);
+}
+.slide[data-template="whisper-editorial"] .sub {
+  font-size: max(32px, calc(var(--fs) * 0.54)); line-height: 1.34;
+}
+
+/* --- 43. numbered-editorial ---------------------------------------------
+   Magazine guide: oversized italic numeral top-left, copy at lower foot.   */
+.slide[data-template="numbered-editorial"] .layer-type {
+  justify-content: flex-start;
+  padding: calc(var(--safe-t) + var(--H) * 0.025) var(--safe-x) calc(var(--safe-b) + var(--H) * 0.03);
+}
+.slide[data-template="numbered-editorial"] .type-box {
+  min-height: calc(100% - 2px);
+}
+.slide[data-template="numbered-editorial"] .kicker {
+  font-family: var(--font-serif, var(--font-display), Georgia, serif);
+  font-style: italic; font-weight: 400; font-size: 92px; line-height: 0.95;
+  letter-spacing: -0.02em; text-transform: none;
+  color: var(--accent-on-photo, var(--accent)); background: none; padding: 0;
+}
+.slide[data-template="numbered-editorial"] .headline {
+  margin-top: auto; font-size: min(var(--fs), 92px); --leading: 1.04;
+}
+
+/* --- 44. spec-card ------------------------------------------------------
+   Structured translucent or paper metadata card over full-bleed photo.     */
+.slide[data-template="spec-card"] .layer-type {
+  justify-content: flex-end;
+  padding: calc(var(--H) * 0.34) calc(var(--W) * 0.055) var(--safe-b);
+}
+.slide[data-template="spec-card"] .type-box { padding-right: 0; }
+.slide[data-template="spec-card"] .card {
+  background: rgba(var(--scrim-rgb, 14, 14, 18), 0.80);
+  color: #ffffff;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: var(--radius, 28px);
+  backdrop-filter: blur(26px) saturate(1.35);
+  -webkit-backdrop-filter: blur(26px) saturate(1.35);
+  box-shadow: 0 28px 64px rgba(0,0,0,0.42);
+  padding: 38px 42px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+.slide[data-rail="1"][data-template="spec-card"] .card {
+  padding-right: max(42px, calc(var(--W) * 0.12));
+}
+.slide[data-template="spec-card"] .headline {
+  font-size: min(var(--fs), 72px); --leading: 1.06;
+}
+.slide[data-template="spec-card"] .kicker {
+  color: var(--accent-on-photo, var(--accent)); background: none; padding: 0;
+}
+.slide[data-template="spec-card"] .sub {
+  color: rgba(255,255,255,0.88);
+  font-size: max(32px, calc(var(--fs) * 0.44));
+}
+.slide[data-template="spec-card"][data-card-style="paper"] .card {
+  background: var(--paper, #f7f3ea);
+  color: var(--paper-label-ink, #16181d);
+  border: 1px solid rgba(20,20,20,0.10);
+  box-shadow: 0 24px 56px rgba(0,0,0,0.34);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.slide[data-template="spec-card"][data-card-style="paper"] .kicker {
+  color: var(--accent-on-paper, var(--ink-dark));
+}
+.slide[data-template="spec-card"][data-card-style="paper"] .sub {
+  color: var(--paper-label-ink, #16181d); opacity: 0.78;
+}
+.spec-list { display: flex; flex-direction: column; margin-top: 6px; }
+.spec-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255,255,255,0.16);
+}
+.slide[data-template="spec-card"][data-card-style="paper"] .spec-row {
+  border-top-color: rgba(20,20,20,0.12);
+}
+.spec-label {
+  font-family: var(--font-mono, monospace); font-size: 32px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  opacity: 0.82; flex: none;
+}
+.spec-value {
+  font-family: var(--font-text, sans-serif); font-size: 34px;
+  font-weight: 600; text-align: right;
+}
+
+/* --- 45. photo-close ----------------------------------------------------
+   Photo-backed editorial closing slide with solid-accent pill CTA.         */
+.slide[data-template="photo-close"] .layer-scrim {
+  opacity: max(var(--scrim, 0.55), 0.56);
+}
+.slide[data-template="photo-close"] .layer-type {
+  justify-content: center; align-items: center; text-align: center;
+  padding: max(calc(var(--crop-band) + var(--H) * 0.03), var(--safe-t)) max(var(--safe-x), calc(var(--rail) + 12px));
+}
+.slide[data-template="photo-close"] .type-box { align-items: center; padding-right: 0; gap: 26px; }
+.slide[data-template="photo-close"] .headline {
+  font-size: min(var(--fs), 88px); --leading: 1.06;
+}
+.slide[data-template="photo-close"] .cta {
+  margin-top: 12px;
+  font-family: var(--font-mono); font-size: 32px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  background: var(--accent, #f2b705); color: var(--on-accent, #0e0e10);
+  padding: 0.55em 1.25em; border-radius: 16px;
+  text-shadow: none; box-shadow: 0 12px 30px rgba(0,0,0,0.32);
+}
+
+/* --- 46. seamless-pan ---------------------------------------------------
+   Continuous panoramic photograph split cleanly across adjacent slides.    */
+.slide[data-template="seamless-pan"] .layer-photo .photo {
+  position: absolute; top: 0; height: 100%; max-width: none;
+  object-fit: cover; object-position: 50% var(--focus-y, 50%); transform: none;
+}
+.slide[data-template="seamless-pan"][data-pan="left"]  .layer-photo .photo { left: 0; width: 200%; }
+.slide[data-template="seamless-pan"][data-pan="right"] .layer-photo .photo { left: -100%; width: 200%; }
+.slide[data-template="seamless-pan"][data-pan="mid"]   .layer-photo .photo { left: -100%; width: 300%; }
+.slide[data-template="seamless-pan"][data-pan="left-3"]  .layer-photo .photo { left: 0; width: 300%; }
+.slide[data-template="seamless-pan"][data-pan="right-3"] .layer-photo .photo { left: -200%; width: 300%; }
+.slide[data-template="seamless-pan"] .headline { font-size: min(var(--fs), 88px); }
 
 /* === VERTICAL JAPANESE TYPE ============================================
    Opt in per slide with "vertical": true. Only for JP/CJK copy.           */
@@ -1102,17 +1501,19 @@
 .layer-safe::before { top: 0; left: 0; right: 0; height: var(--safe-top); }
 .layer-safe::after  { bottom: 0; left: 0; right: 0; height: var(--safe-bottom); }
 .layer-safe .rail   { right: 0; top: calc(var(--f-railtop) * 100%); bottom: var(--safe-bottom); width: var(--rail); }
-/* What survives the profile grid's 1:1 crop of a cover. */
+/* What survives the profile grid's centre crop of a cover. */
 .layer-safe .gridcrop {
-  position: absolute; left: 0; right: 0; top: 21.875%; height: 56.25%;
+  position: absolute; left: 0; right: 0; top: var(--crop-band); height: min(var(--W), var(--H));
   background: none; outline: 3px dashed rgba(80,200,255,0.85);
 }
-.slide[data-template="cover"] .layer-safe .gridcrop { outline-color: rgba(70,255,150,0.95); }
+.slide[data-grid-crop="none"] .layer-safe .gridcrop,
+.slide[data-grid-crop="3:4"] .layer-safe .gridcrop { display: none; }
+.slide[data-template^="cover"] .layer-safe .gridcrop { outline-color: rgba(70,255,150,0.95); }
 
 /* Any element the verifier flagged gets outlined. */
 .overflow-flag { outline: 4px solid #ff0040 !important; outline-offset: 6px; }
 
-/* === FAKE TIKTOK CHROME =================================================
+/* === FAKE PLATFORM CHROME ===============================================
    A realistic preview of the app over the slide. Never exported.           */
 .layer-chrome { font-family: -apple-system, system-ui, sans-serif; color: #fff; }
 .layer-chrome .tt-rail {
@@ -1138,6 +1539,38 @@
   position: absolute; top: 60px; left: 0; right: 0; text-align: center;
   font-size: 34px; font-weight: 600; text-shadow: 0 2px 8px rgba(0,0,0,0.7);
 }
+.layer-chrome .ig-top {
+  position: absolute; top: 24px; left: 28px; right: 28px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.layer-chrome .ig-user {
+  display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 600;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+}
+.layer-chrome .ig-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.32); border: 2px solid rgba(255,255,255,0.75);
+}
+.layer-chrome .ig-count {
+  font-size: 24px; font-weight: 600; padding: 6px 14px; border-radius: 999px;
+  background: rgba(16,16,20,0.68); border: 1px solid rgba(255,255,255,0.18);
+}
+.layer-chrome .ig-bar {
+  position: absolute; left: 28px; right: 28px; bottom: 26px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.layer-chrome .ig-actions { display: flex; gap: 18px; }
+.layer-chrome .ig-pill {
+  width: 34px; height: 34px; border-radius: 8px;
+  border: 3px solid rgba(255,255,255,0.85); background: rgba(0,0,0,0.22);
+}
+.layer-chrome .ig-dots {
+  display: flex; gap: 8px; position: absolute; left: 50%; transform: translateX(-50%);
+}
+.layer-chrome .ig-dots i {
+  width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.45);
+}
+.layer-chrome .ig-dots i.on { background: #3897f0; }
 
 /* Japanese: break only where the copy says ( // ), never inside a word, and
    give CJK its looser leading. Without keep-all the browser wraps between any

@@ -39,9 +39,10 @@ patterns in [Hooks](../skills/tiktok-photo-carousel/references/hooks.md).
 
 ### Instagram?
 
-The HTML engine is built around TikTok's 9:16 frame and interface. The legacy
-renderer has a `--preset instagram` (1080x1350). Instagram support in the
-HTML engine is on the [roadmap](roadmap.md).
+Yes. The HTML engine natively supports `tiktok-9x16` (`1080x1920`), `ig-4x5`
+(`1080x1350`), `ig-3x4` (`1080x1440`), `square-1x1` (`1080x1080`), and
+`editorial-clean` (`1080x1350`, chrome-free). Pass `--format` to `build.js` or
+batch export multiple ratios in one run via `export.js --formats tiktok-9x16,ig-4x5`.
 
 ### Can I use my brand's fonts and colours?
 
@@ -50,19 +51,22 @@ layers over any preset: your fonts and colours, the preset's art.
 
 ### How many slides?
 
-3 to 35 (TikTok's limit). Swipe-through drops off past about 10; the build
-warns above 12.
+3 to 35 on TikTok, up to 20 on Instagram carousels. Swipe-through drops off
+past about 10; the build warns above 12.
 
 ### What if I do not like any of the three directions?
 
-Say so. Ask for a mix ("A's type with C's colours"), a different preset, or
-describe what you want - the concept board is cheap to rebuild.
+Say so. Ask for a mix ("A's type with C's colours"), browse all 46 × 15
+combinations locally in `examples/gallery.html` (`npm run gallery`), or supply
+your own reference slideshows to extract a custom preset via the
+[Style-DNA schema](../skills/tiktok-photo-carousel/references/reference-styles.md#style-dna-reference-schema).
 
-### Can I edit the text myself?
+### Can I edit the text and crops myself?
 
-Yes: press **E** in the studio and click any text. Your edits come back in
-`edits.json` and are merged into the deck. This includes Dew's individual labels; their positions stay fixed when copy is
-merged. Layout changes go in a note on the slide.
+Yes: press **E** in the studio to edit any text (including Dew's labels), press
+**F** to pan photo crops (`focus`), drag annotations into place, adjust
+zoom/scrim/film grade sliders, and use `←` / `→` to reorder slides. All edits
+come back in `edits.json` and `apply-edits.js` merges them into `deck.json`.
 
 ### How do I know it is readable?
 

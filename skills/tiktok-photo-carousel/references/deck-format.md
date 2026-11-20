@@ -8,7 +8,8 @@ state.
 {
   "title": "ATC - this isn't a render",   // studio header, and the default seed
   "lang": "en",                            // "ja" turns on Japanese line breaking
-  "handle": "atc_osaka",                   // shown in the mock TikTok interface
+  "format": "tiktok-9x16",                 // tiktok-9x16 | ig-4x5 | ig-3x4 | square-1x1 | editorial-clean
+  "handle": "atc_osaka",                   // shown in the mock TikTok / IG chrome
   "caption": "...",                        // same - a reminder of what covers the slide
   "photos": "./photos",                    // relative to THIS file
   "seed": "atc-oct",                       // optional - changes every code-drawn mark
@@ -31,7 +32,7 @@ overrides it. Layering, lowest first: **preset < brand kit < theme < slide**.
 | Field | What it does |
 |---|---|
 | `preset` | One of the presets in `presets/` - see [presets.md](presets.md) |
-| `display`, `text`, `hand`, `mono` | Font families. A Google Fonts name is enough. |
+| `display`, `text`, `serif`, `hand`, `mono` | Font families (`serif` used for `_italic_` words). A Google Fonts name is enough. |
 | `googleFonts` | Exact family specs, e.g. `"Fraunces:ital,wght@0,600;1,400"` |
 | `displayWeight` | 400-900 |
 | `palette` | `[dark ... light]` hex. Taken from slide 1's photo if unset. |
@@ -39,7 +40,11 @@ overrides it. Layering, lowest first: **preset < brand kit < theme < slide**.
 | `onAccent` | Text on the accent. Computed for contrast if unset. |
 | `bg`, `block`, `paper` | Grounds. Palette-derived ones are deepened until text holds. |
 | `ink`, `inkDark`, `muted` | Text on photos, text on paper, secondary text |
-| `highlight` | `plain` / `box` / `underline` / `marker` - how `*word*` renders |
+| `highlight` | `plain` / `box` / `underline` / `marker` / `italic` / `pill` / `glass` - how `*word*` renders |
+| `scaleMode` | `poster` (132px) / `editorial` (96px) / `native` (68px) / `whisper` (64px) |
+| `grade` | `none` / `natural` / `kodak-warm` / `fuji-matte` / `cafe-amber` / `editorial-muted` / `disposable-flash` / `silver-bw` |
+| `radius`, `borderColor` | Card/frame border radius and subtle border colour override |
+| `scrimColor` | Hex base tint for photo scrims (defaults to `bg` / darkened `palette[0]`) |
 | `grain`, `vignette` | 0..1 texture |
 | `aberration`, `scanlines` | VHS treatments |
 | `sizeMax`, `sizeMin` | Autofit bounds in px (default 132 / 48 - 48 is TikTok's floor) |
@@ -52,25 +57,36 @@ overrides it. Layering, lowest first: **preset < brand kit < theme < slide**.
 ```jsonc
 {
   "role": "cover",                // cover | build | payoff | cta
-  "template": "cover",            // see templates.md
+  "template": "cover",            // see templates.md (46 layouts)
   "photo": "IMG_4472.jpeg",       // a file in the photos folder
-  "photos": ["a.jpg", "b.jpg"],   // film-strip, polaroid-stack, compare, bento
+  "photos": ["a.jpg", "b.jpg"],   // film-strip, polaroid-stack, compare, bento, triptych-strip, contact-sheet, inset-editorial
 
-  "text": "This isn't a *render*",
-  "sub":  "it's a real building, and you can walk in",
+  "text": "This isn't a *render* // it's _real_",
+  "sub":  "you can walk right inside",
   "kicker": "look up",
-  "cta": "save",                  // end-card
+  "cta": "save",                  // end-card, photo-close
 
-  "pos": "upper",                 // top | upper | middle | lower
+  "pos": "upper",                 // top | upper | middle | lower | auto (from analysis.bestBand)
   "align": "left",                // left | center | right
+  "scaleMode": "editorial",       // poster | editorial | native | whisper
+  "grade": "kodak-warm",          // per-slide SVG film grade override
+  "zoom": 1.12,                   // subtle crop zoom (1.0 - 1.6)
   "secondFocus": [0.5, 0.5],      // diary-stack / routine pairs: lower photo crop
-  "insetFocus": [0.5, 0.5],       // collage-right / collage-foot: secondary photo crop
+  "insetFocus": [0.5, 0.5],       // collage-* / inset-editorial: secondary photo crop
   "focus": [0.38, 0.45],          // crop centre 0..1 - from analyze.py
+  "focuses": [[0.5,0.5],[0.4,0.6]], // triptych-strip / contact-sheet per-frame focuses
   "size": 118,                    // cap the autofit
-  "highlight": "marker",          // per-slide
+  "highlight": "pill",            // per-slide highlight mode
   "vertical": true,               // vertical Japanese type
   "rail": false,                  // ignore the icon column on this slide
   "fit": "blur",                  // letterbox on a blurred copy of itself
+
+  "variant": "frameless",         // bento: edge-to-edge borderless cells
+  "insetPos": "top-left",         // inset-editorial: top-right (default) | top-left | bottom-right | bottom-left
+  "pillStyle": "light",           // native-caption: dark (default) | light | accent
+  "cardStyle": "paper",           // spec-card: glass (default) | paper
+  "pan": "left",                  // seamless-pan: left | right | mid | left-3 | right-3
+  "specs": [{ "label": "Hours", "value": "09:00-18:00" }], // spec-card rows
 
   "preset": "atlas",              // this slide in a different preset (concept boards)
   "group": "A - Atlas",           // studio heading (concept boards)
@@ -78,24 +94,25 @@ overrides it. Layering, lowest first: **preset < brand kit < theme < slide**.
   "accent": "#E8A838",            // per-slide colour overrides
   "bg": "#0D2137",                // end-card ground
   "block": "#14181B",
-  "fonts": { "display": "Bebas Neue", "weight": 400, "tracking": "0.01em" },
+  "fonts": { "display": "Bebas Neue", "serif": "Cormorant Garamond", "weight": 400, "tracking": "0.01em" },
 
   "swipe": "swipe",               // cover - the feed-only cue
   "edgeLabel": "west side",       // index-card - the vertical tab
-  "labels": ["before", "after"],  // compare, bento
+  "labels": ["before", "after"],  // compare, bento, triptych-strip, contact-sheet
   "noteLabel": "go at",           // notes-card
   "doodles": false,               // ribbon family - omit decorative edge linework
   "counter": false,               // caption-bar - drop the 03 / 08 counter
   "stickers": [{ "text": "here", "x": 0.6, "y": 0.5, "rot": -8 }],  // sticker-chaos
   "tilt": -3.5,                   // polaroid-stack
   "tear": 0.47,                   // torn-reveal - where the tear runs
-  "quoteMark": "“"           // quote-pull
+  "quoteMark": "“"                // quote-pull
 }
 ```
 
 ### Copy markup
 
 - `*word*` renders as a highlight. **One per slide.**
+- `_word_` renders in inline italic (`theme.serif`).
 - ` // ` (spaces both sides) forces a line break. Always use it in Japanese.
 - Brush/collage templates use plain-text `sub` labels with ` // ` breaks; asterisks stay literal.
 - Ribbon templates also support ` // ` in `kicker` for separate italic labels.
@@ -109,7 +126,8 @@ overrides it. Layering, lowest first: **preset < brand kit < theme < slide**.
 | Field | Range | Meaning |
 |---|---|---|
 | `scrim` | 0..1 | Darkening under the copy |
-| `scrimDir` | `top` `bottom` `full` `radial` `none` | Which way the ramp runs (follows the copy by default) |
+| `scrimDir` | `top` `bottom` `center` `edges` `full` `radial` `none` | Gradient direction (follows the copy by default) |
+| `scrimColor` | `#hex` | Base shadow colour tint for the scrim |
 | `shadow` | bool | Text shadow |
 | `duotone` | `[dark, light]` | `duotone-poster` inks |
 

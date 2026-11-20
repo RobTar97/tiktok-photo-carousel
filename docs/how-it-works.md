@@ -30,7 +30,8 @@ The v1 renderer drew text onto photos with Pillow. That can only ever do one
 thing - text over a photo. A browser gives you real layout (grid, flex,
 masks, clip paths), real typography (variable fonts, kerning, Japanese line
 breaking, vertical text), blend modes and SVG - and Playwright turns it into
-exact 1080x1920 pixels. The Pillow renderer is still in the repo, unchanged,
+exact pixels at the target canvas (`1080x1920`, `1080x1350`, `1080x1440`, or
+`1080x1080`). The Pillow renderer is still in the repo, unchanged,
 for anyone who needs to run fully offline.
 
 ## One page, everything inlined
@@ -38,21 +39,23 @@ for anyone who needs to run fully offline.
 `build.js` produces a single `carousel.html`: the template stylesheet, the
 art library, the engine and the deck are all inlined. Only the photos stay
 as relative files. It opens straight from disk - no server, no build step -
-which is what lets you double-click it and review.
+which is what lets you double-click it and review. (`scripts/gallery.js` uses
+the same inlined engine to build `examples/gallery.html`.)
 
 ## The slide
 
-Each slide is a fixed 1080x1920 element built from layers:
+Each slide is built at exact target canvas dimensions (`--W` × `--H` from `deck.canvas`) from layers:
 
 ```text
-layer-chrome    mock TikTok interface        studio only
+layer-chrome    mock TikTok / Instagram UI   studio only
+layer-gridmask  1:1 or 3:4 cover crop mask   studio only
 layer-safe      safe-zone x-ray              studio only
 layer-type      the copy + annotations      title autofitted
 layer-gen       code-drawn art               generated after fitting
 layer-art       template furniture           tape, strips, bento grid...
 layer-texture   grain + vignette
-layer-scrim     darkening under the copy     strength from the analysis
-layer-photo     the photograph               (+ art drawn on the photo)
+layer-scrim     photo-tinted multi-stop ramp strength from the analysis
+layer-photo     the photograph               (+ zoom & SVG colour grade)
 ```
 
 A template is mostly CSS that rearranges these layers. Clearances are written
@@ -129,14 +132,15 @@ about 1.1:1. Details in [Quality and testing](quality.md).
 
 | | |
 |---|---|
-| `html/templates.css` | the layer system, 37 templates, legibility rules |
+| `html/templates.css` | the layer system, 46 templates, multi-platform clearances, SVG film grades |
 | `html/engine.js` | building slides, themes and presets, autofit, verifier, measurements, studio, play mode |
 | `html/art.js` | seeded noise, the photo sampler, 21 generators |
-| `html/shell.html` | the studio page |
-| `scripts/build.js` | merge preset, brand kit and deck; inline; lint; `--watch` |
-| `scripts/export.js` | Playwright export, `upload/`, plates, report |
-| `scripts/audit.py` | contrast and size audit, `--fix` |
-| `scripts/analyze.py` | palette, focus, bands, grids, EXIF-upright copies |
-| `scripts/frames.py` | best frames from video |
-| `scripts/apply-edits.js` | merge the studio's edits |
+| `html/shell.html` | the studio shell and sRGB SVG color-grade filters |
+| `scripts/build.js` | merge preset, brand kit and deck (`--format`); inline; lint; `--watch` |
+| `scripts/gallery.js` | standalone interactive HTML showcase (46 templates × 15 presets) |
+| `scripts/export.js` | multi-format Playwright export (`--formats`), `upload/`, plates, report |
+| `scripts/audit.py` | format-aware contrast and size audit, `--fix` |
+| `scripts/analyze.py` | palette, focus, `subjectBox`, `faceHint`, `bestBand`, recommendations, grids, EXIF-upright copies |
+| `scripts/frames.py` | scene-diverse best frames + `--around` neighbor grab + `_frames.html` picker |
+| `scripts/apply-edits.js` | merge studio copy, visual tunes (`focus`, `zoom`, `scrim`, `grade`), annotation positions, and slide `order` |
 | `scripts/selftest.js` | the whole thing, end to end |

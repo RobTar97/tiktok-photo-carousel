@@ -1,4 +1,11 @@
 {
+  "canvas": {
+    "format": "tiktok-9x16",
+    "w": 1080,
+    "h": 1920,
+    "chrome": "tiktok",
+    "gridCrop": "1:1"
+  },
   "slides": [
     "01.jpg",
     "02.jpg",
@@ -37,9 +44,9 @@
       "role": "cover",
       "template": "cover-italic",
       "box": [
-        283,
+        306,
         1431,
-        797,
+        774,
         1478
       ],
       "color": "rgb(245, 240, 184)",
@@ -58,9 +65,9 @@
       "role": "build",
       "template": "numbered-moment",
       "box": [
-        521,
+        520,
         280,
-        559,
+        560,
         324
       ],
       "color": "rgb(245, 240, 184)",
@@ -100,9 +107,9 @@
       "role": "build",
       "template": "numbered-moment",
       "box": [
-        381,
+        384,
         1464,
-        699,
+        696,
         1558
       ],
       "color": "rgb(245, 240, 184)",
@@ -112,7 +119,7 @@
       "scrim": 0.68,
       "hasPhoto": true,
       "weight": "400",
-      "text": "take the long wayby the water"
+      "text": "take the long wayby the water"
     },
     {
       "holes": [],
@@ -121,16 +128,16 @@
       "role": "build",
       "template": "numbered-moment",
       "box": [
-        517,
+        516,
         280,
-        563,
+        564,
         324
       ],
       "color": "rgb(245, 240, 184)",
       "ownBg": "rgba(0, 0, 0, 0)",
       "ownBgImage": false,
       "fontSize": 38,
-      "scrim": 0.68,
+      "scrim": 0.86,
       "hasPhoto": true,
       "weight": "400",
       "text": "02"
@@ -151,7 +158,7 @@
       "ownBg": "rgba(0, 0, 0, 0)",
       "ownBgImage": false,
       "fontSize": 120,
-      "scrim": 0.68,
+      "scrim": 0.86,
       "hasPhoto": true,
       "weight": "600",
       "text": "photowander"
@@ -163,16 +170,16 @@
       "role": "build",
       "template": "numbered-moment",
       "box": [
-        357,
+        359,
         1464,
-        723,
+        721,
         1558
       ],
       "color": "rgb(245, 240, 184)",
       "ownBg": "rgba(0, 0, 0, 0)",
       "ownBgImage": false,
       "fontSize": 42,
-      "scrim": 0.68,
+      "scrim": 0.86,
       "hasPhoto": true,
       "weight": "400",
       "text": "look for small detailsyou usually pass"

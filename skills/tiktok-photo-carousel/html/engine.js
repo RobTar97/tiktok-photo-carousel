@@ -15,20 +15,32 @@
   var W = 1080, H = 1920;
 
   /* === TEXT MARKUP =====================================================
-     "*word*" highlights, " // " forces a break. Everything else is escaped
-     so a stray < in someone's copy can never become markup.               */
+     "*word*" highlights, "_word_" inline italic serif, " // " forces a break.
+     Everything else is escaped so a stray < in someone's copy can never
+     become markup.                                                        */
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function preventOrphan(segmentHtml) {
+    if (!segmentHtml || /[\u3000-\u9fff]/.test(segmentHtml)) return segmentHtml;
+    var textOnly = segmentHtml.replace(/<[^>]+>/g, " ").trim();
+    if (textOnly.split(/\s+/).filter(Boolean).length < 4) return segmentHtml;
+    return segmentHtml.replace(/(\S)\s+([A-Za-z0-9.,!?;:'"’”]{1,3}(?:<\/(?:mark|em)>)?)\s*$/u, "$1\u00a0$2");
   }
   function markup(s) {
     if (!s) return "";
     return esc(s)
-      .split(" // ").join("\u0000")
-      .replace(/\*([^*]+)\*/g, "<mark>$1</mark>")
-      .split("\u0000").join("<br>");
+      .split(" // ")
+      .map(function (seg) {
+        var html = seg
+          .replace(/\*([^*]+)\*/g, "<mark>$1</mark>")
+          .replace(/(^|[^A-Za-z0-9_])_([^_\n]+?)_(?=$|[^A-Za-z0-9_])/g, '$1<em class="em-italic">$2</em>');
+        return preventOrphan(html);
+      })
+      .join("<br>");
   }
   function plain(s) {
-    return String(s || "").split(" // ").join(" ").replace(/\*/g, "");
+    return String(s || "").split(" // ").join(" ").replace(/\*|_/g, "");
   }
 
   /* === SMALL HELPERS =================================================== */
@@ -63,10 +75,15 @@
       // minmax(0,1fr): a plain 1fr row has min-height auto, so the images
       // keep their intrinsic height and burst out of the strip.
       strip.style.gridTemplateRows = "repeat(" + photos.length + ", minmax(0, 1fr))";
-      photos.forEach(function (p) {
+      photos.forEach(function (p, idx) {
+        var fig = el("figure");
+        var code = el("span", "film-code", String(idx + 1).padStart(2, "0") + "A");
+        code.setAttribute("aria-hidden", "true");
+        fig.appendChild(code);
         var img = el("img");
         img.src = src(deck, p);
-        strip.appendChild(img);
+        fig.appendChild(img);
+        strip.appendChild(fig);
       });
       strip.appendChild(el("div", "sprockets left"));
       strip.appendChild(el("div", "sprockets right"));
@@ -165,6 +182,7 @@
       : '<path d="M690 -30 C760 90 550 170 740 255 S1070 330 1100 550 M-30 1220 C340 1200 470 1800 770 1720 S1010 1710 1080 1950"/><circle cx="930" cy="1470" r="83"/>';
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 1080 1920");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
     svg.setAttribute("class", "sunlit-lines");
     svg.setAttribute("aria-hidden", "true");
     svg.innerHTML = paths;
@@ -232,8 +250,66 @@
     slide.querySelector(".layer-art").appendChild(pair);
   };
 
+  ART["triptych-strip"] = function (slide, s, deck) {
+    var photos = (s.photos || [s.photo]).slice(0, 3);
+    var wrap = el("div", "triptych");
+    wrap.style.gridTemplateRows = "repeat(" + photos.length + ", minmax(0, 1fr))";
+    photos.forEach(function (p, i) {
+      var fig = el("figure");
+      var img = el("img");
+      img.src = src(deck, p);
+      var f = (s.focuses && s.focuses[i]) || (i === 0 ? s.focus : null) || [0.5, 0.5];
+      img.style.objectPosition = (f[0] * 100) + "% " + (f[1] * 100) + "%";
+      fig.appendChild(img);
+      if (s.labels && s.labels[i]) fig.appendChild(el("figcaption", null, esc(s.labels[i])));
+      wrap.appendChild(fig);
+    });
+    slide.querySelector(".layer-art").appendChild(wrap);
+  };
+
+  ART["contact-sheet"] = function (slide, s, deck) {
+    var photos = (s.photos || [s.photo]).slice(0, 6);
+    var grid = el("div", "sheet-grid sheet-" + photos.length);
+    photos.forEach(function (p, i) {
+      var fig = el("figure");
+      var code = el("span", "film-code", String(i + 1).padStart(2, "0") + "A");
+      code.setAttribute("aria-hidden", "true");
+      fig.appendChild(code);
+      var img = el("img");
+      img.src = src(deck, p);
+      var f = (s.focuses && s.focuses[i]) || [0.5, 0.5];
+      img.style.objectPosition = (f[0] * 100) + "% " + (f[1] * 100) + "%";
+      fig.appendChild(img);
+      if (s.labels && s.labels[i]) fig.appendChild(el("figcaption", null, esc(s.labels[i])));
+      grid.appendChild(fig);
+    });
+    slide.querySelector(".layer-art").appendChild(grid);
+  };
+
+  ART["inset-editorial"] = function (slide, s, deck) {
+    var box = el("div", "inset-frame");
+    var img = el("img");
+    img.src = src(deck, (s.photos && s.photos[1]) || s.photo);
+    img.alt = "";
+    var f = s.insetFocus || [0.5, 0.5];
+    img.style.objectPosition = (f[0] * 100) + "% " + (f[1] * 100) + "%";
+    box.appendChild(img);
+    slide.querySelector(".layer-art").appendChild(box);
+  };
+
   /* Templates whose copy sits inside a card element. */
-  var CARDED = { "frosted-card": 1, "notes-card": 1 };
+  var CARDED = { "frosted-card": 1, "notes-card": 1, "spec-card": 1 };
+  var TEMPLATE_POS = {
+    "native-caption": "middle", "whisper-editorial": "lower",
+    "inset-editorial": "lower", "seamless-pan": "lower", "spec-card": "lower"
+  };
+  var TEMPLATE_SCALE = {
+    "native-caption": "native", "whisper-editorial": "whisper",
+    "spec-card": "editorial", "numbered-editorial": "editorial",
+    "triptych-strip": "editorial", "contact-sheet": "editorial",
+    "inset-editorial": "editorial", "photo-close": "editorial",
+    "seamless-pan": "editorial"
+  };
 
   /* WCAG relative luminance of a hex colour, or -1 if it is not one. */
   function relLum(hex) {
@@ -283,6 +359,21 @@
     return "#111111";
   }
 
+  /* Convert a hex colour to a dark-clamped "r, g, b" triplet so scrims
+     inherit the photograph's shadow temperature without losing contrast. */
+  function scrimRgb(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ""));
+    if (!m) return "10, 10, 12";
+    var n = parseInt(m[1], 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    var mx = Math.max(r, g, b);
+    if (mx > 28) {
+      var k = 28 / mx;
+      r = Math.round(r * k); g = Math.round(g * k); b = Math.round(b * k);
+    }
+    return r + ", " + g + ", " + b;
+  }
+
   /* === BUILD ONE SLIDE ================================================= */
   function buildSlide(s, i, deck) {
     var t = deck.theme || {};
@@ -322,14 +413,29 @@
       var r2 = (Math.max(la, lp) + 0.05) / (Math.min(la, lp) + 0.05);
       slide.style.setProperty("--accent-on-paper", r2 >= 4.5 ? acc : (t.inkDark || "#16181d"));
     }
+    slide.style.setProperty("--scrim-rgb", scrimRgb(s.scrimColor || t.scrimColor || t.bg || tp[0]));
+
+    var zones = deck.safe || {};
+    var canvas = deck.canvas || {};
     slide.dataset.template = s.template || "full-bleed-hook";
     slide.dataset.role = s.role || "build";
     slide.dataset.index = i;
-    slide.dataset.pos = s.pos || "upper";
+    slide.dataset.pos = s.pos || TEMPLATE_POS[slide.dataset.template] || "upper";
     slide.dataset.align = s.align || t.align || "left";
     slide.dataset.hl = s.highlight || t.highlight || "plain";
     slide.dataset.fit = s.fit || t.fit || "cover";
-    slide.dataset.rail = s.rail === false ? "0" : "1";
+    slide.dataset.scale = s.scaleMode || t.scaleMode || TEMPLATE_SCALE[slide.dataset.template] || "poster";
+    slide.dataset.format = canvas.format || "tiktok-9x16";
+    slide.dataset.gridCrop = canvas.gridCrop || "1:1";
+    slide.dataset.rail = (s.rail === false || (zones.rail === 0 && s.rail !== true)) ? "0" : "1";
+    if (s.variant) slide.dataset.variant = s.variant;
+    if (s.insetPos) slide.dataset.inset = s.insetPos;
+    if (slide.dataset.template === "native-caption") slide.dataset.pill = s.pillStyle || "dark";
+    if (slide.dataset.template === "spec-card") slide.dataset.cardStyle = s.cardStyle || "glass";
+    if (slide.dataset.template === "seamless-pan") slide.dataset.pan = s.pan || "left";
+    var grade = s.grade !== undefined ? s.grade : (t.grade || "none");
+    if (grade && grade !== "none") slide.dataset.grade = grade;
+    if (s.zoom != null) slide.style.setProperty("--zoom", s.zoom);
     if (s.shadow !== false && s.photo) slide.dataset.shadow = "1";
     if (s.stroke) slide.dataset.stroke = "1";
     if (s.vertical) slide.dataset.vertical = "1";
@@ -357,6 +463,7 @@
       var F = s.fonts;
       if (F.display) slide.style.setProperty("--font-display", F.display);
       if (F.text) slide.style.setProperty("--font-text", F.text);
+      if (F.serif) slide.style.setProperty("--font-serif", F.serif);
       if (F.hand) slide.style.setProperty("--font-hand", F.hand);
       if (F.mono) slide.style.setProperty("--font-mono", F.mono);
       if (F.weight) slide.style.setProperty("--display-weight", F.weight);
@@ -378,16 +485,24 @@
       photo.appendChild(img);
       var f = s.focus || [0.5, 0.5];
       slide.style.setProperty("--focus", (f[0] * 100) + "% " + (f[1] * 100) + "%");
+      slide.style.setProperty("--focus-y", (f[1] * 100) + "%");
     }
     slide.appendChild(photo);
 
     /* --- scrim: strength comes from analyze.py, direction from position --- */
     var scrim = el("div", "layer-scrim");
     // The ramp has to start on the side the copy is on: index-card and
-    // film-strip set their copy at the foot of the frame whatever pos says.
-    var footCopy = { "index-card": 1, "film-strip": 1 };
-    scrim.dataset.dir = s.scrimDir || (s.template === "cover-word" ? "full" :
-      (s.pos === "lower" || footCopy[s.template] ? "bottom" : "top"));
+    // film-strip set their copy at the foot of the frame whatever pos says;
+    // centred covers use a smooth center band so edges stay luminous.
+    var footCopy = { "index-card": 1, "film-strip": 1, "diary-stack": 1, "inset-editorial": 1 };
+    var centerCopy = { "cover": 1, "cover-italic": 1, "cover-diary": 1, "soft-close": 1, "photo-close": 1 };
+    var edgesCopy = { "numbered-moment": 1, "diary-note": 1, "numbered-editorial": 1 };
+    scrim.dataset.dir = s.scrimDir || (
+      s.template === "cover-word" ? "full" :
+      centerCopy[s.template] ? "center" :
+      edgesCopy[s.template] ? "edges" :
+      (slide.dataset.pos === "lower" || footCopy[s.template] ? "bottom" : "top")
+    );
     slide.appendChild(scrim);
     if (s.scrim != null) slide.style.setProperty("--scrim", s.scrim);
 
@@ -417,6 +532,10 @@
       inner.appendChild(el("h2", "headline", posterLines(s.text).map(function (l) {
         return '<span class="ln">' + markup(l) + "</span>";
       }).join("")));
+    } else if (s.text && slide.dataset.template === "native-caption") {
+      inner.appendChild(el("h2", "headline", s.text.split(" // ").map(function (line) {
+        return '<span class="native-line">' + markup(line) + "</span>";
+      }).join("<br>")));
     } else if (s.text) {
       inner.appendChild(el("h2", "headline", markup(s.text)));
     }
@@ -424,6 +543,16 @@
       /^(cover-brush|collage-right|collage-foot)$/.test(slide.dataset.template)
         ? String(s.sub).split(" // ").map(function (line) { return '<span class="paper-label">' + esc(line) + '</span>'; }).join("<br>")
         : markup(s.sub)));
+    if (slide.dataset.template === "spec-card" && Array.isArray(s.specs) && s.specs.length) {
+      var dl = el("dl", "spec-list");
+      s.specs.slice(0, 4).forEach(function (row) {
+        var item = el("div", "spec-row");
+        item.appendChild(el("dt", "spec-label", esc(row.label || "")));
+        item.appendChild(el("dd", "spec-value", esc(row.value || "")));
+        dl.appendChild(item);
+      });
+      inner.appendChild(dl);
+    }
     if (s.cta) inner.appendChild(el("div", "cta", esc(s.cta)));
     if (inner !== box) box.appendChild(inner);
 
@@ -446,21 +575,47 @@
     safe.appendChild(el("div", "gridcrop"));
     slide.appendChild(safe);
 
-    var chrome = el("div", "layer-chrome");
-    chrome.innerHTML =
-      '<div class="tt-tabs">For You</div>' +
-      '<div class="tt-rail">' +
-      '<div class="tt-icon"></div><div class="tt-icon"></div>' +
-      '<div class="tt-icon"></div><div class="tt-icon"></div></div>' +
-      '<div class="tt-caption"><b>@' + esc(deck.handle || "yourhandle") + "</b>" +
-      esc((deck.caption || "your caption sits here and covers this much of the frame").slice(0, 90)) +
-      "</div>" +
-      '<div class="tt-progress"><i></i></div>';
-    chrome.querySelector(".tt-progress i").style.setProperty(
-      "--prog", Math.round(((i + 1) / deck.slides.length) * 100) + "%");
-    slide.appendChild(chrome);
+    var gmask = el("div", "layer-gridmask");
+    gmask.appendChild(el("div", "gm-win"));
+    slide.appendChild(gmask);
+
+    slide.appendChild(el("div", "layer-chrome"));
+    renderChrome(slide, i, deck, canvas.chrome || "tiktok");
 
     return slide;
+  }
+
+  function renderChrome(slide, i, deck, chromeStyle) {
+    var chrome = slide.querySelector(".layer-chrome");
+    if (!chrome) return;
+    chromeStyle = chromeStyle || "tiktok";
+    slide.dataset.chromeStyle = chromeStyle;
+    if (chromeStyle === "instagram") {
+      var dots = "";
+      for (var d = 0; d < Math.min(deck.slides.length, 10); d++) {
+        dots += "<i" + (d === i ? ' class="on"' : "") + "></i>";
+      }
+      chrome.innerHTML =
+        '<div class="ig-top"><div class="ig-user"><div class="ig-avatar"></div><span>' +
+        esc(deck.handle || "yourhandle") + '</span></div>' +
+        '<div class="ig-count">' + (i + 1) + "/" + deck.slides.length + '</div></div>' +
+        '<div class="ig-bar"><div class="ig-actions"><i class="ig-pill"></i><i class="ig-pill"></i><i class="ig-pill"></i></div>' +
+        '<div class="ig-dots">' + dots + '</div><i class="ig-pill"></i></div>';
+    } else if (chromeStyle !== "none") {
+      chrome.innerHTML =
+        '<div class="tt-tabs">For You</div>' +
+        '<div class="tt-rail">' +
+        '<div class="tt-icon"></div><div class="tt-icon"></div>' +
+        '<div class="tt-icon"></div><div class="tt-icon"></div></div>' +
+        '<div class="tt-caption"><b>@' + esc(deck.handle || "yourhandle") + "</b>" +
+        esc((deck.caption || "your caption sits here and covers this much of the frame").slice(0, 90)) +
+        "</div>" +
+        '<div class="tt-progress"><i></i></div>';
+      chrome.querySelector(".tt-progress i").style.setProperty(
+        "--prog", Math.round(((i + 1) / deck.slides.length) * 100) + "%");
+    } else {
+      chrome.innerHTML = "";
+    }
   }
 
   /* === AUTOFIT =========================================================
@@ -534,6 +689,8 @@
     slide.style.setProperty("--fs", Math.floor(fs) + "px");    // no gain: keep the big size
   }
 
+  var SCALE_MAX = { poster: 132, editorial: 96, whisper: 64, native: 68 };
+
   function fitBox(slide, s, deck) {
     var t = deck.theme || {};
     var type = slide.querySelector(".layer-type");
@@ -546,7 +703,8 @@
     var availW = type.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
 
     var min = s.sizeMin || t.sizeMin || 48;   // TikTok headline floor
-    var max = s.size || t.sizeMax || 132;
+    var defaultMax = SCALE_MAX[slide.dataset.scale] || 132;
+    var max = s.size || (s.scaleMode ? defaultMax : (TEMPLATE_SCALE[s.template] ? defaultMax : (t.sizeMax || defaultMax)));
 
     function fits(px) {
       slide.style.setProperty("--fs", px + "px");
@@ -581,31 +739,32 @@
   function fitScrim(slide) {
     var box = slide.querySelector(".type-box");
     var scrim = slide.querySelector(".layer-scrim");
-    if (!box || !scrim) return;
+    if (!box || !scrim || scrim.dataset.dir === "center" || scrim.dataset.dir === "edges" || scrim.dataset.dir === "full" || scrim.dataset.dir === "none") return;
     var sr = slide.getBoundingClientRect();
     var br = box.getBoundingClientRect();
     var scale = sr.width / W || 1;
     var top = (br.top - sr.top) / scale / H;
     var bottom = (br.bottom - sr.top) / scale / H;
     if (scrim.dataset.dir === "bottom") {
-      slide.style.setProperty("--scrim-mid", ((1 - top) * 100).toFixed(1) + "%");
-      slide.style.setProperty("--scrim-end", (Math.min(1, 1 - top + 0.16) * 100).toFixed(1) + "%");
+      var midB = Math.min(0.92, (1 - top) + 0.02);
+      slide.style.setProperty("--scrim-mid", (midB * 100).toFixed(1) + "%");
+      slide.style.setProperty("--scrim-end", (Math.min(1, midB + 0.28) * 100).toFixed(1) + "%");
     } else {
-      slide.style.setProperty("--scrim-mid", (bottom * 100).toFixed(1) + "%");
-      slide.style.setProperty("--scrim-end", (Math.min(1, bottom + 0.16) * 100).toFixed(1) + "%");
+      var midT = Math.min(0.92, bottom + 0.02);
+      slide.style.setProperty("--scrim-mid", (midT * 100).toFixed(1) + "%");
+      slide.style.setProperty("--scrim-end", (Math.min(1, midT + 0.28) * 100).toFixed(1) + "%");
     }
   }
 
   /* === SAFE-ZONE VERIFY ================================================
-     Measures every copy element against the three zones TikTok covers and
-     reports real overlaps in canvas pixels. This replaces eyeballing a
-     contact sheet after the fact.                                         */
+     Measures every copy element against the zones the target platform
+     covers and reports real overlaps in canvas pixels.                    */
   function verify(deck) {
     var out = [];
     // Defaults follow TikTok's published media specs on a 1080x1920 canvas:
     // ~150px username row, ~250-270px caption and buttons, icon column right.
     var zones = Object.assign(
-      { top: 0.085, bottom: 0.15, side: 0.07, rail: 0.16, railTop: 0.42 },
+      { top: 0.085, bottom: 0.15, side: 0.07, rail: 0.16, railTop: 0.42, counter: 0.12 },
       deck.safe || {}
     );
     window.CAROUSEL.slides.forEach(function (slide, i) {
@@ -619,9 +778,11 @@
       ];
       // TikTok's own "5 / 8" photo counter, top right, measured on an
       // iPhone 16e at roughly 8.5-12% down and the right 16%.
-      bands.push({ name: "photo counter", x1: (1 - zones.rail) * W, y1: zones.top * H,
-                   x2: W, y2: (zones.counter || 0.12) * H });
-      if (slide.dataset.rail === "1") {
+      if (zones.counter > 0 && zones.rail > 0) {
+        bands.push({ name: "photo counter", x1: (1 - zones.rail) * W, y1: zones.top * H,
+                     x2: W, y2: zones.counter * H });
+      }
+      if (slide.dataset.rail === "1" && zones.rail > 0) {
         // The like/comment/share column is a block in the lower right, not
         // the whole right edge - checking the whole edge flags type that is
         // actually fine.
@@ -630,7 +791,7 @@
           x2: W, y2: (1 - zones.bottom) * H
         });
       }
-      slide.querySelectorAll(".headline, .sub, .kicker, .cta, .card, .annotation").forEach(function (node) {
+      slide.querySelectorAll(".headline, .sub, .kicker, .cta, .card, .spec-list, .annotation").forEach(function (node) {
         if (node.hidden) return;
         if (node.classList.contains("card")) return;      // the card's children are checked
         var r = node.getBoundingClientRect();
@@ -694,12 +855,13 @@
         ];
       };
       slide.querySelectorAll(
-        ".headline, .headline mark, .sub, .kicker, .ribbon-label, .paper-label, .annotation, .cta, .counter, .edge-label, figcaption"
+        ".headline, .headline mark, .native-line, .sub, .kicker, .ribbon-label, .paper-label, .spec-label, .spec-value, .annotation, .cta, .counter, .edge-label, figcaption"
       ).forEach(function (node) {
-          // Each ribbon has its own solid ground; the parent includes gaps
+          // Each ribbon / native pill has its own solid ground; the parent includes gaps
           // exposing the photo and would report false contrast failures.
           if (node.classList.contains("kicker") && node.querySelector(".ribbon-label")) return;
           if (node.classList.contains("sub") && node.querySelector(".paper-label")) return;
+          if (node.classList.contains("headline") && node.querySelector(".native-line")) return;
           var r = node.getBoundingClientRect();
           if (!r.width || !r.height) return;
           var cs = getComputedStyle(node);
@@ -718,7 +880,7 @@
             slide: i + 1,
             el: node.tagName === "MARK"
               ? "highlight"
-              : (node.classList.contains("ribbon-label") ? "kicker" : node.classList.contains("paper-label") ? "sub" : (node.className.split(" ")[0] || node.tagName.toLowerCase())),
+              : (node.classList.contains("ribbon-label") ? "kicker" : node.classList.contains("paper-label") ? "sub" : node.classList.contains("native-line") ? "headline" : (node.className.split(" ")[0] || node.tagName.toLowerCase())),
             role: slide.dataset.role,
             template: slide.dataset.template,
             // canvas pixels, so the audit can index straight into the PNG
@@ -770,16 +932,21 @@
     put("--duo-light", (t.duotone && t.duotone[1]) || p[0], "#c8102e");
     put("--font-display", t.display, "system-ui, sans-serif");
     put("--font-text", t.text || t.display, "system-ui, sans-serif");
+    put("--font-serif", t.serif, "Cormorant Garamond, Georgia, serif");
     put("--font-hand", t.hand, "cursive");
     put("--font-mono", t.mono, "ui-monospace, monospace");
     put("--display-weight", t.displayWeight);
     put("--grain", t.grain);
     put("--vignette", t.vignette);
     put("--sub-ratio", t.subRatio);
+    put("--radius", t.radius);
+    put("--border-color", t.borderColor);
     return v;
   }
 
   function applyTheme(root, deck) {
+    W = (deck.canvas && deck.canvas.w) || 1080;
+    H = (deck.canvas && deck.canvas.h) || 1920;
     var set = function (k, v) { if (v != null) root.style.setProperty(k, v); };
     set("--W", W + "px"); set("--H", H + "px");
 
@@ -825,17 +992,47 @@
     var s = deck.slides[i];
     var frame = el("div", "frame");
     frame.appendChild(slide);
+    if (window.CAROUSEL.bareMode) return frame;
+
+    var reorder = !(deck.board || s.group)
+      ? '<span class="reorder-btns">' +
+        '<button type="button" data-move="-1" title="Move left">&#8592;</button>' +
+        '<button type="button" data-move="1" title="Move right">&#8594;</button></span>'
+      : "";
     var cap = el("div", "frame-cap",
-      "<b>" + (i + 1) + "</b> " + esc(s.template || "") +
-      " <i>" + esc(s.role || "") + "</i>");
+      "<b>" + (i + 1) + "</b> <span>" + esc(s.template || "") + "</span>" +
+      ' <i class="role">' + esc(s.role || "") + "</i>" +
+      '<span class="tune-btn"><button type="button" data-tune-toggle="1">Tune</button></span>' +
+      reorder);
+
+    var scVal = s.scrim != null ? s.scrim : 0.45;
+    var zVal = s.zoom != null ? s.zoom : 1;
+    var gVal = s.grade !== undefined ? (s.grade || "none") : "";
+    var grades = [
+      ["", "Deck default"], ["none", "None"], ["natural", "Natural"],
+      ["kodak-warm", "Kodak warm"], ["fuji-matte", "Fuji matte"],
+      ["cafe-amber", "Cafe amber"], ["editorial-muted", "Editorial muted"],
+      ["disposable-flash", "Flash"], ["silver-bw", "Silver B&W"]
+    ];
+    var tuneBar = el("div", "tune-bar",
+      '<div class="tune-row"><span>Zoom</span><input type="range" data-tune="zoom" min="1" max="1.6" step="0.02" value="' + zVal + '"><span class="val" data-val="zoom">' + zVal.toFixed(2) + 'x</span></div>' +
+      '<div class="tune-row"><span>Scrim</span><input type="range" data-tune="scrim" min="0" max="0.92" step="0.02" value="' + scVal + '"><span class="val" data-val="scrim">' + Math.round(scVal * 100) + '%</span></div>' +
+      '<div class="tune-grade-row"><span>Grade</span><select data-tune="grade">' +
+      grades.map(function (g) {
+        return '<option value="' + g[0] + '"' + (g[0] === gVal ? " selected" : "") + '>' + g[1] + "</option>";
+      }).join("") +
+      '</select><button type="button" data-tune="reset">Reset</button></div>');
+
     var review = el("div", "review");
     review.innerHTML =
+      tuneBar.outerHTML +
       '<div class="verdict">' +
       '<button type="button" data-v="keep">Keep</button>' +
       '<button type="button" data-v="change">Change</button></div>' +
       '<textarea rows="2" placeholder="What should change on slide ' + (i + 1) + '?"></textarea>';
     review.dataset.index = i;
     var cell = el("div", "cell");
+    cell.dataset.origIndex = i;
     cell.appendChild(frame);
     cell.appendChild(cap);
     cell.appendChild(review);
@@ -895,7 +1092,8 @@
       edge.setAttribute("class", "gen tear-edge");
       edge.setAttribute("viewBox", "0 0 " + W + " " + H);
       edge.innerHTML =
-        '<path d="' + tear.edge + '" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="9" transform="translate(0 5)" style="filter:blur(4px)"/>' +
+        '<path d="' + tear.edge + '" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="11" transform="translate(0 7)" style="filter:blur(4px)"/>' +
+        '<path d="' + tear.edge + '" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="10" transform="translate(0 2)"/>' +
         '<path d="' + tear.edge + '" fill="none" style="stroke:var(--paper)" stroke-width="7"/>';
       slide.querySelector(".layer-gen").appendChild(edge);
     }
@@ -981,48 +1179,353 @@
   }
 
   /* === STUDIO CONTROLS =================================================
-     X safe zones, C TikTok chrome, E edit text, V check, P play,
-     Ctrl+S export edits. Each slide also carries Keep / Change and a note.
+     W strip, X safe zones, G grid crop, C platform UI, E edit text,
+     F crop & tune, V check, P play, Ctrl+S export edits.
      Everything here is stripped on export.                                */
   function studio(deck) {
-    var state = { xray: false, chrome: false, edit: false };
-    var verdicts = {};                       // index -> "keep" | "change"
+    var state = { xray: false, chrome: "", edit: false, strip: false, grid: "", crop: false };
+    var verdicts = {};                       // origIndex -> "keep" | "change"
+    var visualEdits = {};                    // origIndex -> { focus?, secondFocus?, insetFocus?, zoom?, scrim?, grade?, annotationPos? }
+    var slideOrder = deck.slides.map(function (_, i) { return i; });
+
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function r2(v) { return Math.round(v * 100) / 100; }
+    function r3(v) { return Math.round(v * 1000) / 1000; }
+
+    function nextChrome() {
+      var first = (deck.canvas && deck.canvas.chrome === "instagram") ? "instagram" : "tiktok";
+      var second = first === "instagram" ? "tiktok" : "instagram";
+      if (!state.chrome) return first;
+      if (state.chrome === first) return second;
+      return "";
+    }
+    function nextGrid() {
+      if (!state.grid) return "1x1";
+      if (state.grid === "1x1") return "3x4";
+      return "";
+    }
+    function cellFor(origIndex) {
+      return document.querySelector('#deck .cell[data-orig-index="' + origIndex + '"]');
+    }
 
     function apply() {
-      window.CAROUSEL.slides.forEach(function (s) {
+      var fallbackChrome = (deck.canvas && deck.canvas.chrome !== "none" ? deck.canvas.chrome : "tiktok") || "tiktok";
+      window.CAROUSEL.slides.forEach(function (s, origIdx) {
         s.dataset.xray = state.xray ? "1" : "0";
         s.dataset.chrome = state.chrome ? "1" : "0";
+        if (state.chrome) {
+          var pos = slideOrder.indexOf(origIdx);
+          renderChrome(s, pos >= 0 ? pos : origIdx, deck, state.chrome || fallbackChrome);
+        }
       });
       document.body.dataset.edit = state.edit ? "1" : "0";
+      document.body.dataset.strip = state.strip ? "1" : "0";
+      document.body.dataset.grid = state.grid || "";
+      document.body.dataset.crop = state.crop ? "1" : "0";
+      document.documentElement.style.setProperty(
+        "--gm-h",
+        state.grid === "3x4" ? "min(calc(var(--W) * 4 / 3), var(--H))" : "min(var(--W), var(--H))"
+      );
       document.querySelectorAll("#deck .headline, #deck .sub, #deck .kicker, #deck .cta, #deck .annotation").forEach(function (n) {
         n.contentEditable = state.edit ? "true" : "false";
       });
       var bar = document.getElementById("hud");
       if (bar) {
-        ["xray", "chrome", "edit"].forEach(function (k) {
+        ["strip", "xray", "edit", "crop"].forEach(function (k) {
           var b = bar.querySelector("[data-k=" + k + "]");
-          if (b) b.classList.toggle("on", state[k]);
+          if (b) b.classList.toggle("on", !!state[k]);
         });
+        var gb = bar.querySelector('[data-k="grid"]');
+        if (gb) {
+          gb.classList.toggle("on", !!state.grid);
+          gb.innerHTML = (state.grid === "1x1" ? "Grid 1:1" : state.grid === "3x4" ? "Grid 3:4" : "Grid crop") + "<kbd>G</kbd>";
+        }
+        var cb = bar.querySelector('[data-k="chrome"]');
+        if (cb) {
+          cb.classList.toggle("on", !!state.chrome);
+          cb.innerHTML = "UI: " + (state.chrome === "tiktok" ? "TikTok" : state.chrome === "instagram" ? "IG" : "Off") + "<kbd>C</kbd>";
+        }
       }
       updateTally();
     }
 
-    /* --- per-slide verdicts ------------------------------------------- */
-    document.querySelectorAll(".review").forEach(function (r) {
-      var i = +r.dataset.index;
-      r.querySelectorAll("[data-v]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          verdicts[i] = verdicts[i] === b.dataset.v ? undefined : b.dataset.v;
-          r.dataset.v = verdicts[i] || "";
-          if (verdicts[i] === "change") r.querySelector("textarea").focus();
+    function syncTuneUI(origIndex) {
+      var cell = cellFor(origIndex);
+      if (!cell) return;
+      var s = deck.slides[origIndex] || {};
+      var t = deck.theme || {};
+      var ve = visualEdits[origIndex] || {};
+      var slide = window.CAROUSEL.slides[origIndex];
+      var z = ve.zoom != null ? ve.zoom : (s.zoom != null ? s.zoom : 1);
+      var scEl = slide && slide.querySelector(".layer-scrim");
+      var computedSc = scEl ? parseFloat(getComputedStyle(scEl).opacity) : NaN;
+      var sc = ve.scrim != null ? ve.scrim : (s.scrim != null ? s.scrim : (!isNaN(computedSc) ? r2(computedSc) : 0.45));
+      var gr = "grade" in ve ? ve.grade : (s.grade !== undefined ? (s.grade || "none") : "");
+      var zi = cell.querySelector('[data-tune="zoom"]');
+      var zv = cell.querySelector('[data-val="zoom"]');
+      var si = cell.querySelector('[data-tune="scrim"]');
+      var sv = cell.querySelector('[data-val="scrim"]');
+      var gs = cell.querySelector('[data-tune="grade"]');
+      if (zi) zi.value = z;
+      if (zv) zv.textContent = Number(z).toFixed(2) + "x";
+      if (si) si.value = sc;
+      if (sv) sv.textContent = Math.round(Number(sc) * 100) + "%";
+      if (gs) gs.value = gr;
+      void t;
+    }
+
+    function setSlideTune(origIndex, patch) {
+      var slide = window.CAROUSEL.slides[origIndex];
+      var s = deck.slides[origIndex];
+      if (!slide || !s || !patch) return;
+      var ve = visualEdits[origIndex] || (visualEdits[origIndex] = {});
+      var t = deck.theme || {};
+      if (Array.isArray(patch.focus) && patch.focus.length === 2) {
+        var f = [r3(clamp(+patch.focus[0], 0.05, 0.95)), r3(clamp(+patch.focus[1], 0.05, 0.95))];
+        ve.focus = f;
+        slide.style.setProperty("--focus", (f[0] * 100) + "% " + (f[1] * 100) + "%");
+        slide.style.setProperty("--focus-y", (f[1] * 100) + "%");
+      }
+      if (Array.isArray(patch.secondFocus) && patch.secondFocus.length === 2) {
+        var sf = [r3(clamp(+patch.secondFocus[0], 0.05, 0.95)), r3(clamp(+patch.secondFocus[1], 0.05, 0.95))];
+        ve.secondFocus = sf;
+        var sec = slide.querySelector(".diary-second");
+        if (sec) sec.style.objectPosition = (sf[0] * 100) + "% " + (sf[1] * 100) + "%";
+      }
+      if (Array.isArray(patch.insetFocus) && patch.insetFocus.length === 2) {
+        var inf = [r3(clamp(+patch.insetFocus[0], 0.05, 0.95)), r3(clamp(+patch.insetFocus[1], 0.05, 0.95))];
+        ve.insetFocus = inf;
+        var ins = slide.querySelector(".inset-frame img, .collage-photo");
+        if (ins) ins.style.objectPosition = (inf[0] * 100) + "% " + (inf[1] * 100) + "%";
+      }
+      if (patch.zoom != null && !isNaN(+patch.zoom)) {
+        var z = r2(clamp(+patch.zoom, 1, 1.8));
+        ve.zoom = z;
+        slide.style.setProperty("--zoom", z);
+      }
+      if (patch.scrim != null && !isNaN(+patch.scrim)) {
+        var sc = r2(clamp(+patch.scrim, 0, 0.95));
+        ve.scrim = sc;
+        slide.style.setProperty("--scrim", sc);
+      }
+      if ("grade" in patch) {
+        var g = String(patch.grade || "");
+        ve.grade = g;
+        var eff = g === "" ? (t.grade || "none") : g;
+        if (!eff || eff === "none") delete slide.dataset.grade;
+        else slide.dataset.grade = eff;
+      }
+      if (patch.annotationPos && typeof patch.annotationPos === "object") {
+        ve.annotationPos = Object.assign({}, ve.annotationPos || {});
+        Object.keys(patch.annotationPos).forEach(function (k) {
+          var pos = patch.annotationPos[k];
+          if (!pos) return;
+          var nx = r3(clamp(+pos.x, 0.02, 0.88));
+          var ny = r3(clamp(+pos.y, 0.05, 0.88));
+          ve.annotationPos[k] = { x: nx, y: ny };
+          var ann = slide.querySelector('.annotation[data-annotation="' + k + '"]');
+          if (ann) {
+            ann.style.left = (nx * 100) + "%";
+            ann.style.top = (ny * 100) + "%";
+          }
+        });
+      }
+      syncTuneUI(origIndex);
+    }
+
+    function resetSlideTune(origIndex) {
+      var slide = window.CAROUSEL.slides[origIndex];
+      var s = deck.slides[origIndex];
+      var t = deck.theme || {};
+      if (!slide || !s) return;
+      delete visualEdits[origIndex];
+      var f = s.focus || [0.5, 0.5];
+      slide.style.setProperty("--focus", (f[0] * 100) + "% " + (f[1] * 100) + "%");
+      slide.style.setProperty("--focus-y", (f[1] * 100) + "%");
+      var sec = slide.querySelector(".diary-second");
+      if (sec) {
+        var sf = s.secondFocus || [0.5, 0.5];
+        sec.style.objectPosition = (sf[0] * 100) + "% " + (sf[1] * 100) + "%";
+      }
+      var ins = slide.querySelector(".inset-frame img, .collage-photo");
+      if (ins) {
+        var inf = s.insetFocus || [0.5, 0.5];
+        ins.style.objectPosition = (inf[0] * 100) + "% " + (inf[1] * 100) + "%";
+      }
+      if (s.zoom != null) slide.style.setProperty("--zoom", s.zoom);
+      else slide.style.removeProperty("--zoom");
+      if (s.scrim != null) slide.style.setProperty("--scrim", s.scrim);
+      else slide.style.removeProperty("--scrim");
+      var grade = s.grade !== undefined ? s.grade : (t.grade || "none");
+      if (grade && grade !== "none") slide.dataset.grade = grade;
+      else delete slide.dataset.grade;
+      (s.annotations || []).forEach(function (a, annIdx) {
+        var ann = slide.querySelector('.annotation[data-annotation="' + annIdx + '"]');
+        if (ann) {
+          ann.style.left = ((a.x == null ? 0.12 : a.x) * 100) + "%";
+          ann.style.top = ((a.y == null ? 0.3 : a.y) * 100) + "%";
+        }
+      });
+      syncTuneUI(origIndex);
+    }
+
+    function moveSlide(origIndex, delta) {
+      var pos = slideOrder.indexOf(origIndex);
+      if (pos < 0) return;
+      var next = clamp(pos + delta, 0, slideOrder.length - 1);
+      if (next === pos) return;
+      var item = slideOrder.splice(pos, 1)[0];
+      slideOrder.splice(next, 0, item);
+      var mount = document.getElementById("deck");
+      if (mount) {
+        slideOrder.forEach(function (oid, idx) {
+          var cell = cellFor(oid);
+          if (!cell) return;
+          mount.appendChild(cell);
+          var b = cell.querySelector(".frame-cap b");
+          if (b) b.textContent = String(idx + 1);
+        });
+      }
+      if (state.chrome) apply();
+    }
+
+    var zs = document.getElementById("zoom-slider");
+    if (zs) {
+      zs.addEventListener("input", function (e) {
+        document.documentElement.style.setProperty("--k", e.target.value);
+      });
+    }
+
+    /* --- per-slide verdicts & tune controls ---------------------------- */
+    document.querySelectorAll("#deck .cell").forEach(function (cell) {
+      var i = +cell.dataset.origIndex;
+      var r = cell.querySelector(".review");
+      if (r) {
+        r.querySelectorAll("[data-v]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            verdicts[i] = verdicts[i] === b.dataset.v ? undefined : b.dataset.v;
+            r.dataset.v = verdicts[i] || "";
+            if (verdicts[i] === "change") r.querySelector("textarea").focus();
+            updateTally();
+          });
+        });
+        r.querySelector("textarea").addEventListener("input", function (e) {
+          if (e.target.value.trim() && !verdicts[i]) { verdicts[i] = "change"; r.dataset.v = "change"; }
           updateTally();
         });
+      }
+      var tt = cell.querySelector("[data-tune-toggle]");
+      if (tt) {
+        tt.addEventListener("click", function () {
+          cell.dataset.tune = cell.dataset.tune === "1" ? "0" : "1";
+          syncTuneUI(i);
+        });
+      }
+      cell.querySelectorAll("[data-move]").forEach(function (btn) {
+        btn.addEventListener("click", function () { moveSlide(i, +btn.dataset.move); });
       });
-      r.querySelector("textarea").addEventListener("input", function (e) {
-        if (e.target.value.trim() && !verdicts[i]) { verdicts[i] = "change"; r.dataset.v = "change"; }
-        updateTally();
-      });
+      var zi = cell.querySelector('[data-tune="zoom"]');
+      var si = cell.querySelector('[data-tune="scrim"]');
+      var gs = cell.querySelector('[data-tune="grade"]');
+      var rb = cell.querySelector('[data-tune="reset"]');
+      if (zi) zi.addEventListener("input", function () { setSlideTune(i, { zoom: +zi.value }); });
+      if (si) si.addEventListener("input", function () { setSlideTune(i, { scrim: +si.value }); });
+      if (gs) gs.addEventListener("change", function () { setSlideTune(i, { grade: gs.value }); });
+      if (rb) rb.addEventListener("click", function () { resetSlideTune(i); });
+      syncTuneUI(i);
     });
+
+    /* --- drag to pan crop focus or reposition annotations --------------- */
+    var mountEl = document.getElementById("deck");
+    if (mountEl) {
+      mountEl.addEventListener("pointerdown", function (e) {
+        if (!state.crop || (e.pointerType === "mouse" && e.button !== 0)) return;
+        var frame = e.target.closest(".frame");
+        if (!frame) return;
+        var cell = frame.closest(".cell");
+        if (!cell) return;
+        var origIndex = +cell.dataset.origIndex;
+        var slide = frame.querySelector(".slide");
+        var s = deck.slides[origIndex] || {};
+        var ve = visualEdits[origIndex] || {};
+        if (!slide) return;
+        e.preventDefault();
+        frame.classList.add("dragging");
+        var sx = e.clientX, sy = e.clientY;
+        var ann = e.target.closest(".annotation");
+        var mode, targetRect, startA, startB, annIdx;
+        if (ann) {
+          mode = "ann";
+          annIdx = +ann.dataset.annotation;
+          targetRect = frame.getBoundingClientRect();
+          startA = (parseFloat(ann.style.left) || 12) / 100;
+          startB = (parseFloat(ann.style.top) || 30) / 100;
+        } else {
+          var hit = function (sel) {
+            var n = slide.querySelector(sel);
+            if (!n) return null;
+            var rr = n.getBoundingClientRect();
+            return (sx >= rr.left && sx <= rr.right && sy >= rr.top && sy <= rr.bottom) ? n : null;
+          };
+          var insetNode = hit(".inset-frame img") || hit(".collage-photo");
+          var secondNode = hit(".diary-second");
+          if (insetNode) {
+            mode = "insetFocus";
+            targetRect = insetNode.getBoundingClientRect();
+            var inf = ve.insetFocus || s.insetFocus || [0.5, 0.5];
+            startA = inf[0]; startB = inf[1];
+          } else if (secondNode) {
+            mode = "secondFocus";
+            targetRect = secondNode.getBoundingClientRect();
+            var sf = ve.secondFocus || s.secondFocus || [0.5, 0.5];
+            startA = sf[0]; startB = sf[1];
+          } else if (slide.querySelector(".layer-photo .photo")) {
+            mode = "focus";
+            targetRect = frame.getBoundingClientRect();
+            var f = ve.focus || s.focus || [0.5, 0.5];
+            startA = f[0]; startB = f[1];
+          } else {
+            frame.classList.remove("dragging");
+            return;
+          }
+        }
+        function onMove(ev) {
+          var dx = ev.clientX - sx, dy = ev.clientY - sy;
+          var w = Math.max(40, targetRect.width), h = Math.max(40, targetRect.height);
+          if (mode === "ann") {
+            var p = {}; p[annIdx] = { x: startA + dx / w, y: startB + dy / h };
+            setSlideTune(origIndex, { annotationPos: p });
+          } else {
+            var patch = {};
+            patch[mode] = [startA - dx / w, startB - dy / h];
+            setSlideTune(origIndex, patch);
+          }
+        }
+        function onUp() {
+          frame.classList.remove("dragging");
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onUp);
+          window.removeEventListener("pointercancel", onUp);
+        }
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointercancel", onUp);
+      });
+
+      mountEl.addEventListener("wheel", function (e) {
+        if (!state.crop || !e.shiftKey) return;
+        var frame = e.target.closest(".frame");
+        if (!frame) return;
+        var cell = frame.closest(".cell");
+        if (!cell) return;
+        e.preventDefault();
+        var origIndex = +cell.dataset.origIndex;
+        var s = deck.slides[origIndex] || {};
+        var ve = visualEdits[origIndex] || {};
+        var cur = ve.zoom != null ? ve.zoom : (s.zoom != null ? s.zoom : 1);
+        setSlideTune(origIndex, { zoom: cur + (e.deltaY < 0 ? 0.04 : -0.04) });
+      }, { passive: false });
+    }
 
     function updateTally() {
       var t = document.getElementById("tally");
@@ -1032,20 +1535,23 @@
       t.textContent = keep + " keep · " + change + " change · " + (n - keep - change) + " unreviewed";
     }
 
-    /* Pull the edited copy and the verdicts back out into deck shape, so
-       scripts/apply-edits.js can merge them into deck.json. */
+    /* Pull the edited copy, visual tunes and verdicts back out into deck shape,
+       so scripts/apply-edits.js can merge them into deck.json. */
     function collectEdits(approved) {
       var out = { approved: !!approved, slides: [] };
+      var isIdentity = slideOrder.every(function (v, idx) { return v === idx; });
+      if (!isIdentity) out.order = slideOrder.slice();
       window.CAROUSEL.slides.forEach(function (slide, i) {
         var rec = { index: i };
         var toSrc = function (node) {
           if (!node) return undefined;
           return node.innerHTML
             .replace(/<mark[^>]*>/g, "*").replace(/<\/mark>/g, "*")
+            .replace(/<em[^>]*>/g, "_").replace(/<\/em>/g, "_")
             .replace(/<br\s*\/?>/g, " // ")
             .replace(/<[^>]+>/g, "")
             .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
-            .replace(/&nbsp;/g, " ")
+            .replace(/&nbsp;|\u00a0/g, " ")
             .trim();
         };
         var h = slide.querySelector(".headline"), sub = slide.querySelector(".sub");
@@ -1055,6 +1561,16 @@
         if (k) rec.kicker = toSrc(k);
         if (c) rec.cta = toSrc(c);
         if (slide.querySelector(".annotation")) rec.annotations = Array.from(slide.querySelectorAll(".annotation"), function (n) { return toSrc(n); });
+        var ve = visualEdits[i];
+        if (ve) {
+          if (ve.focus) rec.focus = ve.focus.slice();
+          if (ve.secondFocus) rec.secondFocus = ve.secondFocus.slice();
+          if (ve.insetFocus) rec.insetFocus = ve.insetFocus.slice();
+          if (ve.zoom != null) rec.zoom = ve.zoom;
+          if (ve.scrim != null) rec.scrim = ve.scrim;
+          if ("grade" in ve) rec.grade = ve.grade;
+          if (ve.annotationPos && Object.keys(ve.annotationPos).length) rec.annotationPos = ve.annotationPos;
+        }
         rec.status = approved ? (verdicts[i] === "change" ? "change" : "keep") : (verdicts[i] || "unreviewed");
         var r = document.querySelector('.review[data-index="' + i + '"] textarea');
         if (r && r.value.trim()) rec.note = r.value.trim();
@@ -1084,14 +1600,16 @@
 
     /* --- play mode ------------------------------------------------------
        The deck the way a viewer meets it: one slide at a time in a phone
-       frame, TikTok's interface on top, auto-advancing like photo mode.
+       frame, platform interface on top, auto-advancing like photo mode.
        Judge pacing here - a slide you cannot read before it moves on is
        a slide with too many words.                                       */
     var player = null;
     function play(start) {
       if (player) return;
-      var n = window.CAROUSEL.slides.length, idx = start || 0, paused = false, timer = null;
+      var orderedSlides = slideOrder.map(function (oid) { return window.CAROUSEL.slides[oid]; });
+      var n = orderedSlides.length, idx = start || 0, paused = false, timer = null;
       var dwell = (deck.play && deck.play.seconds ? deck.play.seconds : 3.5) * 1000;
+      var playChrome = state.chrome || (deck.canvas && deck.canvas.chrome !== "none" ? deck.canvas.chrome : "tiktok") || "tiktok";
       var stage = el("div", "play");
       stage.innerHTML =
         '<div class="play-phone"><div class="play-bars"></div><div class="play-slot"></div></div>' +
@@ -1105,7 +1623,8 @@
       function show(i) {
         idx = (i + n) % n;
         slot.innerHTML = "";
-        var c = window.CAROUSEL.slides[idx].cloneNode(true);
+        var c = orderedSlides[idx].cloneNode(true);
+        renderChrome(c, idx, deck, playChrome);
         c.dataset.chrome = "1"; c.dataset.xray = "0";
         c.querySelectorAll("[contenteditable]").forEach(function (x) { x.removeAttribute("contenteditable"); });
         slot.appendChild(c);
@@ -1144,11 +1663,14 @@
     document.addEventListener("keydown", function (e) {
       if (player) return;
       if (e.ctrlKey && e.key.toLowerCase() === "s") { e.preventDefault(); download(false); return; }
-      if (e.target.isContentEditable || /TEXTAREA|INPUT/.test(e.target.tagName)) return;
+      if (e.target.isContentEditable || /TEXTAREA|INPUT|SELECT/.test(e.target.tagName)) return;
       var k = e.key.toLowerCase();
+      if (k === "w") { state.strip = !state.strip; apply(); }
       if (k === "x") { state.xray = !state.xray; apply(); }
-      if (k === "c") { state.chrome = !state.chrome; apply(); }
+      if (k === "g") { state.grid = nextGrid(); apply(); }
+      if (k === "c") { state.chrome = nextChrome(); apply(); }
       if (k === "e") { state.edit = !state.edit; apply(); toast(state.edit ? "Edit mode on - click any text" : "Edit mode off"); }
+      if (k === "f") { state.crop = !state.crop; apply(); toast(state.crop ? "Crop / Tune on - drag photo or labels" : "Crop / Tune off"); }
       if (k === "v") { showReport(verify(deck)); }
       if (k === "p") { play(0); }
     });
@@ -1158,10 +1680,14 @@
       if (key === "approve") return download(true);
       if (key === "verify") return showReport(verify(deck));
       if (key === "play") return play(0);
+      if (key === "chrome") { state.chrome = nextChrome(); return apply(); }
+      if (key === "grid") { state.grid = nextGrid(); return apply(); }
       state[key] = !state[key]; apply();
     };
     window.CAROUSEL.collectEdits = collectEdits;
     window.CAROUSEL.play = play;
+    window.CAROUSEL.setSlideTune = setSlideTune;
+    window.CAROUSEL.moveSlide = moveSlide;
     /* --- live reload (build.js --watch) ---------------------------------
        Served over http by --watch, the page reloads itself on every rebuild
        and keeps where you were: scroll position, verdicts and notes. */
@@ -1207,7 +1733,7 @@
       var box = document.getElementById("report");
       if (!box) return;
       if (!rows.length) {
-        box.innerHTML = '<p class="ok">All slides clear of the TikTok interface.</p>';
+        box.innerHTML = '<p class="ok">All slides clear of the platform safe zones.</p>';
       } else {
         box.innerHTML = "<p class='bad'>" + rows.length + " issue(s):</p><ul>" +
           rows.map(function (r) {
@@ -1222,24 +1748,35 @@
   }
 
   /* === BOOT ============================================================ */
-  window.CAROUSEL = {
-    exportMode: /[?&]export=1/.test(location.search),
-    slides: [],
-    verify: function () { return verify(window.CAROUSEL.deck); },
-    measure: measure,
-    render: render
-  };
-
-  document.addEventListener("DOMContentLoaded", function () {
-    var deck = window.DECK;
-    if (!deck) { console.error("No DECK found"); return; }
+  function boot(deck, mount) {
     deck.photoBase = deck.photoBase || "";
     window.CAROUSEL.deck = deck;
-
-    var mount = document.getElementById("deck");
     if (window.CAROUSEL.exportMode) document.body.classList.add("export");
     render(deck, mount);
     window.CAROUSEL.ready = ready(deck);
+    return window.CAROUSEL.ready;
+  }
+
+  window.CAROUSEL = {
+    exportMode: /[?&]export=1/.test(location.search),
+    bareMode: false,
+    slides: [],
+    verify: function () { return verify(window.CAROUSEL.deck); },
+    measure: measure,
+    render: render,
+    boot: boot,
+    size: function () {
+      var c = (window.CAROUSEL.deck && window.CAROUSEL.deck.canvas) || {};
+      return { w: W, h: H, format: c.format || "tiktok-9x16" };
+    }
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.CAROUSEL_MANUAL_BOOT) return;
+    var deck = window.DECK;
+    if (!deck) { console.error("No DECK found"); return; }
+    var mount = document.getElementById("deck");
+    boot(deck, mount);
     if (!window.CAROUSEL.exportMode) {
       window.CAROUSEL.ready.then(function () { studio(deck); });
     }

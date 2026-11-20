@@ -8,6 +8,7 @@
     "googleFonts": ["Instrument Serif:ital@0;1", "Instrument Sans:wght@400;500;600", "Martian Mono:wght@400;700"],
     "display": "Instrument Serif",
     "text": "Instrument Sans",
+    "serif": "Instrument Serif, Georgia, serif",
     "mono": "Martian Mono",
     "hand": "Instrument Serif",
     "displayWeight": 400,
@@ -20,6 +21,6 @@
   "art": {
     "cover": [{ "type": "badge", "on": "slide", "at": [0.79, 0.17], "r": 112, "text": "@badge|SAVE FOR LATER", "size": 24 }]
   },
-  "templates": ["cover", "editorial-split", "index-card", "arch-window", "quote-pull", "end-card"],
-  "css": ".slide[data-preset='atlas'] .headline{--tracking:-0.018em;--leading:1.0}.slide[data-preset='atlas'] .headline mark{font-style:italic;color:var(--accent)}.slide[data-preset='atlas'] .kicker{letter-spacing:.32em}"
+  "templates": ["cover", "editorial-split", "index-card", "arch-window", "quote-pull", "whisper-editorial", "numbered-editorial", "inset-editorial", "spec-card", "seamless-pan", "photo-close", "end-card"],
+  "css": ".slide[data-preset='atlas'] .headline{--tracking:-0.018em;--leading:1.0}.slide[data-preset='atlas']:is([data-hl='plain'],[data-hl='italic']) .headline mark{font-style:italic}.slide[data-preset='atlas'] .kicker{letter-spacing:.32em}"
 }

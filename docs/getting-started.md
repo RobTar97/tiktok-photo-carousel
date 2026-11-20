@@ -45,30 +45,32 @@ For video, install ffmpeg:
 node scripts/selftest.js
 ```
 
-It renders every template, preset and drawing generator, audits their
-contrast, drives the review studio like a reviewer, and - if ffmpeg is present
-- pulls frames from a generated clip. It ends with:
+It renders every template, preset, gallery view and drawing generator across
+TikTok `9:16` and Instagram `4:5` / `3:4`, audits contrast, drives the review
+studio, and - if ffmpeg is present - extracts scenes and `--around` neighbor
+beats from a clip. It ends with:
 
 ```
-OK - 315 slides, 39 template cases, 15 presets, 21 generators
+OK - 372 slides, 54 template cases, 15 presets, 21 generators
 ```
 
 ## 4. Make a carousel
 
 Put your photos (and any clips) in a folder, and ask your agent:
 
-> Make a TikTok carousel from `./osaka-trip`. Travel guide, goal is saves.
+> Make a carousel from `./osaka-trip` for TikTok and IG 4:5. Travel guide, goal is saves.
 
 What happens next, and what it will ask you, is in [The workflow](workflow.md).
 The short version:
 
-1. One round of questions: niche, goal, language, number of slides.
-2. It picks the best frames and photos and shows you three scored hooks.
+1. One round of questions: platform (`tiktok-9x16`, `ig-4x5`, `ig-3x4`, `square-1x1`), niche, goal, language, number of slides.
+2. It picks the best frames and photos (`--around` if you need tight video timing) and shows you three scored hooks.
 3. A **concept board** opens in your browser - the same opening slides in
-   three styles. You pick one.
-4. The **studio** opens with the full deck. Press **P** to watch it as a
-   viewer would. Mark each slide **Keep** or **Change**, add notes, edit any
-   text in place, then **Approve deck**.
+   three styles. You pick one (or browse all 46 × 15 locally with `npm run gallery`).
+4. The **studio** opens with the full deck. Press **P** to watch it in motion,
+   **W** for swipe strip, **F** to pan photo crops or pick film grades, **G**
+   for `1:1`/`3:4` cover crop preview, **C** for TikTok/IG UI, **E** to edit
+   copy, then **Approve deck**.
 5. It exports, audits readability, fixes what it can, and hands you
    `upload/`.
 
@@ -105,10 +107,11 @@ Every step is a script you can run yourself. From the skill folder:
 ```bash
 python3 scripts/frames.py      --videos ./clips --out ./photos
 python3 scripts/analyze.py     --photos ./photos --out work/analysis.json --resize work/photos
-node    scripts/build.js       --deck work/deck.json --out work/carousel.html --watch
+node    scripts/gallery.js     --photos work/photos --analysis work/analysis.json --out work/gallery.html
+node    scripts/build.js       --deck work/deck.json --out work/carousel.html --format tiktok-9x16 --watch
 node    scripts/apply-edits.js --deck work/deck.json --edits ~/Downloads/edits.json
-node    scripts/export.js      --html work/carousel.html --out ./out
-python3 scripts/audit.py       --out ./out --fix work/deck.json
+node    scripts/export.js      --deck work/deck.json --formats tiktok-9x16,ig-4x5 --out ./out
+python3 scripts/audit.py       --out ./out/tiktok-9x16 --fix work/deck.json
 ```
 
 You write `deck.json` yourself - [the format](../skills/tiktok-photo-carousel/references/deck-format.md)

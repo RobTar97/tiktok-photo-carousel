@@ -153,3 +153,23 @@ the headline, `kicker` is 0.20), so hierarchy is about **what you leave out**.
 The export is still images, so motion is not part of the output. The studio
 animates nothing on purpose: you are judging what a viewer sees in one second,
 and an entrance animation flatters a slide that will not earn that second.
+
+## 9. Multi-platform canvases, scale modes, and photo grades
+
+- **Five canvas profiles** (`build.js --format` / `export.js --formats`):
+  `tiktok-9x16` (`1080x1920`), `ig-4x5` (`1080x1350`), `ig-3x4` (`1080x1440`),
+  `square-1x1` (`1080x1080`), and `editorial-clean` (`1080x1350`, no UI chrome).
+- **Smooth photo-tinted scrims**: `build.js` + `engine.js` compute `--scrim-rgb`
+  from the darkened photo palette shadow colour and ease gradient stops over 7
+  points so readability holds without harsh black bars.
+- **Typography scale modes** (`scaleMode`): `poster` (132px ceiling),
+  `editorial` (96px), `native` (68px), and `whisper` (64px) keep secondary and
+  editorial slides visually balanced beside bold cover hooks.
+- **Inline `_italic_` & highlights**: wrap words in `_underscores_` to render
+  in `theme.serif` italic (loaded automatically with italic weights), alongside
+  `highlight` modes (`plain`, `box`, `underline`, `marker`, `italic`, `pill`,
+  `glass`). Latin copy also runs an automatic orphan-word guard (`\u00a0`).
+- **Seven non-destructive SVG photo grades**: `natural`, `kodak-warm`,
+  `fuji-matte`, `cafe-amber`, `editorial-muted`, `disposable-flash`, and
+  `silver-bw` (plus `none`), applied purely via SVG filter defs in `shell.html`
+  without re-encoding source images.

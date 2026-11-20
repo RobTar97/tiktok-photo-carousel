@@ -1,30 +1,29 @@
 #!/usr/bin/env node
 /**
- * export.js - carousel.html -> numbered 1080x1920 slides, plus a safe-zone
- * report and a labelled contact sheet.
+ * export.js - carousel.html -> numbered slides at canvas dimensions, plus a
+ * safe-zone report and a labelled contact sheet.
  *
  *   node scripts/export.js --html work/carousel.html --out ./out
+ *   node scripts/export.js --deck work/deck.json --formats tiktok-9x16,ig-4x5 --out ./out
  *
  * Options:
- *   --html     the built carousel (required)
+ *   --html     the built carousel (required unless --deck + --formats is set)
+ *   --deck     deck.json for multi-format build+export with --formats
+ *   --formats  comma-separated format list (e.g. tiktok-9x16,ig-4x5,ig-3x4)
  *   --out      output folder (default ./out)
  *   --format   png | jpg          (default png)
  *   --quality  jpeg quality        (default 92)
- *   --scale    device scale factor (default 1 -> exactly 1080x1920)
+ *   --scale    device scale factor (default 1 -> exact canvas px)
  *   --no-contact   skip the contact sheet
  *   --no-upload    skip the upload/ folder
- *   --strict       exit non-zero if any slide collides with TikTok's UI
+ *   --strict       exit non-zero if any slide collides with platform UI
  *
  * upload/ holds what you actually post: numbered JPEGs in posting order,
- * 01.jpg first because the first image is the cover. JPEG because TikTok
- * recompresses everything anyway and a PNG slide is 3-5x the size.
- *
- * The page is loaded twice: once with ?export=1 for clean slides, once
- * without for the contact sheet, which keeps the slide numbers and template
- * names visible so feedback can name a slide.
+ * 01.jpg first because the first image is the cover.
  */
 const fs = require("fs");
 const path = require("path");
+const { spawnSync } = require("child_process");
 
 let chromium;
 try {
@@ -45,16 +44,15 @@ function argv(name, fallback) {
 }
 
 const htmlArg = argv("html");
-if (!htmlArg || htmlArg === true) {
-  console.error("usage: node scripts/export.js --html <carousel.html> [--out ./out]");
+const deckArg = argv("deck");
+const formatsArg = argv("formats");
+if ((!htmlArg || htmlArg === true) && (!deckArg || deckArg === true || !formatsArg || formatsArg === true)) {
+  console.error("usage: node scripts/export.js --html <carousel.html> [--out ./out]\n" +
+    "   or: node scripts/export.js --deck <deck.json> --formats tiktok-9x16,ig-4x5 [--out ./out]");
   process.exit(1);
 }
-const htmlPath = path.resolve(htmlArg);
-if (!fs.existsSync(htmlPath)) {
-  console.error("No such file: " + htmlPath);
-  process.exit(1);
-}
-const outDir = path.resolve(argv("out", "./out"));
+
+const outRoot = path.resolve(argv("out", "./out"));
 const format = String(argv("format", "png")).toLowerCase() === "jpg" ? "jpeg" : "png";
 const quality = parseInt(argv("quality", "92"), 10);
 const scale = parseFloat(argv("scale", "1"));
@@ -62,11 +60,9 @@ const wantContact = argv("contact", true) !== false;
 const wantUpload = argv("upload", true) !== false;
 const strict = argv("strict", false) === true;
 
-const fileUrl = "file:///" + htmlPath.replace(/\\/g, "/");
-
-(async () => {
+async function exportHtml(browser, htmlPath, outDir) {
+  const fileUrl = "file:///" + htmlPath.replace(/\\/g, "/");
   fs.mkdirSync(outDir, { recursive: true });
-  const browser = await chromium.launch();
 
   /* --- pass 1: clean slides ------------------------------------------- */
   const page = await browser.newPage({
@@ -79,8 +75,17 @@ const fileUrl = "file:///" + htmlPath.replace(/\\/g, "/");
   await page.goto(fileUrl + "?export=1", { waitUntil: "load" });
   await page.waitForSelector('body[data-ready="1"]', { timeout: 30000 });
 
+  const canvas = await page.evaluate(() =>
+    window.CAROUSEL.size ? window.CAROUSEL.size() : { w: 1080, h: 1920, format: "tiktok-9x16" }
+  );
+  if (canvas.w !== 1080 || canvas.h !== 1920) {
+    await page.setViewportSize({ width: canvas.w, height: canvas.h });
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  }
+
   const report = await page.evaluate(() => window.CAROUSEL.verify());
   const boxes = await page.evaluate(() => window.CAROUSEL.measure());
+  const fullCanvas = await page.evaluate(() => (window.CAROUSEL.deck && window.CAROUSEL.deck.canvas) || null);
   const isCover = await page.evaluate(() =>
     window.CAROUSEL.slides.map(
       (s) => /^cover/.test(s.dataset.template) || s.dataset.role === "cover"
@@ -113,9 +118,6 @@ const fileUrl = "file:///" + htmlPath.replace(/\\/g, "/");
     process.stdout.write("  upload/  (" + slides.length + " JPEGs, " + Math.round(kb) + " KB - post these, in order)\n");
   }
 
-  /* The cover is what people meet first, in the feed and again on the
-     profile grid, so it gets its own file rather than being "the first
-     one you happen to upload". */
   let coverIdx = isCover.indexOf(true);
   if (coverIdx === -1) coverIdx = 0;
   const coverName = "cover." + (format === "jpeg" ? "jpg" : "png");
@@ -124,16 +126,13 @@ const fileUrl = "file:///" + htmlPath.replace(/\\/g, "/");
 
   /* --- pass 1b: background plates --------------------------------------
      The same slides with the glyphs made transparent - every card, chip,
-     bar and scrim still painted. scripts/audit.py
-     measures contrast against these instead of trying to separate glyphs
-     from their background inside a finished PNG, where antialiasing makes
-     the two indistinguishable at the edges. */
+     bar and scrim still painted. */
   const bgDir = path.join(outDir, "_bg");
   fs.mkdirSync(bgDir, { recursive: true });
   await page.addStyleTag({
     content:
-      ".headline,.headline mark,.sub,.kicker,.cta,.counter,.edge-label," +
-      ".swipe,.note-bar,figcaption,.annotation{" +
+      ".headline,.headline mark,.headline em,.native-line,.sub,.kicker,.cta,.counter,.edge-label," +
+      ".swipe,.note-bar,.spec-label,.spec-value,figcaption,.annotation{" +
       "color:transparent!important;text-shadow:none!important;" +
       "-webkit-text-stroke-color:transparent!important}",
   });
@@ -144,6 +143,7 @@ const fileUrl = "file:///" + htmlPath.replace(/\\/g, "/");
     });
   }
   process.stdout.write("  _bg/  (background plates for the audit)\n");
+  await page.close();
 
   /* --- pass 2: labelled contact sheet ---------------------------------- */
   if (wantContact) {
@@ -156,19 +156,20 @@ const fileUrl = "file:///" + htmlPath.replace(/\\/g, "/");
     await sheet.close();
   }
 
-  await browser.close();
-
   /* --- report ---------------------------------------------------------- */
   fs.writeFileSync(
     path.join(outDir, "_report.json"),
     JSON.stringify(
-      { slides: names, cover: coverName, coverSlide: coverIdx + 1,
-        issues: report, boxes, pageErrors: errors },
+      {
+        canvas: fullCanvas || canvas,
+        slides: names, cover: coverName, coverSlide: coverIdx + 1,
+        issues: report, boxes, pageErrors: errors,
+      },
       null, 2
     )
   );
 
-  console.log("\n" + names.length + " slide(s) -> " + outDir);
+  console.log("\n" + names.length + " slide(s) -> " + outDir + "  (" + canvas.w + "x" + canvas.h + ")");
   if (errors.length) {
     console.log("\npage errors:");
     errors.forEach((e) => console.log("  ! " + e));
@@ -181,8 +182,50 @@ const fileUrl = "file:///" + htmlPath.replace(/\\/g, "/");
       console.log(`  ! slide ${r.slide} ${r.el} ${r.reason} [${r.overlap}]  "${r.text}"`)
     );
     console.log("\nfix by changing pos/size/template or shortening the line, then rebuild.");
-    if (strict) process.exit(2);
   }
+  return report.length;
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  let totalIssues = 0;
+
+  if (deckArg && formatsArg && deckArg !== true && formatsArg !== true) {
+    const formats = String(formatsArg).split(",").map((s) => s.trim()).filter(Boolean);
+    const analysisArg = argv("analysis");
+    const brandArg = argv("brand");
+    const photosArg = argv("photos");
+    const buildScript = path.join(__dirname, "build.js");
+
+    for (const fmtName of formats) {
+      const fmtOut = path.join(outRoot, fmtName);
+      const htmlOut = path.join(fmtOut, "carousel.html");
+      const bArgs = [buildScript, "--deck", path.resolve(deckArg), "--format", fmtName, "--out", htmlOut];
+      if (analysisArg && analysisArg !== true) bArgs.push("--analysis", path.resolve(analysisArg));
+      if (brandArg && brandArg !== true) bArgs.push("--brand", path.resolve(brandArg));
+      if (photosArg && photosArg !== true) bArgs.push("--photos", path.resolve(photosArg));
+
+      const r = spawnSync(process.execPath, bArgs, { encoding: "utf8" });
+      if (r.stdout) process.stdout.write(r.stdout);
+      if (r.stderr) process.stderr.write(r.stderr);
+      if (r.status !== 0) {
+        await browser.close();
+        process.exit(r.status || 1);
+      }
+      totalIssues += await exportHtml(browser, htmlOut, fmtOut);
+    }
+  } else {
+    const htmlPath = path.resolve(htmlArg);
+    if (!fs.existsSync(htmlPath)) {
+      console.error("No such file: " + htmlPath);
+      await browser.close();
+      process.exit(1);
+    }
+    totalIssues += await exportHtml(browser, htmlPath, outRoot);
+  }
+
+  await browser.close();
+  if (strict && totalIssues > 0) process.exit(2);
 })().catch((e) => {
   console.error(e);
   process.exit(1);

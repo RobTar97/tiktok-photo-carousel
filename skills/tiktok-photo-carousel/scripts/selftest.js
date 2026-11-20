@@ -98,6 +98,23 @@ const TEMPLATES = [
   // Japanese, including vertical type - the path most likely to regress.
   { template: "full-bleed-hook", photo: "b.png", text: "大阪に // こんな場所", sub: "誰も教えてくれない" },
   { template: "arch-window", photo: "c.png", text: "海の駅", vertical: true },
+  // Stage 1 styling: inline italic, pill/glass/italic highlights, scaleMode, grades & zoom.
+  { template: "full-bleed-hook", photo: "a.png", text: "Mixed _italic_ and *pill*", sub: "editorial scale with _subtle_ phrasing", highlight: "pill", scaleMode: "editorial", grade: "fuji-matte" },
+  { template: "full-bleed-hook", photo: "b.png", text: "Glass *highlight* check", sub: "natural contrast", highlight: "glass", grade: "kodak-warm" },
+  { template: "cover", role: "cover", photo: "c.png", text: "Italic *emphasis* cover", highlight: "italic", zoom: 1.08, grade: "cafe-amber" },
+  // Stage 2: 9 new real-photo & video-still templates (38-46).
+  { template: "triptych-strip", photos: ["a.png", "b.png", "c.png"], labels: ["01", "", "03"], text: "Three video frames", sub: "letterbox stack" },
+  { template: "contact-sheet", photos: ["a.png", "b.png", "c.png", "a.png"], text: "Four frames, one roll", sub: "35mm contact sheet" },
+  { template: "inset-editorial", photo: "a.png", photos: ["a.png", "b.png"], text: "Establishing // plus _detail_", sub: "floating inset frame" },
+  { template: "native-caption", photo: "b.png", text: "Real phone captions // over your own photos", sub: "minimal photo dimming", pillStyle: "dark" },
+  { template: "native-caption", photo: "c.png", text: "Clean light pill // high legibility", pillStyle: "light", pos: "lower" },
+  { template: "whisper-editorial", photo: "a.png", kicker: "osaka bay", text: "Quiet luxury, // open space", sub: "restrained typography" },
+  { template: "numbered-editorial", photo: "b.png", kicker: "01", text: "Top numeral, // grounded story", sub: "editorial guide" },
+  { template: "spec-card", photo: "c.png", kicker: "location", text: "Atrium details", specs: [{ label: "Hours", value: "09:00-21:00" }, { label: "Entry", value: "Free" }], cardStyle: "glass" },
+  { template: "spec-card", photo: "a.png", kicker: "notes", text: "Paper card variant", specs: [{ label: "Lens", value: "24mm f/2.8" }, { label: "Film", value: "Natural" }], cardStyle: "paper" },
+  { template: "photo-close", role: "cta", photo: "b.png", text: "Save this walk for later", sub: "replaces flat end card", cta: "save" },
+  { template: "seamless-pan", photo: "c.png", pan: "left", text: "Left half // of a wide shot" },
+  { template: "seamless-pan", photo: "c.png", pan: "right", text: "Right half // across the swipe", sub: "exact pixel seam" },
 ];
 
 const PRESETS = fs.readdirSync(path.join(HERE, "presets")).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));
@@ -138,7 +155,15 @@ const ART = [
   const analysis = path.join(TMP, "analysis.json");
   if (py) {
     run(py, [path.join(HERE, "scripts", "analyze.py"), "--photos", PHOTOS, "--out", analysis], "analyze.py");
-    step("analysed (grids for art)");
+    const anData = JSON.parse(fs.readFileSync(analysis, "utf8"));
+    const sampleAn = anData["a.png"];
+    ["aspect", "subjectBox", "faceHint", "bestBand", "recommendedTemplates", "suggestedGrade"].forEach((k) => {
+      if (!sampleAn || sampleAn[k] == null) fail("analyze.py missing Stage 4 field: " + k);
+    });
+    if (!Array.isArray(sampleAn.recommendedTemplates) || !sampleAn.recommendedTemplates.length) {
+      fail("analyze.py recommendedTemplates is empty");
+    }
+    step("analysed (grids, subjectBox, bestBand, recommendations, suggestedGrade)");
   } else {
     skipped.push("analysis, photo-derived art and the audit (no python with Pillow)");
   }
@@ -184,6 +209,15 @@ const ART = [
         text: i === 0 ? "a slower day" : undefined,
         annotations: [{ text: "small details", x: .14, y: .3, w: .3 }, { text: "take your time", x: .42, y: .7, w: .34 }] });
     });
+  });
+  ["riso", "sunlit", "together", "atlas", "weekender", "dew"].forEach((p) => {
+    slides.push({ group: "stage2 compatibility", preset: p, template: "triptych-strip", photos: ["a.png", "b.png", "c.png"], text: "Triptych in " + p });
+    slides.push({ group: "stage2 compatibility", preset: p, template: "contact-sheet", photos: ["a.png", "b.png", "c.png", "a.png"], text: "Contact sheet" });
+    slides.push({ group: "stage2 compatibility", preset: p, template: "inset-editorial", photo: "a.png", photos: ["a.png", "b.png"], text: "Inset frame" });
+    slides.push({ group: "stage2 compatibility", preset: p, template: "native-caption", photo: "b.png", text: "Native pill // in " + p, sub: "keeps photo clear" });
+    slides.push({ group: "stage2 compatibility", preset: p, template: "numbered-editorial", photo: "c.png", kicker: "02", text: "Numbered in " + p, sub: "paired caption" });
+    slides.push({ group: "stage2 compatibility", preset: p, template: "spec-card", photo: "a.png", kicker: "info", text: "Specs in " + p, specs: [{ label: "Spot", value: "Osaka" }, { label: "Cost", value: "Free" }] });
+    slides.push({ group: "stage2 compatibility", preset: p, template: "photo-close", role: "cta", photo: "b.png", text: "Save this guide", cta: "save" });
   });
   ART.forEach((a) => slides.push({
     // A pen mark crosses the letters it annotates, so it has to be a colour
@@ -259,7 +293,7 @@ const ART = [
   const editorialSizes = await page.evaluate(() => window.CAROUSEL.slides.map((s, i) => ({
     slide: i + 1, template: s.dataset.template,
     size: s.querySelector(".headline") ? parseFloat(getComputedStyle(s.querySelector(".headline")).fontSize) : null
-  })).filter((s) => ["cover-italic", "numbered-moment", "soft-close", "cover-brush", "collage-right", "collage-foot", "cover-diary", "diary-note", "diary-stack", "cover-routine", "routine-pair", "routine-note"].includes(s.template) && s.size !== null));
+  })).filter((s) => ["cover-italic", "numbered-moment", "soft-close", "cover-brush", "collage-right", "collage-foot", "cover-diary", "diary-note", "diary-stack", "cover-routine", "routine-pair", "routine-note", "numbered-editorial"].includes(s.template) && s.size !== null));
   editorialSizes.forEach((s) => {
     const exported = report.boxes.find((b) => b.slide === s.slide && b.el === "headline");
     if (!exported || Math.abs(exported.fontSize - s.size) > 1) fail("studio/export type size differs on slide " + s.slide);
@@ -268,10 +302,24 @@ const ART = [
   await page.click('.review[data-index="1"] [data-v="change"]');
   await page.fill('.review[data-index="1"] textarea', "selftest note");
   await page.evaluate(() => {
+    window.CAROUSEL.toggle("strip");
+    window.CAROUSEL.toggle("grid");
+    window.CAROUSEL.toggle("grid");
+    window.CAROUSEL.toggle("crop");
+    window.CAROUSEL.toggle("chrome");
+    window.CAROUSEL.toggle("chrome");
+    window.CAROUSEL.setSlideTune(0, { focus: [0.34, 0.41], zoom: 1.15, scrim: 0.62, grade: "kodak-warm" });
     window.CAROUSEL.slides[2].querySelector(".headline").innerHTML = "Goes <mark>sideways</mark>";
+    window.CAROUSEL.slides[3].querySelector(".headline").innerHTML = "Mixed <em>quiet</em> and <mark>bold</mark>";
     const annotated = window.CAROUSEL.slides.find((s) => s.querySelector('.annotation'));
     annotated.querySelector('.annotation').textContent = 'edited label';
   });
+  const studioFlags = await page.evaluate(() => ({
+    strip: document.body.dataset.strip,
+    grid: document.body.dataset.grid,
+    crop: document.body.dataset.crop,
+    chromeLabel: document.querySelector('#hud [data-k="chrome"]').textContent,
+  }));
   const edits = await page.evaluate(() => window.CAROUSEL.collectEdits(true));
   await page.evaluate(() => document.activeElement && document.activeElement.blur());
   await page.keyboard.press("p");
@@ -287,20 +335,33 @@ const ART = [
   const closed = await page.evaluate(() => !document.querySelector(".play"));
   await b2.close();
   if (errs.length) fail("studio errors: " + errs.join("; "));
+  if (studioFlags.strip !== "1" || studioFlags.grid !== "3x4" || studioFlags.crop !== "1" || !/IG|TikTok/.test(studioFlags.chromeLabel)) {
+    fail("studio toggles did not update DOM state: " + JSON.stringify(studioFlags));
+  }
   if (!edits.approved || edits.slides[0].status !== "keep" || edits.slides[1].status !== "change" ||
-      edits.slides[1].note !== "selftest note" || edits.slides[2].text !== "Goes *sideways*") {
-    fail("studio edits came back wrong: " + JSON.stringify(edits.slides.slice(0, 3)));
+      edits.slides[1].note !== "selftest note" || edits.slides[2].text !== "Goes *sideways*" ||
+      edits.slides[3].text !== "Mixed _quiet_ and *bold*" ||
+      edits.slides[0].zoom !== 1.15 || edits.slides[0].scrim !== 0.62 || edits.slides[0].grade !== "kodak-warm" ||
+      !Array.isArray(edits.slides[0].focus) || edits.slides[0].focus[0] !== 0.34) {
+    fail("studio edits came back wrong: " + JSON.stringify(edits.slides.slice(0, 4)));
   }
   if (!paused) fail("play mode did not pause on space");
   if (now !== 1 || !closed) fail("play mode did not advance or close");
-  step("studio: verdicts, notes, inline edit, approve, play mode");
+  step("studio: verdicts, notes, inline edit, strip/grid/crop/chrome/tune, approve, play mode");
 
   /* --- 5. apply-edits round trip ---------------------------------------- */
   const editsPath = path.join(TMP, "edits.json");
   fs.writeFileSync(editsPath, JSON.stringify(edits));
   const outText = node("apply-edits.js", ["--deck", deckPath, "--edits", editsPath]);
   const merged = JSON.parse(fs.readFileSync(deckPath, "utf8"));
-  if (merged.slides[2].text !== "Goes *sideways*") fail("apply-edits did not write the edited copy");
+  if (merged.slides[2].text !== "Goes *sideways*" || merged.slides[3].text !== "Mixed _quiet_ and *bold*") {
+    fail("apply-edits did not write the edited copy");
+  }
+  if (merged.slides[0].zoom !== 1.15 || merged.slides[0].scrim !== 0.62 ||
+      merged.slides[0].grade !== "kodak-warm" ||
+      merged.slides[0].focus[0] !== 0.34 || merged.slides[0].focus[1] !== 0.41) {
+    fail("apply-edits did not merge focus/zoom/scrim/grade tunes");
+  }
   const annotationIndex = slides.findIndex((s) => s.annotations && s.annotations.length);
   const originalAnnotation = slides[annotationIndex].annotations[0];
   const mergedAnnotation = merged.slides[annotationIndex].annotations[0];
@@ -308,23 +369,113 @@ const ART = [
       ['x', 'y', 'w', 'surface'].some((k) => mergedAnnotation[k] !== originalAnnotation[k])) {
     fail("apply-edits did not preserve annotation text and placement");
   }
+  // Test slide reorder & annotationPos round-trip on a separate deck copy.
+  const reorderDeckPath = path.join(TMP, "deck-reorder.json");
+  const reorderEditsPath = path.join(TMP, "edits-reorder.json");
+  fs.copyFileSync(deckPath, reorderDeckPath);
+  const swapOrder = merged.slides.map((_, idx) => idx);
+  [swapOrder[0], swapOrder[1]] = [swapOrder[1], swapOrder[0]];
+  const firstTemplateBefore = merged.slides[0].template;
+  const secondTemplateBefore = merged.slides[1].template;
+  fs.writeFileSync(reorderEditsPath, JSON.stringify({
+    approved: true,
+    order: swapOrder,
+    slides: [{ index: annotationIndex, annotationPos: { 0: { x: 0.25, y: 0.45 } }, status: "keep" }],
+  }));
+  node("apply-edits.js", ["--deck", reorderDeckPath, "--edits", reorderEditsPath]);
+  const reordered = JSON.parse(fs.readFileSync(reorderDeckPath, "utf8"));
+  if (reordered.slides[0].template !== secondTemplateBefore || reordered.slides[1].template !== firstTemplateBefore) {
+    fail("apply-edits did not reorder slides");
+  }
+  const movedAnn = reordered.slides[annotationIndex].annotations[0];
+  if (movedAnn.x !== 0.25 || movedAnn.y !== 0.45) {
+    fail("apply-edits did not update annotationPos");
+  }
   if (!/APPROVED/.test(outText) || !/selftest note/.test(outText)) fail("apply-edits summary is missing the verdict or the note");
-  step("apply-edits merged the copy and reported the request");
+  step("apply-edits merged copy, visual tunes, order & annotationPos cleanly");
 
   /* --- 6. frames from video --------------------------------------------- */
   const ff = spawnSync("ffmpeg", ["-version"], { encoding: "utf8" });
   if (ff.status === 0 && py) {
     const clips = path.join(TMP, "clips");
     fs.mkdirSync(clips, { recursive: true });
+    const clipFile = path.join(clips, "t.mp4");
     run("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=720x1280:rate=24:duration=3",
-                   "-pix_fmt", "yuv420p", path.join(clips, "t.mp4")], "ffmpeg");
+                   "-pix_fmt", "yuv420p", clipFile], "ffmpeg");
     run(py, [path.join(HERE, "scripts", "frames.py"), "--videos", clips, "--out", path.join(TMP, "frames"), "--count", "3"], "frames.py");
     const got = JSON.parse(fs.readFileSync(path.join(TMP, "frames", "_frames.json"), "utf8"));
     if (!got.length) fail("frames.py extracted nothing");
-    step(`frames.py pulled ${got.length} frame(s) from a clip`);
+    if (!fs.existsSync(path.join(TMP, "frames", "_frames.html"))) fail("frames.py did not write _frames.html");
+    const aroundDir = path.join(TMP, "frames-around");
+    run(py, [path.join(HERE, "scripts", "frames.py"), "--video", clipFile, "--around", "1.5", "--span", "0.3", "--step", "0.3", "--out", aroundDir], "frames.py --around");
+    const gotAround = JSON.parse(fs.readFileSync(path.join(aroundDir, "_frames.json"), "utf8"));
+    if (gotAround.length < 3) fail(`frames.py --around expected >= 3 neighbor frames, got ${gotAround.length}`);
+    step(`frames.py pulled ${got.length} frame(s) + _frames.html & ${gotAround.length} --around neighbor beats`);
   } else {
     skipped.push("video frames (" + (py ? "no ffmpeg" : "no python") + ")");
   }
+
+  /* --- 7. multi-platform export (ig-4x5 and ig-3x4) --------------------- */
+  const multiDeckPath = path.join(TMP, "multi-deck.json");
+  const multiOut = path.join(TMP, "multi-out");
+  const multiDeck = {
+    title: "selftest-multi", photos: "./photos", seed: "selftest-multi",
+    theme: { preset: "sunlit", grade: "kodak-warm" },
+    slides: [
+      { template: "cover", role: "cover", photo: "a.png", text: "Multi _format_ *cover*", sub: "holds 1:1 and 3:4", highlight: "pill" },
+      { template: "cover-ribbon", photo: "b.png", kicker: "along the shore", text: "Warm // light" },
+      { template: "editorial-split", photo: "c.png", kicker: "01", text: "Balanced split", sub: "clean bottom space" },
+      { template: "diary-stack", photo: "a.png", photos: ["a.png", "b.png"], text: "Two frames", sub: "matching halves" },
+      { template: "triptych-strip", photos: ["a.png", "b.png", "c.png"], text: "Three cinema frames" },
+      { template: "inset-editorial", photo: "a.png", photos: ["a.png", "b.png"], text: "Detail inset" },
+      { template: "native-caption", photo: "b.png", text: "Native pill // on 4:5 and 3:4" },
+      { template: "spec-card", photo: "c.png", kicker: "facts", text: "Space specs", specs: [{ label: "Ratio", value: "4:5 & 3:4" }] },
+      { template: "seamless-pan", photo: "a.png", pan: "left", text: "Pan left" },
+      { template: "seamless-pan", photo: "a.png", pan: "right", text: "Pan right" },
+      { template: "photo-close", role: "cta", photo: "c.png", text: "Save for later", cta: "save" },
+    ],
+  };
+  fs.writeFileSync(multiDeckPath, JSON.stringify(multiDeck, null, 2));
+  const multiExportArgs = ["--deck", multiDeckPath, "--formats", "ig-4x5,ig-3x4", "--out", multiOut, "--no-contact", "--strict"];
+  if (py) multiExportArgs.push("--analysis", analysis);
+  node("export.js", multiExportArgs);
+  const expectedDims = { "ig-4x5": [1080, 1350], "ig-3x4": [1080, 1440] };
+  for (const [fmtName, [ew, eh]] of Object.entries(expectedDims)) {
+    const dir = path.join(multiOut, fmtName);
+    const rep = JSON.parse(fs.readFileSync(path.join(dir, "_report.json"), "utf8"));
+    if (rep.pageErrors.length) fail(`${fmtName} page errors: ` + rep.pageErrors.join("; "));
+    if (rep.issues.length) fail(`${fmtName} safe-zone issues: ` + JSON.stringify(rep.issues));
+    for (const sName of rep.slides) {
+      const [sw, sh] = pngSize(path.join(dir, sName));
+      if (sw !== ew || sh !== eh) fail(`${fmtName}/${sName} is ${sw}x${sh}, expected ${ew}x${eh}`);
+    }
+    if (py) {
+      const ar = spawnSync(py, [path.join(HERE, "scripts", "audit.py"), "--out", dir, "--strict"], { encoding: "utf8" });
+      if (ar.status !== 0) fail(`${fmtName} audit failed:\n` + (ar.stdout || ar.stderr));
+    }
+  }
+  step("multi-platform export: ig-4x5 (1080x1350) & ig-3x4 (1080x1440) clear and audited");
+
+  /* --- 8. interactive showcase gallery (46 templates x 15 presets) ------ */
+  const galHtml = path.join(TMP, "gallery.html");
+  const galArgs = ["--photos", PHOTOS, "--out", galHtml].concat(py ? ["--analysis", analysis] : []);
+  node("gallery.js", galArgs);
+  const b3 = await chromium.launch();
+  const gp = await b3.newPage({ viewport: { width: 1440, height: 960 } });
+  const galErrs = [];
+  gp.on("pageerror", (e) => galErrs.push(String(e)));
+  await gp.goto("file:///" + galHtml.replace(/\\/g, "/"));
+  await gp.waitForFunction(() => window.GALLERY && window.GALLERY.count === 46);
+  const g46 = await gp.evaluate(() => document.querySelectorAll("#gal-grid .gal-card").length);
+  await gp.evaluate(() => window.GALLERY_SET({ preset: "riso", format: "ig-4x5" }));
+  await gp.waitForFunction(() => window.GALLERY && window.GALLERY.preset === "riso" && window.GALLERY.format === "ig-4x5");
+  await gp.evaluate(() => window.GALLERY_SET({ tab: "presets" }));
+  await gp.waitForFunction(() => window.GALLERY && window.GALLERY.tab === "presets" && window.GALLERY.count === 15);
+  const g15 = await gp.evaluate(() => document.querySelectorAll("#gal-grid .gal-card").length);
+  await b3.close();
+  if (galErrs.length) fail("gallery errors: " + galErrs.join("; "));
+  if (g46 !== 46 || g15 !== 15) fail(`gallery counts mismatch: templates=${g46}, presets=${g15}`);
+  step("gallery.js: 46 templates & 15 presets interactive views rendered with 0 errors");
 
   fs.rmSync(TMP, { recursive: true, force: true });
   console.log("OK - " + slides.length + " slides, " + TEMPLATES.length + " template cases, " +
