@@ -12,7 +12,7 @@ Every preset spends its boldness on **one signature element** and keeps the
 rest quiet. Run the readability audit on the actual photos: crop, scrim and
 copy placement can need adjustment even when a preset passes the demo checks.
 
-## The twenty
+## The twenty-five
 
 | Preset | For | Signature |
 |---|---|---|
@@ -36,6 +36,11 @@ copy placement can need adjustment even when a preset passes the demo checks.
 | `studio-manifesto` | creative introductions, brand statements, architecture | stacked sentence-case type, cream paper and deep rust |
 | `doodle-diary` | photo walks, creator diaries, recaps | round butter-yellow type, powder-blue captions and hand-drawn details |
 | `dream-stack` | liminal photo diaries, dreamcore, bilingual photo stories | DotGothic16 pixel captions, a dark field and a framed photo with optional CRT scanlines |
+| `creator-brief` | commentary, explainers, process breakdowns | tight uppercase cover type and light article-style proof panels |
+| `cutout-board` | roundups, group introductions, moodboards | grid paper, bold centered type, and outlined transparent photos or tilted prints |
+| `personal-journal` | reflective photo diaries, behind the scenes | warm photo grades, pink italic emphasis, and optional notebook binding |
+| `studio-index` | interviews, studio profiles, design insights | charcoal frames, coloured serif titles, and thin registration corners |
+| `pop-archive` | culture roundups, recommendations, collectibles | candy-coloured backgrounds, monochrome cutouts, and code-drawn sticker shapes |
 
 ## Choosing
 

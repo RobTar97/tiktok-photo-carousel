@@ -1,0 +1,146 @@
+{
+  "canvas": {
+    "format": "tiktok-9x16",
+    "w": 1080,
+    "h": 1920,
+    "chrome": "tiktok",
+    "gridCrop": "1:1"
+  },
+  "slides": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg"
+  ],
+  "cover": "cover.jpg",
+  "coverSlide": 1,
+  "issues": [],
+  "boxes": [
+    {
+      "holes": [],
+      "slide": 1,
+      "el": "kicker",
+      "role": "cover",
+      "template": "cover-creator-brief",
+      "box": [
+        322,
+        452,
+        618,
+        500
+      ],
+      "color": "rgb(255, 255, 255)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 32,
+      "scrim": 0.86,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "Framing notes"
+    },
+    {
+      "holes": [],
+      "slide": 1,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-creator-brief",
+      "box": [
+        76,
+        534,
+        864,
+        940
+      ],
+      "color": "rgb(255, 255, 255)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 154,
+      "scrim": 0.86,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "HOW I FRAMEA WALK"
+    },
+    {
+      "holes": [],
+      "slide": 2,
+      "el": "headline",
+      "role": "build",
+      "template": "creator-proof-panel",
+      "box": [
+        76,
+        444,
+        864,
+        690
+      ],
+      "color": "rgb(25, 25, 25)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 116,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "Find theleading lines."
+    },
+    {
+      "holes": [],
+      "slide": 2,
+      "el": "sub",
+      "role": "build",
+      "template": "creator-proof-panel",
+      "box": [
+        76,
+        702,
+        754,
+        747
+      ],
+      "color": "rgb(25, 25, 25)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 34,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "500",
+      "text": "Let one line pull the eye into the frame."
+    },
+    {
+      "holes": [],
+      "slide": 3,
+      "el": "headline",
+      "role": "payoff",
+      "template": "creator-proof-panel",
+      "box": [
+        76,
+        444,
+        864,
+        648
+      ],
+      "color": "rgb(25, 25, 25)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 96,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "Leave roomfor the sky."
+    },
+    {
+      "holes": [],
+      "slide": 3,
+      "el": "sub",
+      "role": "payoff",
+      "template": "creator-proof-panel",
+      "box": [
+        76,
+        660,
+        754,
+        749
+      ],
+      "color": "rgb(25, 25, 25)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 34,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "500",
+      "text": "A quiet edge gives the eye somewhere to rest."
+    }
+  ],
+  "pageErrors": []
+}

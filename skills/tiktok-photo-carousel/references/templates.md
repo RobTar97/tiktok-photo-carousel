@@ -1,6 +1,6 @@
 # Templates
 
-Fifty-four composition archetypes across covers, editorial photography,
+Sixty-four composition archetypes across covers, editorial photography,
 multi-frame sequences, spec cards, native pills, and photo closers. A template
 decides the **layout** of a slide, not its font. Fonts, colour and code-drawn
 art come from the preset and theme, so every template in a deck still looks
@@ -489,3 +489,20 @@ The layout can repeat across a deck, alternating photographs and frame treatment
 Fields include `photo`, `text`, optional `sub`, `focus`, and `variant`.
 Use ` // ` for short intentional line breaks. See the
 [Dream Stack demo](../../../examples/decks/dream-stack.json).
+
+## 55–64. Creator covers, photo journals and portrait stories
+
+| Template | Composition | Fields |
+|---|---|---|
+| `cover-creator-brief` | Full-bleed creator photo with stacked white capitals and a small credit | `photo`, `text`, `kicker?`, `focus?` |
+| `creator-proof-panel` | Light article header above a wide photo and optional inset | `photo`, `text`, `sub?`, `photos: [main, inset]?`, `insetFocus?` |
+| `cover-cutout-board` | Graph paper and a large centered headline above overlapping photos | `photos` (1–4), `text`, `kicker?`, `sub?`, `focuses?`, `variant: "cutouts"?` |
+| `cutout-board` | Closer collage and a short supporting caption | Same fields as `cover-cutout-board` |
+| `cover-personal-journal` | Candid portrait or scene with an italic phrase and optional keepsake print | `photo`, `text`, `kicker?`, `photos: [main, inset]?`, `annotations?` |
+| `journal-note` | Lower diary text with an optional upper inset and notebook binding | `photo`, `text`, `sub?`, `photos: [main, inset]?`, `variant: "notebook"?` |
+| `cover-studio-index` | Serif typography on graphite above a finely framed photo | `photo`, `text`, `kicker?`, `accent?` |
+| `studio-interview` | Full-bleed interview image with a lower headline and thin corner rules | `photo`, `text`, `sub?`, `kicker?`, `accent?`, `scrim?` |
+| `cover-pop-archive` | Solid collectible cover, monochrome portrait, and code-drawn sticker shapes | `photo`, `text`, `sub?`, `bg?`, `variant: "cutout"?` |
+| `pop-archive` | Rectangular monochrome card on a replaceable colour ground | Same fields as `cover-pop-archive` |
+
+See the [five runnable example decks](reference-styles.md#five-creator-and-editorial-references).

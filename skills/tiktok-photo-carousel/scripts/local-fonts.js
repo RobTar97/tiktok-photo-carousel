@@ -7,6 +7,8 @@ const faces = [
   ["Fredoka", "Fredoka.ttf", "300 700"],
   ["Space Mono", "SpaceMono-Bold.ttf", "700"],
   ["DotGothic16", "DotGothic16-Regular.ttf", "400"],
+  ["Lora", "Lora.ttf", "400 700"],
+  ["Caveat", "Caveat.ttf", "400 700"],
 ];
 
 // Embed only the bundled faces the deck uses, so file:// previews and

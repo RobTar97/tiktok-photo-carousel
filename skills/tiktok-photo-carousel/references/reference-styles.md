@@ -260,6 +260,25 @@ For a Cutout Press silhouette, use an existing transparent photo or mask the
 original photo locally so the visible pixels come from the source. Keep the
 template workflow free of image-generation models.
 
+## Five creator and editorial references
+
+The five reference images informed typography, image placement, framing, and
+the density of decoration. The example decks use code-drawn demo images.
+
+| Family | Adapts | Runnable deck |
+|---|---|---|
+| Creator Brief | Dark creator-photo covers and lighter article panels with inset evidence | [Creator Brief](../../../examples/decks/creator-brief.json) |
+| Cutout Board | Bold grid-paper collage with overlapping subjects and stationery marks | [Cutout Board](../../../examples/decks/cutout-board.json) |
+| Personal Journal | Mixed serif and sans type, candid photos, small handwriting and keepsake prints | [Personal Journal](../../../examples/decks/personal-journal.json) |
+| Studio Index | Dark interview editorial, coloured serif type, inset photography and fine corner rules | [Studio Index](../../../examples/decks/studio-index.json) |
+| Pop Archive | Pastel and bright collectible cards, monochrome portraits and simple sticker shapes | [Pop Archive](../../../examples/decks/pop-archive.json) |
+
+For Cutout Board, set `variant: "cutouts"` with up to four transparent PNGs in
+`photos`. Standard photos use white print borders. Pop Archive accepts a
+single transparent PNG with `variant: "cutout"` and lets you set the paper colour
+with `bg`. Use a local alpha mask or an existing cutout to keep the original
+photo pixels. Set `doodles: false` to hide the stationery and sticker marks.
+
 ## Style-DNA Reference Schema
 
 When a user supplies real-world carousel or slideshow screenshots later, extract

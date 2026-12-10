@@ -1,0 +1,24 @@
+{
+  "name": "studio-index",
+  "label": "Studio Index",
+  "signature": "Charcoal interview covers with fine key lines, inset portraits and vivid serif headlines.",
+  "theme": {
+    "display": "'Carousel Lora', Georgia, serif",
+    "text": "'Carousel Inter', sans-serif",
+    "serif": "'Carousel Lora', Georgia, serif",
+    "mono": "'Carousel Space Mono', monospace",
+    "displayWeight": 600,
+    "sizeMax": 147,
+    "bg": "#222126",
+    "ink": "#E6F29F",
+    "muted": "#F0EEE6",
+    "accent": "#E6F29F",
+    "grain": 0.078,
+    "vignette": 0.13,
+    "highlight": "plain"
+  },
+  "templates": [
+    "cover-studio-index",
+    "studio-interview"
+  ]
+}

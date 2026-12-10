@@ -325,11 +325,32 @@
     slide.querySelector(".layer-art").appendChild(box);
   };
 
+  ART["creator-proof-panel"] = ART["cover-personal-journal"] = ART["journal-note"] = function (slide, s, deck) {
+    if (s.photos && s.photos[1]) ART["inset-editorial"](slide, s, deck);
+  };
+
+  ART["cover-cutout-board"] = ART["cutout-board"] = function (slide, s, deck) {
+    var photos = (s.photos || [s.photo]).filter(Boolean).slice(0, 4);
+    if (!photos.length) return;
+    var collage = el("div", "board-photos");
+    collage.dataset.count = photos.length;
+    photos.forEach(function (p, i) {
+      var img = el("img");
+      img.src = src(deck, p);
+      img.alt = "";
+      var f = (s.focuses && s.focuses[i]) || (i === 0 ? s.focus : null) || [0.5, 0.5];
+      img.style.objectPosition = (f[0] * 100) + "% " + (f[1] * 100) + "%";
+      collage.appendChild(img);
+    });
+    slide.querySelector(".layer-art").appendChild(collage);
+  };
+
   /* Templates whose copy sits inside a card element. */
   var CARDED = { "frosted-card": 1, "notes-card": 1, "spec-card": 1 };
   var TEMPLATE_POS = {
     "native-caption": "middle", "whisper-editorial": "lower",
-    "inset-editorial": "lower", "seamless-pan": "lower", "spec-card": "lower"
+    "inset-editorial": "lower", "seamless-pan": "lower", "spec-card": "lower",
+    "journal-note": "lower"
   };
   var TEMPLATE_SCALE = {
     "native-caption": "native", "whisper-editorial": "whisper",
@@ -457,6 +478,7 @@
     slide.dataset.gridCrop = canvas.gridCrop || "1:1";
     slide.dataset.rail = (s.rail === false || (zones.rail === 0 && s.rail !== true)) ? "0" : "1";
     if (s.variant) slide.dataset.variant = s.variant;
+    if (s.doodles === false) slide.dataset.doodles = "off";
     if (s.insetPos) slide.dataset.inset = s.insetPos;
     if (slide.dataset.template === "native-caption") slide.dataset.pill = s.pillStyle || "dark";
     if (slide.dataset.template === "spec-card") slide.dataset.cardStyle = s.cardStyle || "glass";
@@ -522,7 +544,7 @@
     // The ramp has to start on the side the copy is on: index-card and
     // film-strip set their copy at the foot of the frame whatever pos says;
     // centred covers use a smooth center band so edges stay luminous.
-    var footCopy = { "index-card": 1, "film-strip": 1, "diary-stack": 1, "inset-editorial": 1 };
+    var footCopy = { "index-card": 1, "film-strip": 1, "diary-stack": 1, "inset-editorial": 1, "studio-interview": 1, "journal-note": 1 };
     var centerCopy = { "cover": 1, "cover-italic": 1, "cover-diary": 1, "soft-close": 1, "photo-close": 1 };
     var fullCopy = { "cover-word": 1, "cover-doodle-diary": 1 };
     var edgesCopy = { "numbered-moment": 1, "diary-note": 1, "numbered-editorial": 1 };

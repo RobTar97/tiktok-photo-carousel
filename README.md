@@ -11,7 +11,7 @@ Designed, reviewed in your browser, exported to exact safe zones, and audited pi
 ![no AI images](https://img.shields.io/badge/AI%20images-none-black)
 ![platforms](https://img.shields.io/badge/platforms-TikTok%209:16%20%C2%B7%20IG%204:5%20%C2%B7%203:4%20%C2%B7%201:1-3d7dff)
 
-[Start in 60 seconds](#start-in-60-seconds) · [Presets & templates](#54-templates--20-presets) · [Interactive gallery](examples/gallery.html) · [Docs](docs/README.md) · [Changelog](CHANGELOG.md)
+[Start in 60 seconds](#start-in-60-seconds) · [Presets & templates](#64-templates--25-presets) · [Interactive gallery](examples/gallery.html) · [Docs](docs/README.md) · [Changelog](CHANGELOG.md)
 
 <br>
 
@@ -71,7 +71,7 @@ Point your agent at any folder of real photos and phone clips:
 Want to browse styles before making a deck? Generate and open the local interactive browser showcase:
 
 ```bash
-npm run gallery   # opens examples/gallery.html (all 54 templates and 20 presets)
+npm run gallery   # opens examples/gallery.html (all 64 templates and 25 presets)
 ```
 
 Full walkthrough: **[Getting started](docs/getting-started.md)** · **[Workflow](docs/workflow.md)**
@@ -93,17 +93,17 @@ flowchart LR
 
 ---
 
-## 54 templates & 20 presets
+## 64 templates & 25 presets
 
-<img src="examples/renders/presets.png" alt="Twenty style presets demonstrated on sample slides" width="100%">
+<img src="examples/renders/presets.png" alt="Twenty-five style presets demonstrated on sample slides" width="100%">
 
-<sub><b>20 presets</b> — one keyword sets display/body/italic serif fonts, colour tokens, grain, film grade, and seeded code-drawn art. Every preset stays scannable and adapts its contrast from the photo itself.</sub>
+<sub><b>25 presets</b> — one keyword sets display/body/italic serif fonts, colour tokens, grain, film grade, and seeded code-drawn art. Every preset stays scannable and adapts its contrast from the photo itself.</sub>
 
 <br><br>
 
-<img src="examples/renders/templates.png" alt="All fifty-four carousel layout templates" width="100%">
+<img src="examples/renders/templates.png" alt="All sixty-four carousel layout templates" width="100%">
 
-<sub><b>54 layouts</b> — including <b>14 covers</b> built for profile-grid crops, video-frame <code>triptych-strip</code> &amp; <code>contact-sheet</code> grids, <code>native-caption</code> pills, <code>spec-card</code> facts, continuous <code>seamless-pan</code> swipes, and <code>photo-close</code> endings. → <a href="skills/tiktok-photo-carousel/references/templates.md">Full template catalogue</a></sub>
+<sub><b>64 layouts</b> — including <b>19 covers</b> built for profile-grid crops, video-frame <code>triptych-strip</code> &amp; <code>contact-sheet</code> grids, <code>native-caption</code> pills, <code>spec-card</code> facts, continuous <code>seamless-pan</code> swipes, and <code>photo-close</code> endings. → <a href="skills/tiktok-photo-carousel/references/templates.md">Full template catalogue</a></sub>
 
 ### Three fast ways to pick a look
 
@@ -145,7 +145,7 @@ flowchart LR
 - **Video frame extraction (`frames.py`)** — detects scene cuts (`dhash`), penalizes motion-blurred transitions, tone-maps phone HDR (HLG/PQ) to SDR, and builds a clickable `_frames.html` picker with `--around` ±0.3 s neighbor grabs.
 - **Saliency & orientation matching (`analyze.py`)** — measures `subjectBox`, light/skin region hints, calmest text band (`pos: "auto"`), recommended templates by aspect ratio, and photo-derived palettes.
 - **Measured contrast & phone-verified safe zones** — TikTok 9:16 safe margins checked on an iPhone 16e draft post, plus Instagram `4:5`, `3:4`, and `1:1` profiles; every exported slide is audited against background plates before delivery.
-- **Cross-OS CI suite (`selftest.js`)** — covers all layouts, 20 presets and 21 code-drawn art generators, drives Studio interactions, tests multi-platform export, video frame capture, and the interactive gallery on Linux, macOS, and Windows.
+- **Cross-OS CI suite (`selftest.js`)** — covers all layouts, 25 presets and 21 code-drawn art generators, drives Studio interactions, tests multi-platform export, video frame capture, and the interactive gallery on Linux, macOS, and Windows.
 
 ---
 
@@ -154,7 +154,7 @@ flowchart LR
 | Topic | Guides & Specs |
 |---|---|
 | **Start & use** | [Getting started](docs/getting-started.md) · [Workflow](docs/workflow.md) · [FAQ](docs/faq.md) · [Troubleshooting](docs/troubleshooting.md) |
-| **Templates & style** | [Templates (54)](skills/tiktok-photo-carousel/references/templates.md) · [Presets (20)](skills/tiktok-photo-carousel/references/presets.md) · [Code-drawn art (21)](skills/tiktok-photo-carousel/references/art.md) · [Design system](skills/tiktok-photo-carousel/references/design-system.md) · [Style-DNA & references](skills/tiktok-photo-carousel/references/reference-styles.md) |
+| **Templates & style** | [Templates (64)](skills/tiktok-photo-carousel/references/templates.md) · [Presets (25)](skills/tiktok-photo-carousel/references/presets.md) · [Code-drawn art (21)](skills/tiktok-photo-carousel/references/art.md) · [Design system](skills/tiktok-photo-carousel/references/design-system.md) · [Style-DNA & references](skills/tiktok-photo-carousel/references/reference-styles.md) |
 | **Copy & structure** | [Hooks](skills/tiktok-photo-carousel/references/hooks.md) · [Captions](skills/tiktok-photo-carousel/references/captions.md) · [Niches](skills/tiktok-photo-carousel/references/niches.md) · [Brand kits](skills/tiktok-photo-carousel/references/brand-kit.md) |
 | **Architecture & QA** | [How it works](docs/how-it-works.md) · [deck.json format](skills/tiktok-photo-carousel/references/deck-format.md) · [Safe zones](skills/tiktok-photo-carousel/references/safe-zones.md) · [Review loop](skills/tiktok-photo-carousel/references/review-loop.md) · [Video extraction](skills/tiktok-photo-carousel/references/video.md) · [Quality & testing](docs/quality.md) |
 | **Project** | [Docs index](docs/README.md) · [Examples](examples/README.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md) |

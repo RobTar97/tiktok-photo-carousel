@@ -22,6 +22,11 @@ examples/
     dew.json             paired photos and positioned translucent labels
     reference-looks.json white-glow, cutout poster, studio and doodle layouts
     dream-stack.json    pixel captions, photo windows and CRT scanlines
+    creator-brief.json  creator headlines and proof panels
+    cutout-board.json   graph-paper photo and cutout collage
+    personal-journal.json  photo diary, notes and keepsake prints
+    studio-index.json   dark serif portrait editorial
+    pop-archive.json    vivid collectible photo cards
   renders/
     presets-loop.gif     looping 10-preset comparison on hallway.jpg (README)
     studio-loop.gif      live Playwright capture of the review studio (README)

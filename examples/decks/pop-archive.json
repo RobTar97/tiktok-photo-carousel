@@ -1,0 +1,32 @@
+{
+  "title": "Pop Archive",
+  "photos": "../photos",
+  "theme": {
+    "preset": "pop-archive"
+  },
+  "slides": [
+    {
+      "role": "cover",
+      "template": "cover-pop-archive",
+      "photo": "hallway.jpg",
+      "text": "Three frames // worth keeping",
+      "sub": "The photo shelf"
+    },
+    {
+      "role": "build",
+      "template": "pop-archive",
+      "photo": "sea.jpg",
+      "text": "A wide // open view",
+      "bg": "#C0B0E9",
+      "sub": "The blue hour"
+    },
+    {
+      "role": "payoff",
+      "template": "pop-archive",
+      "photo": "sunset.jpg",
+      "text": "The last // warm light",
+      "bg": "#F2B36D",
+      "sub": "Filed under evenings"
+    }
+  ]
+}

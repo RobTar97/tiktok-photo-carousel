@@ -199,6 +199,61 @@
       "photo": "hallway.jpg",
       "text": "The quiet // corridor",
       "variant": "crt"
+    },
+    {
+      "group": "creator-brief",
+      "preset": "creator-brief",
+      "role": "cover",
+      "template": "cover-creator-brief",
+      "photo": "hallway.jpg",
+      "text": "HOW I FRAME // A WALK",
+      "kicker": "Framing notes",
+      "align": "center",
+      "scrim": 0.86
+    },
+    {
+      "group": "cutout-board",
+      "preset": "cutout-board",
+      "role": "cover",
+      "template": "cover-cutout-board",
+      "photos": [
+        "hallway.jpg"
+      ],
+      "text": "Make a // photo board",
+      "kicker": "A small collage exercise",
+      "sub": "Three frames that belong together.",
+      "photo": "hallway.jpg"
+    },
+    {
+      "group": "personal-journal",
+      "preset": "personal-journal",
+      "role": "cover",
+      "template": "cover-personal-journal",
+      "photo": "hallway.jpg",
+      "photos": [
+        "hallway.jpg"
+      ],
+      "text": "A note from // _a slower day_",
+      "kicker": "From my photo diary",
+      "scrim": 0.81
+    },
+    {
+      "group": "studio-index",
+      "preset": "studio-index",
+      "role": "cover",
+      "template": "cover-studio-index",
+      "photo": "hallway.jpg",
+      "text": "Learning to // _look again_",
+      "kicker": "A visual study"
+    },
+    {
+      "group": "pop-archive",
+      "preset": "pop-archive",
+      "role": "cover",
+      "template": "cover-pop-archive",
+      "photo": "hallway.jpg",
+      "text": "Three frames // worth keeping",
+      "sub": "The photo shelf"
     }
   ]
 }

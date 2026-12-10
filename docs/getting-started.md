@@ -51,7 +51,7 @@ studio, and - if ffmpeg is present - extracts scenes and `--around` neighbor
 beats from a clip. It ends with:
 
 ```
-OK - 465 slides, 62 template cases, 20 presets, 21 generators
+OK - 560 slides, 72 template cases, 25 presets, 21 generators
 ```
 
 ## 4. Make a carousel

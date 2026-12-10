@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add Creator Brief, Cutout Board, Personal Journal, Studio Index and Pop Archive with ten editable layouts and demo decks.
+
 - Add Dream Stack with offline DotGothic16 captions, a framed photo layout and an optional code-drawn CRT bezel.
 
 - Add After Dark, Cutout Press, Studio Manifesto and Doodle Diary with seven editable reference-led layouts, offline display fonts, and examples in the gallery.

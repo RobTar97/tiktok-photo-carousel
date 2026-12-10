@@ -26,7 +26,12 @@
     "17.jpg",
     "18.jpg",
     "19.jpg",
-    "20.jpg"
+    "20.jpg",
+    "21.jpg",
+    "22.jpg",
+    "23.jpg",
+    "24.jpg",
+    "25.jpg"
   ],
   "cover": "cover.jpg",
   "coverSlide": 1,
@@ -1319,6 +1324,237 @@
       "hasPhoto": true,
       "weight": "400",
       "text": "The quietcorridor"
+    },
+    {
+      "holes": [],
+      "slide": 21,
+      "el": "kicker",
+      "role": "cover",
+      "template": "cover-creator-brief",
+      "box": [
+        322,
+        452,
+        618,
+        500
+      ],
+      "color": "rgb(255, 255, 255)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 32,
+      "scrim": 0.86,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "Framing notes"
+    },
+    {
+      "holes": [],
+      "slide": 21,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-creator-brief",
+      "box": [
+        76,
+        529,
+        864,
+        878
+      ],
+      "color": "rgb(255, 255, 255)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 132,
+      "scrim": 0.86,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "HOW I FRAMEA WALK"
+    },
+    {
+      "holes": [],
+      "slide": 22,
+      "el": "kicker",
+      "role": "cover",
+      "template": "cover-cutout-board",
+      "box": [
+        196,
+        442,
+        744,
+        493
+      ],
+      "color": "rgb(33, 78, 136)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 34,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "A small collage exercise"
+    },
+    {
+      "holes": [],
+      "slide": 22,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-cutout-board",
+      "box": [
+        123,
+        504,
+        816,
+        736
+      ],
+      "color": "rgb(32, 33, 33)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 132,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "Make aphoto board"
+    },
+    {
+      "holes": [],
+      "slide": 22,
+      "el": "sub",
+      "role": "cover",
+      "template": "cover-cutout-board",
+      "box": [
+        206,
+        747,
+        734,
+        792
+      ],
+      "color": "rgb(32, 33, 33)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 34,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "500",
+      "text": "Three frames that belong together."
+    },
+    {
+      "holes": [],
+      "slide": 23,
+      "el": "kicker",
+      "role": "cover",
+      "template": "cover-personal-journal",
+      "box": [
+        76,
+        445,
+        864,
+        486
+      ],
+      "color": "rgb(255, 240, 212)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 38,
+      "scrim": 0.81,
+      "hasPhoto": true,
+      "weight": "700",
+      "text": "From my photo diary"
+    },
+    {
+      "holes": [],
+      "slide": 23,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-personal-journal",
+      "box": [
+        76,
+        506,
+        864,
+        779
+      ],
+      "color": "rgb(255, 241, 215)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 132,
+      "scrim": 0.81,
+      "hasPhoto": true,
+      "weight": "800",
+      "text": "A note froma slower day"
+    },
+    {
+      "holes": [],
+      "slide": 24,
+      "el": "kicker",
+      "role": "cover",
+      "template": "cover-studio-index",
+      "box": [
+        76,
+        445,
+        864,
+        493
+      ],
+      "color": "rgb(230, 242, 159)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 32,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "A visual study"
+    },
+    {
+      "holes": [],
+      "slide": 24,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-studio-index",
+      "box": [
+        76,
+        511,
+        864,
+        749
+      ],
+      "color": "rgb(230, 242, 159)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 132,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "600",
+      "text": "Learning tolook again"
+    },
+    {
+      "holes": [],
+      "slide": 25,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-pop-archive",
+      "box": [
+        76,
+        1056,
+        864,
+        1351
+      ],
+      "color": "rgb(35, 29, 37)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 108,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "Three framesworth keeping"
+    },
+    {
+      "holes": [],
+      "slide": 25,
+      "el": "sub",
+      "role": "cover",
+      "template": "cover-pop-archive",
+      "box": [
+        326,
+        1365,
+        613,
+        1419
+      ],
+      "color": "rgb(35, 29, 37)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 41,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "500",
+      "text": "The photo shelf"
     }
   ],
   "pageErrors": []

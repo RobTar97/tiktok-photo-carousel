@@ -164,6 +164,7 @@ const DEFAULT_POS = {
   "inset-editorial": "lower",
   "seamless-pan": "lower",
   "spec-card": "lower",
+  "journal-note": "lower",
 };
 deck.grids = {};
 deck.slides.forEach((s, i) => {
@@ -307,7 +308,8 @@ function lintCopy() {
     // Numbered lists, candid diaries, pans and native series can repeat intentionally.
     if (!board && i > 0 && s.template === deck.slides[i - 1].template &&
         !["numbered-moment", "diary-note", "routine-pair", "numbered-editorial", "native-caption", "triptych-strip", "seamless-pan", "spec-card",
-          "glow-type", "studio-photo", "doodle-note", "cover-dream-stack"].includes(s.template)) {
+          "glow-type", "studio-photo", "doodle-note", "cover-dream-stack", "creator-proof-panel",
+          "cutout-board", "journal-note", "studio-interview", "pop-archive"].includes(s.template)) {
       lint.push(["warn", `${at}: same template as the slide before - neighbours should differ`]);
     }
     const low = all.toLowerCase();

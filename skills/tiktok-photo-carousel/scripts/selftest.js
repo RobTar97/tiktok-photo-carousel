@@ -123,6 +123,16 @@ const TEMPLATES = [
   { template: "cover-doodle-diary", preset: "doodle-diary", role: "cover", photo: "a.png", text: "A walk // at dusk", scrim: .85 },
   { template: "doodle-note", preset: "doodle-diary", photo: "b.png", text: "Stay a little", sub: "let the sky // change colour", variant: "tilted", scrim: .85 },
   { template: "cover-dream-stack", preset: "dream-stack", role: "cover", photo: "a.png", text: "誰もいない // 通路", sub: "An empty corridor.", variant: "crt" },
+  { preset: "creator-brief", role: "cover", template: "cover-creator-brief", photo: "a.png", text: "How I frame // a walk", kicker: "Framing notes", align: "center", scrim: .86 },
+  { preset: "creator-brief", template: "creator-proof-panel", photo: "a.png", photos: ["a.png", "b.png"], text: "Find the // leading lines", sub: "Follow one line into the frame" },
+  { preset: "cutout-board", role: "cover", template: "cover-cutout-board", photos: ["cutout.png", "cutout.png"], variant: "cutouts", text: "Make a // photo board", kicker: "A collage exercise" },
+  { preset: "cutout-board", template: "cutout-board", photos: ["a.png", "b.png"], text: "Start with // two lines", sub: "Both lines pull your eye forward" },
+  { preset: "personal-journal", role: "cover", template: "cover-personal-journal", photo: "c.png", photos: ["c.png", "b.png"], text: "A note from // _a slower day_", kicker: "From my photo diary", scrim: .81 },
+  { preset: "personal-journal", template: "journal-note", photo: "a.png", photos: ["a.png", "b.png"], variant: "notebook", text: "I took the // _long way_", sub: "There was time to notice the light", scrim: .92 },
+  { preset: "studio-index", role: "cover", template: "cover-studio-index", photo: "a.png", text: "Learning to // _look again_", kicker: "A visual study" },
+  { preset: "studio-index", template: "studio-interview", photo: "b.png", text: "Leave a little // _space_", kicker: "Composition", scrim: .92 },
+  { preset: "pop-archive", role: "cover", template: "cover-pop-archive", photo: "cutout.png", variant: "cutout", text: "Three frames // worth keeping", sub: "The photo shelf" },
+  { preset: "pop-archive", template: "pop-archive", photo: "b.png", text: "A wide // open view", bg: "#C0B0E9", sub: "The blue hour" },
 ];
 
 const PRESETS = fs.readdirSync(path.join(HERE, "presets")).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));
