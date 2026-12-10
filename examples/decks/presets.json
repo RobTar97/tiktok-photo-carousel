@@ -190,6 +190,15 @@
       "text": "A WALK // AT DUSK",
       "align": "center",
       "scrim": 0.82
+    },
+    {
+      "group": "dream-stack",
+      "preset": "dream-stack",
+      "role": "cover",
+      "template": "cover-dream-stack",
+      "photo": "hallway.jpg",
+      "text": "The quiet // corridor",
+      "variant": "crt"
     }
   ]
 }

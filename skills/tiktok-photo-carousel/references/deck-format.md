@@ -57,7 +57,7 @@ overrides it. Layering, lowest first: **preset < brand kit < theme < slide**.
 ```jsonc
 {
   "role": "cover",                // cover | build | payoff | cta
-  "template": "cover",            // see templates.md (53 layouts)
+  "template": "cover",            // see templates.md (54 layouts)
   "photo": "IMG_4472.jpeg",       // a file in the photos folder
   "photos": ["a.jpg", "b.jpg"],   // film-strip, polaroid-stack, compare, bento, triptych-strip, contact-sheet, inset-editorial
 

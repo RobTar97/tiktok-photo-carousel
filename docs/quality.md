@@ -47,13 +47,13 @@ node skills/tiktok-photo-carousel/scripts/selftest.js
 | apply-edits | copy lands in deck, string annotations keep placement, visual tunes (`focus`, `zoom`, `scrim`, `grade`), `order` reorder & `annotationPos` merge cleanly |
 | Video | scene-diverse frames + `_frames.html` + `--around` ±0.3 s neighbor beats, if ffmpeg is installed |
 | Multi-format | `ig-4x5` (`1080x1350`) and `ig-3x4` (`1080x1440`) safe-zone clear & strict contrast audit clean |
-| Gallery | `gallery.js` builds single-file showcase cleanly with all 53 templates and 19 presets at 0 page errors |
+| Gallery | `gallery.js` builds single-file showcase cleanly with all 54 templates and 20 presets at 0 page errors |
 
 Steps that need a missing tool are skipped **and named**, never passed
 silently.
 
-The suite covers 61 template cases across all 53 templates, all
-19 presets, reference-led & Stage 2 cross-preset compatibility, and all 21 art
+The suite covers 62 template cases across all 54 templates, all
+20 presets, reference-led & Stage 2 cross-preset compatibility, and all 21 art
 generators. Annotation text and repositionable coordinates participate in
 copy linting, safe zones and pixel contrast checks.
 

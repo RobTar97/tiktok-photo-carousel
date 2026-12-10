@@ -158,6 +158,7 @@ const CATALOG = [
   { category: "editorial", nativePreset: "studio-manifesto", desc: "Tight cream typography over photo, with a paper-and-photo variant", slide: { template: "studio-photo", photo: pMain(0), kicker: "At the rail", text: "Watch the // water.", pos: "middle", scrim: 0.76 } },
   { category: "covers", nativePreset: "doodle-diary", desc: "Butter-yellow diary lettering over candid photography", slide: { role: "cover", template: "cover-doodle-diary", photo: pMain(2), text: "A walk by // the water", align: "center", scrim: 0.77 } },
   { category: "diary-native", nativePreset: "doodle-diary", desc: "Tilted rounded title, blue paper strips and hand-drawn marks", slide: { template: "doodle-note", photo: pMain(1), text: "Stay a little", sub: "let the sky // change colour", variant: "tilted", pos: "middle", scrim: 0.77 } },
+  { category: "covers", nativePreset: "dream-stack", desc: "Pixel captions over a midnight photo window with an optional CRT bezel", slide: { role: "cover", template: "cover-dream-stack", photo: pMain(1), text: "窓の向こうへ", sub: "Beyond the glass.", variant: "crt" } },
 
   // Closers & FX (5)
   { category: "closers-fx", nativePreset: "atlas", desc: "Photo-backed closing frame with solid pill CTA", slide: { role: "cta", template: "photo-close", photo: pMain(2), text: "Save this route for your next free afternoon", sub: "keeps real photography through the last swipe", cta: "save" } },

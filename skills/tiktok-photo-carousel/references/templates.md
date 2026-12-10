@@ -1,6 +1,6 @@
 # Templates
 
-Fifty-three composition archetypes across covers, editorial photography,
+Fifty-four composition archetypes across covers, editorial photography,
 multi-frame sequences, spec cards, native pills, and photo closers. A template
 decides the **layout** of a slide, not its font. Fonts, colour and code-drawn
 art come from the preset and theme, so every template in a deck still looks
@@ -14,7 +14,7 @@ people by slide 3.
 
 | Slide | Job | Reach for |
 |---|---|---|
-| 1 | Stop the thumb and survive the grid crop | `cover`, `cover-word`, `cover-split`, `cover-frame`, `cover-ribbon`, `cover-italic`, `cover-brush`, `cover-diary`, `cover-routine`, `cover-glow-type`, `cover-cutout-poster`, `cover-studio-type`, `cover-doodle-diary` |
+| 1 | Stop the thumb and survive the grid crop | `cover`, `cover-word`, `cover-split`, `cover-frame`, `cover-ribbon`, `cover-italic`, `cover-brush`, `cover-diary`, `cover-routine`, `cover-glow-type`, `cover-cutout-poster`, `cover-studio-type`, `cover-doodle-diary`, `cover-dream-stack` |
 | 2..n-1 | Editorial single photo | `editorial-split`, `whisper-editorial`, `numbered-editorial`, `inset-editorial`, `index-card`, `caption-bar`, `arch-window`, `diagonal-split`, `glow-type`, `studio-photo` |
 | 2..n-1 | Native / candid feed voice | `native-caption`, `notes-card`, `frosted-card`, `spec-card`, `diary-note`, `diary-stack`, `doodle-note` |
 | any | Video stills / photo sequences | `triptych-strip`, `contact-sheet`, `film-strip`, `bento`, `compare`, `seamless-pan` |
@@ -478,3 +478,14 @@ Fields: `photo`, `pan` (`left` | `right` for 2-up, or `left-3` | `mid` | `right-
 | `doodle-note` | Positioned diary headline, powder-blue caption strips and optional tilt | `photo`, `text`, `sub?`, `pos?`, `align?`, `doodles?`, `variant: "tilted"?` |
 
 See [reference styles](reference-styles.md#four-editorial-reference-styles) for the preset names and authoring examples.
+
+## 54. `cover-dream-stack`
+
+Editable text sits above a single framed photo on a midnight background.
+Pair with the `dream-stack` preset for bundled DotGothic16 typography.
+Use `variant: "crt"` for a rounded monitor bezel and code-drawn scanlines.
+The layout can repeat across a deck, alternating photographs and frame treatments.
+
+Fields include `photo`, `text`, optional `sub`, `focus`, and `variant`.
+Use ` // ` for short intentional line breaks. See the
+[Dream Stack demo](../../../examples/decks/dream-stack.json).

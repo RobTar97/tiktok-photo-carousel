@@ -12,7 +12,7 @@ evidence welcome - [open an issue](https://github.com/RobTar97/tiktok-photo-caro
   and `editorial-clean`.
 - Per-slide crop panning (`focus` / `secondFocus` / `insetFocus`), annotation
   dragging, zoom/scrim/film grade controls, and slide reordering in the studio.
-- Every template (53), preset (19) and generator (21) renders, fits and clears
+- Every template (54), preset (20) and generator (21) renders, fits and clears
   contrast on CI across Linux, macOS and Windows.
 - Scene-diverse frame extraction & `--around` ±0.3 s captures from SDR and HDR (HLG) clips.
 

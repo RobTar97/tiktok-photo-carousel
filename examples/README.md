@@ -21,6 +21,7 @@ examples/
     weekender.json       small mono captions and a two-photo diary stack
     dew.json             paired photos and positioned translucent labels
     reference-looks.json white-glow, cutout poster, studio and doodle layouts
+    dream-stack.json    pixel captions, photo windows and CRT scanlines
   renders/
     presets-loop.gif     looping 10-preset comparison on hallway.jpg (README)
     studio-loop.gif      live Playwright capture of the review studio (README)

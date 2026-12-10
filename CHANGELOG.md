@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add Dream Stack with offline DotGothic16 captions, a framed photo layout and an optional code-drawn CRT bezel.
+
 - Add After Dark, Cutout Press, Studio Manifesto and Doodle Diary with seven editable reference-led layouts, offline display fonts, and examples in the gallery.
 
 ## 3.2.0

@@ -94,7 +94,7 @@ def main():
          "--out", os.path.join(DECKS, "analysis.json")])
     print("renders")
     template_decks = ("templates-1", "templates-2", "templates-3", "sunlit",
-                      "together", "harvest", "weekender", "dew", "reference-looks")
+                      "together", "harvest", "weekender", "dew", "reference-looks", "dream-stack")
     for name in (*template_decks, "presets"):
         render(name)
     print("overviews")

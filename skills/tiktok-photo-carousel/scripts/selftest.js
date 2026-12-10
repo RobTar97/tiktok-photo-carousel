@@ -122,6 +122,7 @@ const TEMPLATES = [
   { template: "studio-photo", preset: "studio-manifesto", photo: "a.png", text: "Harbour // at dusk.", variant: "inset", pos: "middle" },
   { template: "cover-doodle-diary", preset: "doodle-diary", role: "cover", photo: "a.png", text: "A walk // at dusk", scrim: .85 },
   { template: "doodle-note", preset: "doodle-diary", photo: "b.png", text: "Stay a little", sub: "let the sky // change colour", variant: "tilted", scrim: .85 },
+  { template: "cover-dream-stack", preset: "dream-stack", role: "cover", photo: "a.png", text: "誰もいない // 通路", sub: "An empty corridor.", variant: "crt" },
 ];
 
 const PRESETS = fs.readdirSync(path.join(HERE, "presets")).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));

@@ -1,6 +1,6 @@
 ---
 name: tiktok-photo-carousel
-description: Create TikTok and Instagram photo-mode carousels from the user's photos and video clips. Includes nineteen style presets, fifty-three layouts, multi-platform canvases (9:16, 4:5, 3:4, 1:1), non-destructive film grades, interactive showcase gallery, frame extraction, code-drawn art, an upgraded review studio, and readability audits. Use for photo carousels, travel or tips slides, photo dumps, and text over real photography; does not generate or source stock/AI replacement imagery.
+description: Create TikTok and Instagram photo-mode carousels from the user's photos and video clips. Includes twenty style presets, fifty-four layouts, multi-platform canvases (9:16, 4:5, 3:4, 1:1), non-destructive film grades, interactive showcase gallery, frame extraction, code-drawn art, an upgraded review studio, and readability audits. Use for photo carousels, travel or tips slides, photo dumps, and text over real photography; does not generate or source stock/AI replacement imagery.
 license: MIT
 metadata:
   version: "3.2.0"
@@ -196,13 +196,13 @@ Do not post anything for the user.
 | `scripts/frames.py` | clips -> scene-diverse best frames (ffmpeg, HDR tone-mapped), `_frames.html` picker, `--around` beats |
 | `scripts/analyze.py` | photos -> palette, focus, `subjectBox`, `faceHint`, `bestBand`, `recommendedTemplates`, `suggestedGrade`, grids; upright resized copies |
 | `scripts/build.js` | deck.json -> self-contained carousel.html (`--format`, `pos: "auto"`, copy lint, `--watch` live reload) |
-| `scripts/gallery.js` | interactive filterable showcase of all 53 templates and 19 presets on any photo folder |
+| `scripts/gallery.js` | interactive filterable showcase of all 54 templates and 20 presets on any photo folder |
 | `scripts/apply-edits.js` | merges `edits.json` copy, visual tunes (`focus`, `zoom`, `scrim`, `grade`), annotation positions, and slide `order` into `deck.json` |
 | `scripts/export.js` | single or multi-platform export (`--formats`), `upload/`, cover, contact sheet, safe-zone report |
 | `scripts/audit.py` | format-aware contrast and size audit of the shipped pixels; `--fix` |
 | `scripts/selftest.js` | renders every template, preset, gallery, video grab and generator and checks them |
 | `html/templates.css` `engine.js` `art.js` `shell.html` | the engine and interactive review studio |
-| `presets/*.json` | the nineteen ready-made looks |
+| `presets/*.json` | the twenty ready-made looks |
 | `brand/` | brand kits |
 | `scripts/carousel.py` | legacy Pillow renderer - offline, text over photo only |
 

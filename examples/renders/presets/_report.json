@@ -25,7 +25,8 @@
     "16.jpg",
     "17.jpg",
     "18.jpg",
-    "19.jpg"
+    "19.jpg",
+    "20.jpg"
   ],
   "cover": "cover.jpg",
   "coverSlide": 1,
@@ -1297,6 +1298,27 @@
       "hasPhoto": true,
       "weight": "700",
       "text": "A WALKAT DUSK"
+    },
+    {
+      "holes": [],
+      "slide": 20,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-dream-stack",
+      "box": [
+        229,
+        438,
+        851,
+        682
+      ],
+      "color": "rgb(245, 246, 255)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 127,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "The quietcorridor"
     }
   ],
   "pageErrors": []

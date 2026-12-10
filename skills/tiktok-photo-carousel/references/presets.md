@@ -12,7 +12,7 @@ Every preset spends its boldness on **one signature element** and keeps the
 rest quiet. Run the readability audit on the actual photos: crop, scrim and
 copy placement can need adjustment even when a preset passes the demo checks.
 
-## The nineteen
+## The twenty
 
 | Preset | For | Signature |
 |---|---|---|
@@ -35,6 +35,7 @@ copy placement can need adjustment even when a preset passes the demo checks.
 | `cutout-press` | campaign covers, announcements, profiles | condensed black and burnt-orange type, warm paper and offset monochrome photo |
 | `studio-manifesto` | creative introductions, brand statements, architecture | stacked sentence-case type, cream paper and deep rust |
 | `doodle-diary` | photo walks, creator diaries, recaps | round butter-yellow type, powder-blue captions and hand-drawn details |
+| `dream-stack` | liminal photo diaries, dreamcore, bilingual photo stories | DotGothic16 pixel captions, a dark field and a framed photo with optional CRT scanlines |
 
 ## Choosing
 
