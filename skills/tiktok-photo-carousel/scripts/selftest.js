@@ -125,7 +125,7 @@ const TEMPLATES = [
   { template: "cover-dream-stack", preset: "dream-stack", role: "cover", photo: "a.png", text: "誰もいない // 通路", sub: "An empty corridor.", variant: "crt" },
   { preset: "creator-brief", role: "cover", template: "cover-creator-brief", photo: "a.png", text: "How I frame // a walk", kicker: "Framing notes", align: "center", scrim: .86 },
   { preset: "creator-brief", template: "creator-proof-panel", photo: "a.png", photos: ["a.png", "b.png"], text: "Find the // leading lines", sub: "Follow one line into the frame" },
-  { preset: "cutout-board", role: "cover", template: "cover-cutout-board", photos: ["cutout.png", "cutout.png"], variant: "cutouts", text: "Make a // photo board", kicker: "A collage exercise" },
+  { preset: "cutout-board", role: "cover", template: "cover-cutout-board", photos: ["cutout.png", "cutout.png", "cutout.png", "cutout.png"], variant: "cutouts", text: "Make a // photo board", kicker: "A collage exercise" },
   { preset: "cutout-board", template: "cutout-board", photos: ["a.png", "b.png"], text: "Start with // two lines", sub: "Both lines pull your eye forward" },
   { preset: "personal-journal", role: "cover", template: "cover-personal-journal", photo: "c.png", photos: ["c.png", "b.png"], text: "A note from // _a slower day_", kicker: "From my photo diary", scrim: .81 },
   { preset: "personal-journal", template: "journal-note", photo: "a.png", photos: ["a.png", "b.png"], variant: "notebook", text: "I took the // _long way_", sub: "There was time to notice the light", scrim: .92 },

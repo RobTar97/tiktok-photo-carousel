@@ -332,17 +332,23 @@
   ART["cover-cutout-board"] = ART["cutout-board"] = function (slide, s, deck) {
     var photos = (s.photos || [s.photo]).filter(Boolean).slice(0, 4);
     if (!photos.length) return;
+    var art = slide.querySelector(".layer-art");
     var collage = el("div", "board-photos");
     collage.dataset.count = photos.length;
     photos.forEach(function (p, i) {
       var img = el("img");
       img.src = src(deck, p);
       img.alt = "";
-      var f = (s.focuses && s.focuses[i]) || (i === 0 ? s.focus : null) || [0.5, 0.5];
-      img.style.objectPosition = (f[0] * 100) + "% " + (f[1] * 100) + "%";
+      var f = (s.focuses && s.focuses[i]) || (i === 0 ? s.focus : null);
+      if (f) img.style.objectPosition = (f[0] * 100) + "% " + (f[1] * 100) + "%";
       collage.appendChild(img);
     });
-    slide.querySelector(".layer-art").appendChild(collage);
+    art.appendChild(collage);
+    if (s.variant === "cutouts" && s.doodles !== false) {
+      var stationery = el("div", "board-stationery");
+      stationery.setAttribute("aria-hidden", "true");
+      art.appendChild(stationery);
+    }
   };
 
   /* Templates whose copy sits inside a card element. */

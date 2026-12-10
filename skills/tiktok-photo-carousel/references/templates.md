@@ -505,4 +505,8 @@ Use ` // ` for short intentional line breaks. See the
 | `cover-pop-archive` | Solid collectible cover, monochrome portrait, and code-drawn sticker shapes | `photo`, `text`, `sub?`, `bg?`, `variant: "cutout"?` |
 | `pop-archive` | Rectangular monochrome card on a replaceable colour ground | Same fields as `cover-pop-archive` |
 
+On Cutout Board, `variant: "cutouts"` keeps the original alpha edges and adds
+white outlines plus staggered placement. For four portraits, put the foreground
+subject second in `photos`. Set `doodles: false` to hide the paper stickers.
+
 See the [five runnable example decks](reference-styles.md#five-creator-and-editorial-references).

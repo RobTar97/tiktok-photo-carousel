@@ -1809,13 +1809,69 @@
 .board-photos img:nth-child(even) { transform: translateY(-6%) rotate(8deg); }
 .board-photos img:nth-child(3) { transform: translateY(5%) rotate(-3deg); }
 .board-photos[data-count="1"] img { width: 52%; }
-.slide[data-variant="cutouts"] .board-photos img {
-  object-fit: contain; object-position: bottom;
-  border: 0; border-radius: 0; box-shadow: none;
-  filter: drop-shadow(4px 0 #fff) drop-shadow(-4px -3px #fff) drop-shadow(0 10px 12px #29304430);
-}
 .slide[data-template="cutout-board"] .board-photos {
   inset-inline: 10%;
+}
+.slide[data-variant="cutouts"] .board-photos {
+  inset: var(--board-photo-top) -5% -6%;
+  display: block;
+}
+.slide[data-variant="cutouts"] .board-photos img {
+  position: absolute; left: var(--cutout-x, 22%); bottom: var(--cutout-lift, 0%);
+  width: var(--cutout-width, 56%); height: 100%; margin: 0;
+  z-index: var(--cutout-layer, 1);
+  object-fit: contain; object-position: center bottom;
+  border: 0; border-radius: 0; box-shadow: none;
+  transform: rotate(var(--cutout-angle, 0deg)); transform-origin: 50% 80%;
+  filter: drop-shadow(4px 0 #fff) drop-shadow(-4px 0 #fff)
+    drop-shadow(0 -4px #fff) drop-shadow(0 7px 9px #29304434);
+}
+.slide[data-variant="cutouts"] .board-photos[data-count="2"] img:nth-child(1) {
+  --cutout-x: 5%; --cutout-angle: -7deg;
+}
+.slide[data-variant="cutouts"] .board-photos[data-count="2"] img:nth-child(2) {
+  --cutout-x: 40%; --cutout-angle: 5deg; --cutout-layer: 2;
+}
+.slide[data-variant="cutouts"] .board-photos[data-count="3"] img,
+.slide[data-variant="cutouts"] .board-photos[data-count="4"] img {
+  --cutout-width: 45%;
+}
+.slide[data-variant="cutouts"] .board-photos[data-count="3"] img:nth-child(1) {
+  --cutout-x: -2%; --cutout-angle: -5deg; --cutout-lift: 3%;
+}
+.slide[data-variant="cutouts"] .board-photos[data-count="3"] img:nth-child(2) {
+  --cutout-x: 28%; --cutout-layer: 3; --cutout-angle: -3deg;
+}
+.slide[data-variant="cutouts"] .board-photos[data-count="3"] img:nth-child(3) {
+  --cutout-x: 59%; --cutout-angle: 6deg; --cutout-lift: 6%;
+}
+.slide[data-variant="cutouts"] .board-photos[data-count="4"] img:nth-child(1) {
+  --cutout-x: -7%; --cutout-angle: -6deg; --cutout-lift: 6%;
+}
+.slide[data-variant="cutouts"] .board-photos[data-count="4"] img:nth-child(2) {
+  --cutout-x: 15%; --cutout-layer: 3; --cutout-angle: -4deg;
+}
+.slide[data-variant="cutouts"] .board-photos[data-count="4"] img:nth-child(3) {
+  --cutout-x: 39%; --cutout-angle: 6deg; --cutout-lift: 8%;
+}
+.slide[data-variant="cutouts"] .board-photos[data-count="4"] img:nth-child(4) {
+  --cutout-x: 66%; --cutout-layer: 2; --cutout-angle: 5deg; --cutout-lift: 3%;
+}
+.board-stationery { position: absolute; inset: 0; pointer-events: none; }
+.board-stationery::before,
+.board-stationery::after {
+  content: ""; position: absolute;
+  top: max(calc(var(--safe-t) + 5px), calc(var(--board-copy-top) - 76px));
+  box-shadow: 0 3px 10px #23344a17;
+}
+.board-stationery::before {
+  left: 12%; width: 104px; height: 77px; transform: rotate(-12deg);
+  border: 8px solid #fffefa;
+  background: repeating-linear-gradient(#e5ecf1 0 10px, #f4f7f7 10px 17px);
+}
+.board-stationery::after {
+  right: 13%; width: 93px; height: 66px; transform: rotate(11deg);
+  background: #f9fdff; border: 2px solid #b6c9de; border-top: 11px solid #4a7bbb;
 }
 .slide:is([data-template="cover-cutout-board"], [data-template="cutout-board"]):not([data-doodles="off"]) .layer-art::before {
   content: ""; position: absolute; top: calc(var(--board-photo-top) - 29px); left: 7%;
@@ -3326,17 +3382,23 @@ body {
   ART["cover-cutout-board"] = ART["cutout-board"] = function (slide, s, deck) {
     var photos = (s.photos || [s.photo]).filter(Boolean).slice(0, 4);
     if (!photos.length) return;
+    var art = slide.querySelector(".layer-art");
     var collage = el("div", "board-photos");
     collage.dataset.count = photos.length;
     photos.forEach(function (p, i) {
       var img = el("img");
       img.src = src(deck, p);
       img.alt = "";
-      var f = (s.focuses && s.focuses[i]) || (i === 0 ? s.focus : null) || [0.5, 0.5];
-      img.style.objectPosition = (f[0] * 100) + "% " + (f[1] * 100) + "%";
+      var f = (s.focuses && s.focuses[i]) || (i === 0 ? s.focus : null);
+      if (f) img.style.objectPosition = (f[0] * 100) + "% " + (f[1] * 100) + "%";
       collage.appendChild(img);
     });
-    slide.querySelector(".layer-art").appendChild(collage);
+    art.appendChild(collage);
+    if (s.variant === "cutouts" && s.doodles !== false) {
+      var stationery = el("div", "board-stationery");
+      stationery.setAttribute("aria-hidden", "true");
+      art.appendChild(stationery);
+    }
   };
 
   /* Templates whose copy sits inside a card element. */

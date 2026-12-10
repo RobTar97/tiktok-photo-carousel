@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refine the Cutout Board transparent-photo variant with one- to four-subject arrangements, foreground layering, and code-drawn paper stickers.
+
 - Add Creator Brief, Cutout Board, Personal Journal, Studio Index and Pop Archive with ten editable layouts and demo decks.
 
 - Add Dream Stack with offline DotGothic16 captions, a framed photo layout and an optional code-drawn CRT bezel.

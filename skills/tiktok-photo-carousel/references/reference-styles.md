@@ -273,8 +273,12 @@ the density of decoration. The example decks use code-drawn demo images.
 | Studio Index | Dark interview editorial, coloured serif type, inset photography and fine corner rules | [Studio Index](../../../examples/decks/studio-index.json) |
 | Pop Archive | Pastel and bright collectible cards, monochrome portraits and simple sticker shapes | [Pop Archive](../../../examples/decks/pop-archive.json) |
 
-For Cutout Board, set `variant: "cutouts"` with up to four transparent PNGs in
-`photos`. Standard photos use white print borders. Pop Archive accepts a
+For Cutout Board, set `variant: "cutouts"` with up to four tightly cropped
+transparent PNGs in `photos`. Use similarly cropped subjects for a strong
+group portrait. The four-image arrangement places the second subject in front
+and staggers the other figures behind it. Prepare alpha masks locally and keep
+source photos, masks, and private previews out of the published examples.
+Standard photos use white print borders. Pop Archive accepts a
 single transparent PNG with `variant: "cutout"` and lets you set the paper colour
 with `bg`. Use a local alpha mask or an existing cutout to keep the original
 photo pixels. Set `doodles: false` to hide the stationery and sticker marks.
