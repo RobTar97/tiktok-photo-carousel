@@ -1,0 +1,24 @@
+{
+  "name": "doodle-diary",
+  "label": "Doodle Diary",
+  "signature": "Butter-yellow rounded lettering, powder-blue paper notes and hand-drawn marks over candid photos.",
+  "theme": {
+    "display": "'Carousel Fredoka', system-ui, sans-serif",
+    "text": "'Carousel Inter', system-ui, sans-serif",
+    "mono": "'Carousel Space Mono', ui-monospace, monospace",
+    "displayWeight": 700,
+    "sizeMax": 160,
+    "bg": "#29231E",
+    "ink": "#FFF0AA",
+    "inkDark": "#2B3839",
+    "accent": "#CEE7E9",
+    "grain": 0.045,
+    "vignette": 0.15,
+    "highlight": "plain"
+  },
+  "art": {},
+  "templates": [
+    "cover-doodle-diary",
+    "doodle-note"
+  ]
+}

@@ -51,7 +51,7 @@ studio, and - if ffmpeg is present - extracts scenes and `--around` neighbor
 beats from a clip. It ends with:
 
 ```
-OK - 372 slides, 54 template cases, 15 presets, 21 generators
+OK - 447 slides, 61 template cases, 19 presets, 21 generators
 ```
 
 ## 4. Make a carousel
@@ -66,7 +66,7 @@ The short version:
 1. One round of questions: platform (`tiktok-9x16`, `ig-4x5`, `ig-3x4`, `square-1x1`), niche, goal, language, number of slides.
 2. It picks the best frames and photos (`--around` if you need tight video timing) and shows you three scored hooks.
 3. A **concept board** opens in your browser - the same opening slides in
-   three styles. You pick one (or browse all 46 × 15 locally with `npm run gallery`).
+   three styles. You pick one (or browse all templates and presets locally with `npm run gallery`).
 4. The **studio** opens with the full deck. Press **P** to watch it in motion,
    **W** for swipe strip, **F** to pan photo crops or pick film grades, **G**
    for `1:1`/`3:4` cover crop preview, **C** for TikTok/IG UI, **E** to edit

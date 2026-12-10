@@ -170,6 +170,34 @@
 
   ART["cover-word"] = ART["cover-split"] = ART["cover-frame"] = ART["cover"];
 
+  function editorialDoodles(slide, s) {
+    if (s.doodles === false) return;
+    var diary = slide.dataset.template === "cover-doodle-diary" || slide.dataset.template === "doodle-note";
+    var namespace = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(namespace, "svg");
+    svg.setAttribute("class", "editorial-doodles");
+    svg.setAttribute("viewBox", "0 0 1080 1350");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    var paths = diary ? [
+      "M88 870q-19 32 16 44q27 6 19-15q-13-24-40 16q-12 24-15 53m-12-23 12 23 19-17",
+      "M883 449l86-37-52 57-8 28-12-34-14-14m14 14 72-51m-42 82 23 9m-28 7 14 12",
+      "M822 998q9 36 42 37q-32 7-37 38q-8-29-37-36q31-7 32-39m65 56v32m-16-16h32",
+    ] : [
+      "M805-8C713 128 997 97 993 218S759 290 832 390s235-22 244 117M871-6c-100 114 140 88 109 236s-211 47-154 138 185 8 254 74",
+      "M992 466q5 28 32 33q-27 5-32 32q-5-27-32-32q27-5 32-33m-39 50v29m-14-15h29",
+      "M-16 1048c198-88 251 52 143 100S-42 1064 26 1177s163 66 213 187M0 1163c63-19 111 96 195 118",
+    ];
+    paths.forEach(function (d) {
+      var path = document.createElementNS(namespace, "path");
+      path.setAttribute("d", d);
+      svg.appendChild(path);
+    });
+    slide.querySelector(".layer-art").appendChild(svg);
+  }
+
+  ART["cover-glow-type"] = ART["glow-type"] = ART["cover-doodle-diary"] = ART["doodle-note"] = editorialDoodles;
+
   // Reference-led travel layouts: flowing edge lines leave the copy clear.
   // These are decorative, not arrows asserting a location in the photograph.
   function sunlitArt(slide, s) {
@@ -496,9 +524,10 @@
     // centred covers use a smooth center band so edges stay luminous.
     var footCopy = { "index-card": 1, "film-strip": 1, "diary-stack": 1, "inset-editorial": 1 };
     var centerCopy = { "cover": 1, "cover-italic": 1, "cover-diary": 1, "soft-close": 1, "photo-close": 1 };
+    var fullCopy = { "cover-word": 1, "cover-doodle-diary": 1 };
     var edgesCopy = { "numbered-moment": 1, "diary-note": 1, "numbered-editorial": 1 };
     scrim.dataset.dir = s.scrimDir || (
-      s.template === "cover-word" ? "full" :
+      fullCopy[s.template] ? "full" :
       centerCopy[s.template] ? "center" :
       edgesCopy[s.template] ? "edges" :
       (slide.dataset.pos === "lower" || footCopy[s.template] ? "bottom" : "top")
@@ -532,6 +561,10 @@
       inner.appendChild(el("h2", "headline", posterLines(s.text).map(function (l) {
         return '<span class="ln">' + markup(l) + "</span>";
       }).join("")));
+    } else if (s.text && slide.dataset.template === "cover-cutout-poster") {
+      inner.appendChild(el("h2", "headline", String(s.text).split(" // ").map(function (line) {
+        return '<span class="poster-line">' + markup(line) + "</span>";
+      }).join("<br>")));
     } else if (s.text && slide.dataset.template === "native-caption") {
       inner.appendChild(el("h2", "headline", s.text.split(" // ").map(function (line) {
         return '<span class="native-line">' + markup(line) + "</span>";
@@ -540,7 +573,7 @@
       inner.appendChild(el("h2", "headline", markup(s.text)));
     }
     if (s.sub) inner.appendChild(el("p", "sub",
-      /^(cover-brush|collage-right|collage-foot)$/.test(slide.dataset.template)
+      /^(cover-brush|collage-right|collage-foot|doodle-note)$/.test(slide.dataset.template)
         ? String(s.sub).split(" // ").map(function (line) { return '<span class="paper-label">' + esc(line) + '</span>'; }).join("<br>")
         : markup(s.sub)));
     if (slide.dataset.template === "spec-card" && Array.isArray(s.specs) && s.specs.length) {
@@ -657,6 +690,29 @@
     }
   }
 
+  // Preserve the alternating wide and narrow lines of the cutout poster.
+  // Fit each line by ink width, then scale the stack to the profile crop.
+  function fitCutoutPoster(slide) {
+    var box = slide.querySelector(".type-box");
+    var type = slide.querySelector(".layer-type");
+    var lines = Array.from(box.querySelectorAll(".poster-line"));
+    if (!lines.length) return;
+    var bs = getComputedStyle(box), ts = getComputedStyle(type);
+    var width = box.clientWidth - parseFloat(bs.paddingRight);
+    var height = type.clientHeight - parseFloat(ts.paddingTop) - parseFloat(ts.paddingBottom);
+    var sizes = lines.map(function (line, i) {
+      line.style.fontSize = "100px";
+      var fraction = parseFloat(getComputedStyle(line).getPropertyValue("--poster-line-width")) || (i % 2 ? 0.73 : 1);
+      return Math.min(330, Math.floor(100 * width * fraction / Math.max(1, line.scrollWidth)));
+    });
+    function setSizes(ratio) {
+      lines.forEach(function (line, i) { line.style.fontSize = Math.floor(sizes[i] * ratio) + "px"; });
+    }
+    setSizes(1);
+    if (box.offsetHeight > height) setSizes(height / box.offsetHeight * 0.98);
+    if (lines.some(function (line) { return parseFloat(line.style.fontSize) < 48; })) slide.dataset.tooLong = "1";
+  }
+
   /* How many lines a headline should take: a short hook on three lines reads
      as "This / isn't a / render". Prefer a slightly smaller size that keeps
      the words together. */
@@ -673,6 +729,7 @@
 
   function autofit(slide, s, deck) {
     if (s.template === "cover-word") return fitPoster(slide);
+    if (s.template === "cover-cutout-poster") return fitCutoutPoster(slide);
     fitBox(slide, s, deck);
     // Fewer, fuller lines: only for Latin copy the author did not break by
     // hand, and never below 72% of the fitted size or the floor.
@@ -704,7 +761,8 @@
 
     var min = s.sizeMin || t.sizeMin || 48;   // TikTok headline floor
     var defaultMax = SCALE_MAX[slide.dataset.scale] || 132;
-    var max = s.size || (s.scaleMode ? defaultMax : (TEMPLATE_SCALE[s.template] ? defaultMax : (t.sizeMax || defaultMax)));
+    var layoutMax = parseFloat(cs.getPropertyValue("--layout-size-max"));
+    var max = s.size || (s.scaleMode || TEMPLATE_SCALE[s.template] ? defaultMax : (t.sizeMax || layoutMax || defaultMax));
 
     function fits(px) {
       slide.style.setProperty("--fs", px + "px");
@@ -855,13 +913,13 @@
         ];
       };
       slide.querySelectorAll(
-        ".headline, .headline mark, .native-line, .sub, .kicker, .ribbon-label, .paper-label, .spec-label, .spec-value, .annotation, .cta, .counter, .edge-label, figcaption"
+        ".headline, .headline mark, .poster-line, .native-line, .sub, .kicker, .ribbon-label, .paper-label, .spec-label, .spec-value, .annotation, .cta, .counter, .edge-label, figcaption"
       ).forEach(function (node) {
           // Each ribbon / native pill has its own solid ground; the parent includes gaps
           // exposing the photo and would report false contrast failures.
           if (node.classList.contains("kicker") && node.querySelector(".ribbon-label")) return;
           if (node.classList.contains("sub") && node.querySelector(".paper-label")) return;
-          if (node.classList.contains("headline") && node.querySelector(".native-line")) return;
+          if (node.classList.contains("headline") && node.querySelector(".native-line, .poster-line")) return;
           var r = node.getBoundingClientRect();
           if (!r.width || !r.height) return;
           var cs = getComputedStyle(node);
@@ -880,7 +938,7 @@
             slide: i + 1,
             el: node.tagName === "MARK"
               ? "highlight"
-              : (node.classList.contains("ribbon-label") ? "kicker" : node.classList.contains("paper-label") ? "sub" : node.classList.contains("native-line") ? "headline" : (node.className.split(" ")[0] || node.tagName.toLowerCase())),
+              : (node.classList.contains("ribbon-label") ? "kicker" : node.classList.contains("paper-label") ? "sub" : node.matches(".native-line, .poster-line") ? "headline" : (node.className.split(" ")[0] || node.tagName.toLowerCase())),
             role: slide.dataset.role,
             template: slide.dataset.template,
             // canvas pixels, so the audit can index straight into the PNG

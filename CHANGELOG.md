@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add After Dark, Cutout Press, Studio Manifesto and Doodle Diary with seven editable reference-led layouts, offline display fonts, and examples in the gallery.
+
 ## 3.2.0
 
 Major engine, template, studio, gallery, and pipeline upgrade (still 100% real user photos, video frames, and code-drawn art — zero AI imagery). Also rolls up the five reference-led families (`Sunlit`, `Together`, `Harvest`, `Weekender`, `Dew`) alongside:

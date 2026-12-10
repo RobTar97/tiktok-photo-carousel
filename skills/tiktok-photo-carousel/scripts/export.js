@@ -132,7 +132,7 @@ async function exportHtml(browser, htmlPath, outDir) {
   await page.addStyleTag({
     content:
       ".headline,.headline mark,.headline em,.native-line,.sub,.kicker,.cta,.counter,.edge-label," +
-      ".swipe,.note-bar,.spec-label,.spec-value,figcaption,.annotation{" +
+      ".swipe,.note-bar,.spec-label,.spec-value,figcaption,.annotation,.paper-label{" +
       "color:transparent!important;text-shadow:none!important;" +
       "-webkit-text-stroke-color:transparent!important}",
   });

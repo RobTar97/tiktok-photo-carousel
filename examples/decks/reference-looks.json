@@ -1,0 +1,103 @@
+{
+  "title": "Four reference-led looks",
+  "photos": "../photos",
+  "board": true,
+  "slides": [
+    {
+      "preset": "after-dark",
+      "role": "cover",
+      "template": "cover-glow-type",
+      "photo": "sunset.jpg",
+      "kicker": "At the shore",
+      "text": "THE LAST // LIGHT",
+      "align": "center",
+      "scrim": 0.7
+    },
+    {
+      "preset": "after-dark",
+      "template": "glow-type",
+      "photo": "sunset.jpg",
+      "kicker": "Just before dusk",
+      "text": "*GOLD* HOUR",
+      "sub": "By the water",
+      "variant": "outline",
+      "pos": "lower",
+      "scrim": 0.73
+    },
+    {
+      "preset": "cutout-press",
+      "role": "cover",
+      "template": "cover-cutout-poster",
+      "photo": "hallway.jpg",
+      "text": "WHAT // DO YOU // *SEE* // WHEN YOU // LOOK UP?",
+      "focus": [
+        0.5,
+        0.8
+      ],
+      "zoom": 1.16,
+      "scrim": 0.84
+    },
+    {
+      "preset": "studio-manifesto",
+      "role": "cover",
+      "template": "cover-studio-type",
+      "kicker": "Light study",
+      "text": "Look up. // Look *again.*",
+      "sub": "A closer look at the lines overhead."
+    },
+    {
+      "preset": "studio-manifesto",
+      "template": "studio-photo",
+      "photo": "hallway.jpg",
+      "kicker": "Inside",
+      "text": "Light at // the far end.",
+      "pos": "middle",
+      "scrim": 0.78
+    },
+    {
+      "preset": "studio-manifesto",
+      "template": "studio-photo",
+      "photo": "hallway.jpg",
+      "variant": "inset",
+      "text": "A door // into // the light.",
+      "pos": "middle"
+    },
+    {
+      "preset": "studio-manifesto",
+      "template": "cover-studio-type",
+      "variant": "rust",
+      "text": "Then follow // the light // outside.",
+      "sub": "The bay is the next frame."
+    },
+    {
+      "preset": "doodle-diary",
+      "role": "cover",
+      "template": "cover-doodle-diary",
+      "photo": "sunset.jpg",
+      "text": "A WALK // BY THE BAY",
+      "align": "center",
+      "kicker": "Evening diary",
+      "scrim": 0.77
+    },
+    {
+      "preset": "doodle-diary",
+      "template": "doodle-note",
+      "photo": "sea.jpg",
+      "variant": "tilted",
+      "pos": "upper",
+      "align": "center",
+      "text": "TAKE A // BREATHER",
+      "sub": "pause at // the shoreline",
+      "scrim": 0.82
+    },
+    {
+      "preset": "doodle-diary",
+      "template": "doodle-note",
+      "photo": "sea.jpg",
+      "pos": "lower",
+      "text": "LOOK OUT",
+      "sub": "watch the water // meet the sky",
+      "scrim": 0.82
+    }
+  ]
+}

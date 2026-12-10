@@ -56,7 +56,7 @@ past about 10; the build warns above 12.
 
 ### What if I do not like any of the three directions?
 
-Say so. Ask for a mix ("A's type with C's colours"), browse all 46 × 15
+Say so. Ask for a mix ("A's type with C's colours"), browse all templates and presets
 combinations locally in `examples/gallery.html` (`npm run gallery`), or supply
 your own reference slideshows to extract a custom preset via the
 [Style-DNA schema](../skills/tiktok-photo-carousel/references/reference-styles.md#style-dna-reference-schema).

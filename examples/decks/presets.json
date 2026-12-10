@@ -150,6 +150,46 @@
       "text": "This hallway *never* ends",
       "sub": "or it just feels that way",
       "scrim": 0.86
+    },
+    {
+      "group": "after-dark",
+      "preset": "after-dark",
+      "role": "cover",
+      "template": "cover-glow-type",
+      "photo": "hallway.jpg",
+      "text": "THE LAST // LIGHT",
+      "kicker": "Look up",
+      "align": "center",
+      "scrim": 0.77
+    },
+    {
+      "group": "cutout-press",
+      "preset": "cutout-press",
+      "role": "cover",
+      "template": "cover-cutout-poster",
+      "photo": "hallway.jpg",
+      "text": "WHAT // DO YOU // *SEE* // WHEN YOU // LOOK UP?",
+      "scrim": 0.97
+    },
+    {
+      "group": "studio-manifesto",
+      "preset": "studio-manifesto",
+      "role": "cover",
+      "template": "studio-photo",
+      "photo": "hallway.jpg",
+      "text": "Look up. // Look again.",
+      "pos": "middle",
+      "scrim": 0.8
+    },
+    {
+      "group": "doodle-diary",
+      "preset": "doodle-diary",
+      "role": "cover",
+      "template": "cover-doodle-diary",
+      "photo": "hallway.jpg",
+      "text": "A WALK // AT DUSK",
+      "align": "center",
+      "scrim": 0.82
     }
   ]
 }

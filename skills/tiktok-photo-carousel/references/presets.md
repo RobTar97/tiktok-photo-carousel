@@ -12,7 +12,7 @@ Every preset spends its boldness on **one signature element** and keeps the
 rest quiet. Run the readability audit on the actual photos: crop, scrim and
 copy placement can need adjustment even when a preset passes the demo checks.
 
-## The fifteen
+## The nineteen
 
 | Preset | For | Signature |
 |---|---|---|
@@ -31,6 +31,10 @@ copy placement can need adjustment even when a preset passes the demo checks.
 | `together` | dates, shared activities, slow weekends | pale butter-yellow italic titles, small sans-serif numbering, low captions and a parenthetical close; [reference](reference-styles.md#together--date-ideas-reference) |
 | `sunlit` | warm travel diaries, island guides, food | cream serif titles, yellow italic ribbons and wandering edge lines; [reference and layouts](reference-styles.md) |
 | `atlas` | premium travel, hotels, food | a rotating text badge, the highlighted word in italic brass, a condensed serif |
+| `after-dark` | fashion, architecture, nightlife | white display capitals, soft glow, restrained edge linework |
+| `cutout-press` | campaign covers, announcements, profiles | condensed black and burnt-orange type, warm paper and offset monochrome photo |
+| `studio-manifesto` | creative introductions, brand statements, architecture | stacked sentence-case type, cream paper and deep rust |
+| `doodle-diary` | photo walks, creator diaries, recaps | round butter-yellow type, powder-blue captions and hand-drawn details |
 
 ## Choosing
 

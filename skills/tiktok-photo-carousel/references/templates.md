@@ -1,6 +1,6 @@
 # Templates
 
-Forty-six composition archetypes across covers, editorial photography,
+Fifty-three composition archetypes across covers, editorial photography,
 multi-frame sequences, spec cards, native pills, and photo closers. A template
 decides the **layout** of a slide, not its font. Fonts, colour and code-drawn
 art come from the preset and theme, so every template in a deck still looks
@@ -14,9 +14,9 @@ people by slide 3.
 
 | Slide | Job | Reach for |
 |---|---|---|
-| 1 | Stop the thumb, and survive the grid crop | **`cover`**, **`cover-word`**, **`cover-split`**, **`cover-frame`**, **`cover-ribbon`**, **`cover-italic`**, **`cover-brush`**, **`cover-diary`**, **`cover-routine`** |
-| 2..n-1 | Editorial single photo | `editorial-split`, `whisper-editorial`, `numbered-editorial`, `inset-editorial`, `index-card`, `caption-bar`, `arch-window`, `diagonal-split` |
-| 2..n-1 | Native / candid feed voice | `native-caption`, `notes-card`, `frosted-card`, `spec-card`, `diary-note`, `diary-stack` |
+| 1 | Stop the thumb and survive the grid crop | `cover`, `cover-word`, `cover-split`, `cover-frame`, `cover-ribbon`, `cover-italic`, `cover-brush`, `cover-diary`, `cover-routine`, `cover-glow-type`, `cover-cutout-poster`, `cover-studio-type`, `cover-doodle-diary` |
+| 2..n-1 | Editorial single photo | `editorial-split`, `whisper-editorial`, `numbered-editorial`, `inset-editorial`, `index-card`, `caption-bar`, `arch-window`, `diagonal-split`, `glow-type`, `studio-photo` |
+| 2..n-1 | Native / candid feed voice | `native-caption`, `notes-card`, `frosted-card`, `spec-card`, `diary-note`, `diary-stack`, `doodle-note` |
 | any | Video stills / photo sequences | `triptych-strip`, `contact-sheet`, `film-strip`, `bento`, `compare`, `seamless-pan` |
 | any | A line worth hearing | `quote-pull` |
 | n-1 | The payoff | `polaroid-stack`, `full-bleed-hook`, `sticker-chaos` |
@@ -464,3 +464,17 @@ One wide landscape photo (`aspect >= 1.5`) sliced cleanly across adjacent
 swipe slides with exact pixel alignment.
 
 Fields: `photo`, `pan` (`left` | `right` for 2-up, or `left-3` | `mid` | `right-3` for 3-up), `focus?`, `text`, `sub?`
+
+## 47–53. Editorial covers and photo stories
+
+| Template | Composition | Fields |
+|---|---|---|
+| `cover-glow-type` | Upper white headline, compact kicker, muted full-bleed photo | `photo`, `text`, `kicker?`, `align?`, `doodles?` |
+| `glow-type` | The same typography with upper, middle or lower placement | `photo`, `text`, `kicker?`, `sub?`, `pos?`, `variant: "outline"?` |
+| `cover-cutout-poster` | Condensed, individually fitted poster lines over warm paper beside a monochrome photo | `photo`, `text`, `focus?`, `variant: "cutout"?` |
+| `cover-studio-type` | Tight sentence-case headline on warm paper or rust | `text`, `kicker?`, `sub?`, `variant: "rust"?` |
+| `studio-photo` | Muted photo with cream type, or a right-edge photo beside paper | `photo`, `text`, `kicker?`, `sub?`, `pos?`, `variant: "inset"?` |
+| `cover-doodle-diary` | Round butter-yellow lettering and hand-drawn detail over photography | `photo`, `text`, `kicker?`, `align?`, `doodles?` |
+| `doodle-note` | Positioned diary headline, powder-blue caption strips and optional tilt | `photo`, `text`, `sub?`, `pos?`, `align?`, `doodles?`, `variant: "tilted"?` |
+
+See [reference styles](reference-styles.md#four-editorial-reference-styles) for the preset names and authoring examples.

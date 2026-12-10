@@ -1,0 +1,21 @@
+{
+  "name": "cutout-press",
+  "label": "Cutout Press",
+  "signature": "Condensed black and orange headlines on warm paper, with a monochrome offset subject.",
+  "theme": {
+    "display": "'Carousel Anton', Impact, sans-serif",
+    "text": "'Carousel Inter', system-ui, sans-serif",
+    "displayWeight": 400,
+    "bg": "#FAEEDF",
+    "paper": "#FAEEDF",
+    "inkDark": "#130E0B",
+    "accent": "#A83209",
+    "grain": 0.07,
+    "vignette": 0,
+    "highlight": "plain"
+  },
+  "art": {},
+  "templates": [
+    "cover-cutout-poster"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "studio-manifesto",
+  "label": "Studio Manifesto",
+  "signature": "Oversized sentence-case type across cream, oxblood and muted photography.",
+  "theme": {
+    "display": "'Carousel Inter', system-ui, sans-serif",
+    "text": "'Carousel Inter', system-ui, sans-serif",
+    "serif": "Georgia, serif",
+    "displayWeight": 900,
+    "sizeMax": 179,
+    "paper": "#F3EBDF",
+    "bg": "#201A16",
+    "block": "#812C1A",
+    "ink": "#FFF5E2",
+    "inkDark": "#401215",
+    "accent": "#8C2F1B",
+    "grain": 0.025,
+    "vignette": 0.08,
+    "highlight": "plain"
+  },
+  "art": {},
+  "templates": [
+    "cover-studio-type",
+    "studio-photo"
+  ]
+}

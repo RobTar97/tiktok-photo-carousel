@@ -57,7 +57,7 @@ overrides it. Layering, lowest first: **preset < brand kit < theme < slide**.
 ```jsonc
 {
   "role": "cover",                // cover | build | payoff | cta
-  "template": "cover",            // see templates.md (46 layouts)
+  "template": "cover",            // see templates.md (53 layouts)
   "photo": "IMG_4472.jpeg",       // a file in the photos folder
   "photos": ["a.jpg", "b.jpg"],   // film-strip, polaroid-stack, compare, bento, triptych-strip, contact-sheet, inset-editorial
 
@@ -111,7 +111,7 @@ overrides it. Layering, lowest first: **preset < brand kit < theme < slide**.
 
 ### Copy markup
 
-- `*word*` renders as a highlight. **One per slide.**
+- `*word*` renders as a highlight. Use one per slide, or up to two on Cutout Press with `variant: "cutout"`.
 - `_word_` renders in inline italic (`theme.serif`).
 - ` // ` (spaces both sides) forces a line break. Always use it in Japanese.
 - Brush/collage templates use plain-text `sub` labels with ` // ` breaks; asterisks stay literal.

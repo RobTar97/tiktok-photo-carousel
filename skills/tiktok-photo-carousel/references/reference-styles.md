@@ -239,6 +239,27 @@ images.
 
 ---
 
+## Four editorial reference styles
+
+Four user-supplied screenshots informed these presets. The example deck uses
+the repository's demo photography. The exact source typefaces are unknown.
+Inter, Anton, Fredoka and Space Mono ship with the skill and are embedded in
+the studio export for these presets.
+
+| Preset | Reference cues | How to use it |
+|---|---|---|
+| `after-dark` | Muted full-bleed photography, bright white headlines, small supporting capitals and fine edge flourishes | Start with `cover-glow-type`. Move copy with `pos` on `glow-type`. Use `variant: "outline"` and mark a word with asterisks for outlined emphasis. |
+| `cutout-press` | Warm cream paper, tilted condensed black and orange type, monochrome subject with an orange offset edge | Use `cover-cutout-poster` with 3–6 lines separated by ` // `. For a silhouette, supply a tightly cropped transparent PNG as `photo` and set `variant: "cutout"`. This version lets the figure bleed off the lower edge and supports two orange accents. On six-line covers, put a short word on line four to leave room for the portrait. Other photos sit in a rounded window. |
+| `studio-manifesto` | Large sentence-case type, oxblood on cream paper, cream on rust and dark photography | Use `cover-studio-type` for paper or set `variant: "rust"`. Use `studio-photo` for full bleed or `variant: "inset"` for a photo on the right. Asterisks circle one word. |
+| `doodle-diary` | Butter-yellow rounded capitals, blue caption strips, arrows, sparkles and candid photos | Start with `cover-doodle-diary`. Use `doodle-note` for paper strips in `sub` and `variant: "tilted"` for a slight headline angle. Set `doodles: false` when the frame calls for less detail. |
+
+Use the [runnable deck](../../../examples/decks/reference-looks.json) to try
+all seven layouts and their variants. The studio keeps `text`, `kicker` and
+`sub` editable. Export and audit the real photo crop in the intended format.
+For a Cutout Press silhouette, use an existing transparent photo or mask the
+original photo locally so the visible pixels come from the source. Keep the
+template workflow free of image-generation models.
+
 ## Style-DNA Reference Schema
 
 When a user supplies real-world carousel or slideshow screenshots later, extract

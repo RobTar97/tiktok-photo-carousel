@@ -21,7 +21,11 @@
     "12.jpg",
     "13.jpg",
     "14.jpg",
-    "15.jpg"
+    "15.jpg",
+    "16.jpg",
+    "17.jpg",
+    "18.jpg",
+    "19.jpg"
   ],
   "cover": "cover.jpg",
   "coverSlide": 1,
@@ -1076,6 +1080,223 @@
       "hasPhoto": true,
       "weight": "500",
       "text": "or it just feels that way"
+    },
+    {
+      "holes": [],
+      "slide": 16,
+      "el": "kicker",
+      "role": "cover",
+      "template": "cover-glow-type",
+      "box": [
+        396,
+        450,
+        543,
+        487
+      ],
+      "color": "rgb(255, 255, 255)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 34,
+      "scrim": 0.77,
+      "hasPhoto": true,
+      "weight": "700",
+      "text": "Look up"
+    },
+    {
+      "holes": [],
+      "slide": 16,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-glow-type",
+      "box": [
+        76,
+        495,
+        864,
+        1003
+      ],
+      "color": "rgb(255, 255, 255)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 186,
+      "scrim": 0.77,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "THE LASTLIGHT"
+    },
+    {
+      "holes": [],
+      "slide": 17,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-cutout-poster",
+      "box": [
+        80,
+        482,
+        654,
+        746
+      ],
+      "color": "rgb(19, 14, 11)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 276,
+      "scrim": 0.97,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "WHAT"
+    },
+    {
+      "holes": [],
+      "slide": 17,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-cutout-poster",
+      "box": [
+        90,
+        728,
+        503,
+        886
+      ],
+      "color": "rgb(19, 14, 11)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 161,
+      "scrim": 0.97,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "DO YOU"
+    },
+    {
+      "holes": [
+        [
+          96,
+          868,
+          525,
+          1173
+        ]
+      ],
+      "slide": 17,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-cutout-poster",
+      "box": [
+        96,
+        868,
+        525,
+        1173
+      ],
+      "color": "rgb(19, 14, 11)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 330,
+      "scrim": 0.97,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "SEE"
+    },
+    {
+      "holes": [],
+      "slide": 17,
+      "el": "highlight",
+      "role": "cover",
+      "template": "cover-cutout-poster",
+      "box": [
+        96,
+        868,
+        525,
+        1173
+      ],
+      "color": "rgb(168, 50, 9)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 330,
+      "scrim": 0.97,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "SEE"
+    },
+    {
+      "holes": [],
+      "slide": 17,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-cutout-poster",
+      "box": [
+        109,
+        1155,
+        515,
+        1270
+      ],
+      "color": "rgb(19, 14, 11)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 112,
+      "scrim": 0.97,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "WHEN YOU"
+    },
+    {
+      "holes": [],
+      "slide": 17,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-cutout-poster",
+      "box": [
+        113,
+        1246,
+        680,
+        1414
+      ],
+      "color": "rgb(19, 14, 11)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 165,
+      "scrim": 0.97,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "LOOK UP?"
+    },
+    {
+      "holes": [],
+      "slide": 18,
+      "el": "headline",
+      "role": "cover",
+      "template": "studio-photo",
+      "box": [
+        76,
+        567,
+        864,
+        1056
+      ],
+      "color": "rgb(255, 245, 226)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 179,
+      "scrim": 0.8,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "Look up.Look again."
+    },
+    {
+      "holes": [],
+      "slide": 19,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-doodle-diary",
+      "box": [
+        181,
+        814,
+        759,
+        1106
+      ],
+      "color": "rgb(255, 240, 170)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 160,
+      "scrim": 0.82,
+      "hasPhoto": true,
+      "weight": "700",
+      "text": "A WALKAT DUSK"
     }
   ],
   "pageErrors": []

@@ -132,12 +132,12 @@ about 1.1:1. Details in [Quality and testing](quality.md).
 
 | | |
 |---|---|
-| `html/templates.css` | the layer system, 46 templates, multi-platform clearances, SVG film grades |
+| `html/templates.css` | the layer system, 53 templates, multi-platform clearances, SVG film grades |
 | `html/engine.js` | building slides, themes and presets, autofit, verifier, measurements, studio, play mode |
 | `html/art.js` | seeded noise, the photo sampler, 21 generators |
 | `html/shell.html` | the studio shell and sRGB SVG color-grade filters |
 | `scripts/build.js` | merge preset, brand kit and deck (`--format`); inline; lint; `--watch` |
-| `scripts/gallery.js` | standalone interactive HTML showcase (46 templates × 15 presets) |
+| `scripts/gallery.js` | standalone interactive HTML showcase (53 templates and 19 presets) |
 | `scripts/export.js` | multi-format Playwright export (`--formats`), `upload/`, plates, report |
 | `scripts/audit.py` | format-aware contrast and size audit, `--fix` |
 | `scripts/analyze.py` | palette, focus, `subjectBox`, `faceHint`, `bestBand`, recommendations, grids, EXIF-upright copies |

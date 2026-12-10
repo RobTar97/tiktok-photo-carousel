@@ -93,7 +93,9 @@ def main():
     run([PY, os.path.join(SKILL, "analyze.py"), "--photos", PHOTOS,
          "--out", os.path.join(DECKS, "analysis.json")])
     print("renders")
-    for name in ("templates-1", "templates-2", "templates-3", "presets", "sunlit", "together", "harvest", "weekender", "dew"):
+    template_decks = ("templates-1", "templates-2", "templates-3", "sunlit",
+                      "together", "harvest", "weekender", "dew", "reference-looks")
+    for name in (*template_decks, "presets"):
         render(name)
     print("overviews")
     compose(slides_in(os.path.join(RENDERS, "dew")), os.path.join(RENDERS, "dew.png"), cols=4,
@@ -106,9 +108,9 @@ def main():
             labels=["cover-italic", "numbered-moment", "numbered-moment", "soft-close"], w=270, h=480)
     compose(slides_in(os.path.join(RENDERS, "sunlit")), os.path.join(RENDERS, "sunlit.png"), cols=3,
             labels=["cover-ribbon", "ribbon-destination", "ribbon-tip"], w=360, h=640)
-    # One example per template, including the five reference-led families.
+    # One example per template, including the reference-led families.
     template_files, template_labels = [], []
-    for name in ("templates-1", "templates-2", "templates-3", "sunlit", "together", "harvest", "weekender", "dew"):
+    for name in template_decks:
         with open(os.path.join(DECKS, name + ".json"), encoding="utf-8") as f:
             deck = json.load(f)
         for slide, image in zip(deck["slides"], slides_in(os.path.join(RENDERS, name))):

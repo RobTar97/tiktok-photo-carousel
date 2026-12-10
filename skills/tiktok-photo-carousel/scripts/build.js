@@ -26,6 +26,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const localFontCss = require("./local-fonts");
 
 /* --- args ------------------------------------------------------------- */
 function argv(name, fallback) {
@@ -207,7 +208,7 @@ deck.slides.forEach((s, i) => {
 function familyOf(css) {
   return css ? String(css).split(",")[0].replace(/['"]/g, "").trim() : "";
 }
-const GENERIC = /^(system-ui|ui-|serif|sans-serif|monospace|cursive|Georgia|Times New Roman)/;
+const GENERIC = /^(Carousel |system-ui|ui-|serif|sans-serif|monospace|cursive|Georgia|Times New Roman)/;
 function fontsTag() {
   if (theme.fontLink) return theme.fontLink;
   if (theme.fontSource === "local" || theme.fontSource === "none") return "";
@@ -299,12 +300,14 @@ function lintCopy() {
     if (count > 18) lint.push(["error", `${at}: ~${Math.round(count)} words - nobody reads that before it advances; split the slide`]);
     else if (count > 14) lint.push(["warn", `${at}: ~${Math.round(count)} words - tight for a 3-4 second slide`]);
     const marks = (String(s.text || "").match(/\*[^*]+\*/g) || []).length;
-    if (marks > 1) lint.push(["warn", `${at}: ${marks} highlights - one per slide, or none of them stands out`]);
+    const highlightLimit = s.template === "cover-cutout-poster" && s.variant === "cutout" ? 2 : 1;
+    if (marks > highlightLimit) lint.push(["warn", `${at}: ${marks} highlights - aim for ${highlightLimit} or fewer`]);
     if (s.cta || s.role === "cta") ctas++;
     if (LOUD.indexOf(s.template) >= 0) loud++;
     // Numbered lists, candid diaries, pans and native series can repeat intentionally.
     if (!board && i > 0 && s.template === deck.slides[i - 1].template &&
-        !["numbered-moment", "diary-note", "routine-pair", "numbered-editorial", "native-caption", "triptych-strip", "seamless-pan", "spec-card"].includes(s.template)) {
+        !["numbered-moment", "diary-note", "routine-pair", "numbered-editorial", "native-caption", "triptych-strip", "seamless-pan", "spec-card",
+          "glow-type", "studio-photo", "doodle-note"].includes(s.template)) {
       lint.push(["warn", `${at}: same template as the slide before - neighbours should differ`]);
     }
     const low = all.toLowerCase();
@@ -333,6 +336,7 @@ const presetCss = Object.values(presets)
   .map((p) => `/* === PRESET: ${p.name} === */\n${p.css}`)
   .join("\n");
 const css = fs.readFileSync(path.join(HERE, "html", "templates.css"), "utf8") +
+  "\n" + localFontCss([theme, ...Object.values(deck.presets), ...deck.slides.map((s) => s.fonts)]) +
   (presetCss ? "\n\n" + presetCss : "");
 const js = fs.readFileSync(path.join(HERE, "html", "art.js"), "utf8") + "\n" +
   fs.readFileSync(path.join(HERE, "html", "engine.js"), "utf8");

@@ -1,0 +1,657 @@
+{
+  "canvas": {
+    "format": "tiktok-9x16",
+    "w": 1080,
+    "h": 1920,
+    "chrome": "tiktok",
+    "gridCrop": "1:1"
+  },
+  "slides": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg",
+    "06.jpg",
+    "07.jpg",
+    "08.jpg",
+    "09.jpg",
+    "10.jpg"
+  ],
+  "cover": "cover.jpg",
+  "coverSlide": 1,
+  "issues": [],
+  "boxes": [
+    {
+      "holes": [],
+      "slide": 1,
+      "el": "kicker",
+      "role": "cover",
+      "template": "cover-glow-type",
+      "box": [
+        348,
+        450,
+        591,
+        487
+      ],
+      "color": "rgb(255, 255, 255)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 34,
+      "scrim": 0.7,
+      "hasPhoto": true,
+      "weight": "700",
+      "text": "At the shore"
+    },
+    {
+      "holes": [],
+      "slide": 1,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-glow-type",
+      "box": [
+        76,
+        495,
+        864,
+        1003
+      ],
+      "color": "rgb(255, 255, 255)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 186,
+      "scrim": 0.7,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "THE LASTLIGHT"
+    },
+    {
+      "holes": [],
+      "slide": 2,
+      "el": "kicker",
+      "role": "build",
+      "template": "glow-type",
+      "box": [
+        76,
+        1357,
+        864,
+        1395
+      ],
+      "color": "rgb(255, 255, 255)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 34,
+      "scrim": 0.73,
+      "hasPhoto": true,
+      "weight": "700",
+      "text": "Just before dusk"
+    },
+    {
+      "holes": [
+        [
+          76,
+          1381,
+          436,
+          1550
+        ]
+      ],
+      "slide": 2,
+      "el": "headline",
+      "role": "build",
+      "template": "glow-type",
+      "box": [
+        76,
+        1403,
+        864,
+        1529
+      ],
+      "color": "rgb(255, 255, 255)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 139,
+      "scrim": 0.73,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "GOLD HOUR"
+    },
+    {
+      "holes": [],
+      "slide": 2,
+      "el": "highlight",
+      "role": "build",
+      "template": "glow-type",
+      "box": [
+        76,
+        1381,
+        436,
+        1550
+      ],
+      "color": "rgb(255, 255, 255)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 139,
+      "scrim": 0.73,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "GOLD"
+    },
+    {
+      "holes": [],
+      "slide": 2,
+      "el": "sub",
+      "role": "build",
+      "template": "glow-type",
+      "box": [
+        76,
+        1537,
+        754,
+        1574
+      ],
+      "color": "rgb(255, 255, 255)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 34,
+      "scrim": 0.73,
+      "hasPhoto": true,
+      "weight": "700",
+      "text": "By the water"
+    },
+    {
+      "holes": [],
+      "slide": 3,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-cutout-poster",
+      "box": [
+        80,
+        482,
+        654,
+        746
+      ],
+      "color": "rgb(19, 14, 11)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 276,
+      "scrim": 0.84,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "WHAT"
+    },
+    {
+      "holes": [],
+      "slide": 3,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-cutout-poster",
+      "box": [
+        90,
+        728,
+        503,
+        886
+      ],
+      "color": "rgb(19, 14, 11)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 161,
+      "scrim": 0.84,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "DO YOU"
+    },
+    {
+      "holes": [
+        [
+          96,
+          868,
+          525,
+          1173
+        ]
+      ],
+      "slide": 3,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-cutout-poster",
+      "box": [
+        96,
+        868,
+        525,
+        1173
+      ],
+      "color": "rgb(19, 14, 11)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 330,
+      "scrim": 0.84,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "SEE"
+    },
+    {
+      "holes": [],
+      "slide": 3,
+      "el": "highlight",
+      "role": "cover",
+      "template": "cover-cutout-poster",
+      "box": [
+        96,
+        868,
+        525,
+        1173
+      ],
+      "color": "rgb(168, 50, 9)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 330,
+      "scrim": 0.84,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "SEE"
+    },
+    {
+      "holes": [],
+      "slide": 3,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-cutout-poster",
+      "box": [
+        109,
+        1155,
+        515,
+        1270
+      ],
+      "color": "rgb(19, 14, 11)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 112,
+      "scrim": 0.84,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "WHEN YOU"
+    },
+    {
+      "holes": [],
+      "slide": 3,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-cutout-poster",
+      "box": [
+        113,
+        1246,
+        680,
+        1414
+      ],
+      "color": "rgb(19, 14, 11)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 165,
+      "scrim": 0.84,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "LOOK UP?"
+    },
+    {
+      "holes": [],
+      "slide": 4,
+      "el": "kicker",
+      "role": "cover",
+      "template": "cover-studio-type",
+      "box": [
+        76,
+        632,
+        864,
+        671
+      ],
+      "color": "rgb(64, 18, 21)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 34,
+      "scrim": null,
+      "hasPhoto": false,
+      "weight": "600",
+      "text": "Light study"
+    },
+    {
+      "holes": [
+        [
+          68,
+          1005,
+          611,
+          1241
+        ]
+      ],
+      "slide": 4,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-studio-type",
+      "box": [
+        76,
+        706,
+        864,
+        1214
+      ],
+      "color": "rgb(64, 18, 21)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 179,
+      "scrim": null,
+      "hasPhoto": false,
+      "weight": "900",
+      "text": "Look up.Look again."
+    },
+    {
+      "holes": [],
+      "slide": 4,
+      "el": "highlight",
+      "role": "cover",
+      "template": "cover-studio-type",
+      "box": [
+        68,
+        1005,
+        611,
+        1241
+      ],
+      "color": "rgb(64, 18, 21)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 179,
+      "scrim": null,
+      "hasPhoto": false,
+      "weight": "900",
+      "text": "again."
+    },
+    {
+      "holes": [],
+      "slide": 4,
+      "el": "sub",
+      "role": "cover",
+      "template": "cover-studio-type",
+      "box": [
+        76,
+        1249,
+        754,
+        1288
+      ],
+      "color": "rgb(64, 18, 21)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 34,
+      "scrim": null,
+      "hasPhoto": false,
+      "weight": "600",
+      "text": "A closer look at the lines overhead."
+    },
+    {
+      "holes": [],
+      "slide": 5,
+      "el": "kicker",
+      "role": "build",
+      "template": "studio-photo",
+      "box": [
+        76,
+        530,
+        864,
+        569
+      ],
+      "color": "rgb(255, 245, 226)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 34,
+      "scrim": 0.78,
+      "hasPhoto": true,
+      "weight": "600",
+      "text": "Inside"
+    },
+    {
+      "holes": [],
+      "slide": 5,
+      "el": "headline",
+      "role": "build",
+      "template": "studio-photo",
+      "box": [
+        76,
+        604,
+        864,
+        1093
+      ],
+      "color": "rgb(255, 245, 226)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 179,
+      "scrim": 0.78,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "Light atthe far end."
+    },
+    {
+      "holes": [],
+      "slide": 6,
+      "el": "headline",
+      "role": "build",
+      "template": "studio-photo",
+      "box": [
+        76,
+        485,
+        605,
+        1137
+      ],
+      "color": "rgb(64, 18, 21)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 179,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "A doorintothe light."
+    },
+    {
+      "holes": [],
+      "slide": 7,
+      "el": "headline",
+      "role": "build",
+      "template": "cover-studio-type",
+      "box": [
+        76,
+        597,
+        864,
+        1249
+      ],
+      "color": "rgb(255, 245, 226)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 179,
+      "scrim": null,
+      "hasPhoto": false,
+      "weight": "900",
+      "text": "Then followthe lightoutside."
+    },
+    {
+      "holes": [],
+      "slide": 7,
+      "el": "sub",
+      "role": "build",
+      "template": "cover-studio-type",
+      "box": [
+        76,
+        1284,
+        754,
+        1323
+      ],
+      "color": "rgb(255, 245, 226)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 34,
+      "scrim": null,
+      "hasPhoto": false,
+      "weight": "600",
+      "text": "The bay is the next frame."
+    },
+    {
+      "holes": [],
+      "slide": 8,
+      "el": "kicker",
+      "role": "cover",
+      "template": "cover-doodle-diary",
+      "box": [
+        327,
+        708,
+        613,
+        757
+      ],
+      "color": "rgb(206, 231, 233)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 36,
+      "scrim": 0.77,
+      "hasPhoto": true,
+      "weight": "700",
+      "text": "Evening diary"
+    },
+    {
+      "holes": [],
+      "slide": 8,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-doodle-diary",
+      "box": [
+        76,
+        776,
+        864,
+        1212
+      ],
+      "color": "rgb(255, 240, 170)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 160,
+      "scrim": 0.77,
+      "hasPhoto": true,
+      "weight": "700",
+      "text": "A WALKBY THE BAY"
+    },
+    {
+      "holes": [],
+      "slide": 9,
+      "el": "headline",
+      "role": "build",
+      "template": "doodle-note",
+      "box": [
+        94,
+        359,
+        846,
+        700
+      ],
+      "color": "rgb(255, 240, 170)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 160,
+      "scrim": 0.82,
+      "hasPhoto": true,
+      "weight": "700",
+      "text": "TAKE ABREATHER"
+    },
+    {
+      "holes": [],
+      "slide": 9,
+      "el": "sub",
+      "role": "build",
+      "template": "doodle-note",
+      "box": [
+        370,
+        697,
+        570,
+        740
+      ],
+      "color": "rgb(43, 56, 57)",
+      "ownBg": "rgb(206, 231, 233)",
+      "ownBgImage": false,
+      "fontSize": 36,
+      "scrim": 0.82,
+      "hasPhoto": true,
+      "weight": "700",
+      "text": "pause at"
+    },
+    {
+      "holes": [],
+      "slide": 9,
+      "el": "sub",
+      "role": "build",
+      "template": "doodle-note",
+      "box": [
+        315,
+        746,
+        625,
+        789
+      ],
+      "color": "rgb(43, 56, 57)",
+      "ownBg": "rgb(206, 231, 233)",
+      "ownBgImage": false,
+      "fontSize": 36,
+      "scrim": 0.82,
+      "hasPhoto": true,
+      "weight": "700",
+      "text": "the shoreline"
+    },
+    {
+      "holes": [],
+      "slide": 10,
+      "el": "headline",
+      "role": "build",
+      "template": "doodle-note",
+      "box": [
+        76,
+        1312,
+        864,
+        1458
+      ],
+      "color": "rgb(255, 240, 170)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 160,
+      "scrim": 0.82,
+      "hasPhoto": true,
+      "weight": "700",
+      "text": "LOOK OUT"
+    },
+    {
+      "holes": [],
+      "slide": 10,
+      "el": "sub",
+      "role": "build",
+      "template": "doodle-note",
+      "box": [
+        76,
+        1480,
+        430,
+        1522
+      ],
+      "color": "rgb(43, 56, 57)",
+      "ownBg": "rgb(206, 231, 233)",
+      "ownBgImage": false,
+      "fontSize": 36,
+      "scrim": 0.82,
+      "hasPhoto": true,
+      "weight": "700",
+      "text": "watch the water"
+    },
+    {
+      "holes": [],
+      "slide": 10,
+      "el": "sub",
+      "role": "build",
+      "template": "doodle-note",
+      "box": [
+        76,
+        1528,
+        364,
+        1571
+      ],
+      "color": "rgb(43, 56, 57)",
+      "ownBg": "rgb(206, 231, 233)",
+      "ownBgImage": false,
+      "fontSize": 36,
+      "scrim": 0.82,
+      "hasPhoto": true,
+      "weight": "700",
+      "text": "meet the sky"
+    }
+  ],
+  "pageErrors": []
+}
