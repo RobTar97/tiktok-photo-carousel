@@ -351,6 +351,13 @@
     }
   };
 
+  ART["cover-pop-archive"] = ART["pop-archive"] = function (slide, s) {
+    if (s.variant !== "cutout" || s.doodles === false || !s.photo) return;
+    var sticker = el("div", "archive-sticker");
+    sticker.setAttribute("aria-hidden", "true");
+    slide.querySelector(".layer-art").appendChild(sticker);
+  };
+
   /* Templates whose copy sits inside a card element. */
   var CARDED = { "frosted-card": 1, "notes-card": 1, "spec-card": 1 };
   var TEMPLATE_POS = {

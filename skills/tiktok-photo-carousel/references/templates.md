@@ -509,4 +509,8 @@ On Cutout Board, `variant: "cutouts"` keeps the original alpha edges and adds
 white outlines plus staggered placement. For four portraits, put the foreground
 subject second in `photos`. Set `doodles: false` to hide the paper stickers.
 
+For Pop Archive, use a tightly cropped head or portrait PNG with
+`variant: "cutout"`. Change `bg` to vary the flat background across slides.
+Use `doodles: false` to hide the printed sticker shapes.
+
 See the [five runnable example decks](reference-styles.md#five-creator-and-editorial-references).

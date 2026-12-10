@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refine the Pop Archive transparent-portrait variant with larger monochrome cutouts, flat colour grounds and code-drawn printed stickers.
+
 - Refine the Cutout Board transparent-photo variant with one- to four-subject arrangements, foreground layering, and code-drawn paper stickers.
 
 - Add Creator Brief, Cutout Board, Personal Journal, Studio Index and Pop Archive with ten editable layouts and demo decks.

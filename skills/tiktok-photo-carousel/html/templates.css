@@ -1968,10 +1968,6 @@
   border-radius: 49% 47% 39% 42% / 45% 46% 40% 40%;
   filter: grayscale(1) contrast(1.22);
 }
-.slide:is([data-template="cover-pop-archive"], [data-template="pop-archive"])[data-variant="cutout"] .photo {
-  object-fit: contain; border-radius: 0;
-  filter: grayscale(1) contrast(1.14) drop-shadow(4px 2px #fff7ed);
-}
 .slide:is([data-template="cover-pop-archive"], [data-template="pop-archive"]) .layer-scrim { display: none; }
 .slide:is([data-template="cover-pop-archive"], [data-template="pop-archive"]) .layer-type {
   justify-content: flex-start;
@@ -1994,6 +1990,43 @@
   box-shadow: 0 2px 0 #2417214a;
 }
 .slide[data-template="pop-archive"] .photo { border-radius: 8px; }
+
+.slide:is([data-template="cover-pop-archive"], [data-template="pop-archive"])[data-variant="cutout"] {
+  --archive-top: max(calc(var(--crop-band) + 36px), calc(var(--safe-t) + 26px));
+  --archive-copy-top: max(calc(var(--H) * .59), calc(var(--archive-top) + 324px));
+  --archive-sticker-line: calc(var(--archive-top) + (var(--archive-copy-top) - var(--archive-top)) * .55);
+}
+.slide:is([data-template="cover-pop-archive"], [data-template="pop-archive"])[data-variant="cutout"] .layer-photo {
+  inset-inline: 18%;
+  height: calc(var(--archive-copy-top) - var(--archive-top) - 26px);
+}
+.slide:is([data-template="cover-pop-archive"], [data-template="pop-archive"])[data-variant="cutout"] .photo {
+  object-fit: contain; border-radius: 0;
+  filter: grayscale(1) contrast(.94) brightness(1.16);
+}
+.slide:is([data-template="cover-pop-archive"], [data-template="pop-archive"])[data-variant="cutout"] .layer-texture { display: none; }
+.slide:is([data-template="cover-pop-archive"], [data-template="pop-archive"])[data-variant="cutout"] .sub {
+  font-size: max(32px, calc(var(--fs, 96px) * .33));
+  letter-spacing: .05em; text-transform: uppercase; font-weight: 500;
+}
+.slide:is([data-template="cover-pop-archive"], [data-template="pop-archive"])[data-variant="cutout"]:not([data-doodles="off"]) .layer-art::before {
+  top: calc(var(--archive-top) + 42px); left: 20%;
+  width: 62px; height: 62px; background: #f39c52;
+  transform: rotate(12deg);
+}
+.slide:is([data-template="cover-pop-archive"], [data-template="pop-archive"])[data-variant="cutout"]:not([data-doodles="off"]) .layer-art::after {
+  top: var(--archive-sticker-line); right: 16%;
+  width: 98px; height: 65px; border-radius: 51% 49% 46% 54%;
+  background: radial-gradient(circle, #832a2c55 1.5px, transparent 2px) 0 0 / 8px 8px, #f27968;
+  transform: rotate(19deg);
+}
+.archive-sticker {
+  position: absolute; top: calc(var(--archive-sticker-line) + 84px); left: 16%;
+  width: 107px; height: 55px;
+  background: radial-gradient(circle, #143d5f55 1.5px, transparent 2px) 0 0 / 8px 8px, #88c6c5;
+  clip-path: polygon(0 14%, 91% 0, 100% 82%, 8% 100%);
+  transform: rotate(-12deg);
+}
 
 /* === SAFE-ZONE X-RAY ====================================================
    Draws exactly what TikTok's chrome covers. Never exported.               */
