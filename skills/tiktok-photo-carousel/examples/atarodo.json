@@ -1,0 +1,51 @@
+{
+  "title": "Atarodo",
+  "format": "ig-4x5",
+  "handle": "@atarodo",
+  "theme": {
+    "preset": "atarodo"
+  },
+  "slides": [
+    {
+      "role": "cover",
+      "template": "cover-atarodo",
+      "scene": "wrestler",
+      "text": "Our pepper sauce // has a criminal // record.",
+      "sub": "Swipe for the charge sheet.",
+      "bg": "#ffc532"
+    },
+    {
+      "role": "build",
+      "template": "atarodo",
+      "scene": "heat",
+      "text": "“Mild,” they said.",
+      "sub": "Chief tried one drop at lunch. His eyebrows are still missing.",
+      "bg": "#00aa97"
+    },
+    {
+      "role": "build",
+      "template": "atarodo",
+      "scene": "hose",
+      "text": "The goat called // the fire service.",
+      "sub": "We’d asked for milk. They brought a hose.",
+      "bg": "#305bc3"
+    },
+    {
+      "role": "build",
+      "template": "atarodo",
+      "scene": "tea",
+      "text": "Grandma drinks // it like tea.",
+      "sub": "Same bottle. Only the wrestler cried.",
+      "bg": "#fa6199"
+    },
+    {
+      "role": "cta",
+      "template": "atarodo",
+      "text": "Start with // one drop.",
+      "sub": "Atarodo Hot Sauce. Scotch bonnets from Ibadan that hold grudges.",
+      "bg": "#c7102c",
+      "variant": "close",
+      "size": 154
+    }
+  ]
+}

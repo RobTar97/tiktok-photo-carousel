@@ -168,6 +168,15 @@ const CATALOG = [
   { category: "editorial", nativePreset: "personal-journal", desc: "Notebook binding with a candid photo and editable diary copy", slide: { role: "build", template: "journal-note", photo: pMain(0), photos: [pMain(0), pMain(1)], variant: "notebook", text: "I took the // _long way_", sub: "There was time to notice the light.", scrim: 0.92} },
   { category: "covers", nativePreset: "studio-index", desc: "Graphite cover, fine key lines and a contrast serif", slide: { role: "cover", template: "cover-studio-index", photo: pMain(0), text: "Learning to // _look again_", kicker: "A visual study"} },
   { category: "editorial", nativePreset: "studio-index", desc: "Full-bleed editorial interview frame with a lower title", slide: { role: "build", template: "studio-interview", photo: pMain(1), text: "Leave a little // _space_", kicker: "Composition", scrim: 0.92} },
+  ...["crumb-house", "atarodo"].flatMap((nativePreset) => {
+    const deck = require("../examples/" + nativePreset + ".json");
+    return deck.slides.slice(0, 2).map((slide) => ({
+      category: slide.role === "cover" ? "covers" : "editorial",
+      nativePreset,
+      desc: "Flyer Carousel · " + deck.title + " · " + slide.scene,
+      slide: { ...slide, handle: deck.handle }
+    }));
+  }),
   { category: "covers", nativePreset: "pop-archive", desc: "Candy-paper cover, monochrome photo and code-drawn stickers", slide: { role: "cover", template: "cover-pop-archive", photo: pMain(0), text: "Three frames // worth keeping", sub: "The photo shelf"} },
   { category: "editorial", nativePreset: "pop-archive", desc: "A collectible photo card with a replaceable colour ground", slide: { role: "build", template: "pop-archive", photo: pMain(1), text: "A wide // open view", bg: "#C0B0E9", sub: "The blue hour"} },
 
@@ -219,6 +228,7 @@ const fontsHtml =
 const css = fs.readFileSync(path.join(HERE, "html", "templates.css"), "utf8") +
   "\n" + localFontCss(Object.values(presets)) + "\n\n" + presetCssChunks.join("\n\n");
 const js = fs.readFileSync(path.join(HERE, "html", "art.js"), "utf8") + "\n" +
+  fs.readFileSync(path.join(HERE, "html", "flyers.js"), "utf8") + "\n" +
   fs.readFileSync(path.join(HERE, "html", "engine.js"), "utf8");
 
 let photoBase = path.relative(path.dirname(outPath), photosDir).split(path.sep).join("/");
@@ -510,6 +520,13 @@ ${js}
       return DATA.presetMeta.filter(function (pm) {
         return !q || (pm.name + " " + pm.vibe + " " + pm.useWhen).toLowerCase().indexOf(q) >= 0;
       }).map(function (pm) {
+        var flyer = DATA.catalog.find(function (item) {
+          return item.slide.template === "cover-" + pm.name && ["crumb-house", "atarodo"].includes(pm.name);
+        });
+        if (flyer) return {
+          title: pm.name, badge: "Flyer Carousel", desc: flyer.desc,
+          slide: applyAnalysis(Object.assign({}, flyer.slide, { preset: pm.name }))
+        };
         return {
           title: pm.name,
           badge: "preset",

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Feature Flyer Carousel with Crumb House and Atarodo, four layouts, 12 code-drawn scenes, two editable example decks and opt-in AI illustration warnings.
+
 - Refine the Pop Archive transparent-portrait variant with larger monochrome cutouts, flat colour grounds and code-drawn printed stickers.
 
 - Refine the Cutout Board transparent-photo variant with one- to four-subject arrangements, foreground layering, and code-drawn paper stickers.

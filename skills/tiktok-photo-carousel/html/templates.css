@@ -2028,6 +2028,74 @@
   transform: rotate(-12deg);
 }
 
+/* Flyer Carousel. Reserve the lower stage for SVG art or a local cutout. */
+.slide[data-flyer] {
+  --flyer-top: calc(var(--safe-t) + 10px);
+  --flyer-bottom: calc(var(--safe-b) + 8px);
+  --flyer-stage: calc((var(--H) - var(--flyer-top) - var(--flyer-bottom) - 62px) * .54);
+  --flyer-right: var(--safe-x);
+  --tracking: -.035em;
+  --leading: .98;
+  background: var(--slide-bg, #f6c700);
+  color: var(--on-slide-bg, #101010);
+}
+.slide[data-flyer="sauce"] { background: var(--slide-bg, #ffc532); }
+.slide[data-flyer][data-template^="cover"][data-grid-crop="1:1"] {
+  --flyer-top: max(var(--safe-t), calc(var(--crop-band) + 14px));
+  --flyer-bottom: max(var(--safe-b), calc(var(--crop-band) + 14px));
+}
+.slide[data-flyer][data-rail="1"] { --flyer-right: calc(var(--rail) + 28px); }
+.slide[data-flyer] :is(.layer-scrim, .layer-texture, .photo-pad) { display: none; }
+.slide[data-flyer][data-pos] .layer-type {
+  padding: var(--flyer-top) var(--safe-x) calc(var(--flyer-stage) + var(--flyer-bottom) + 82px);
+  justify-content: center;
+}
+.slide[data-flyer] .type-box { gap: 22px; }
+.slide[data-flyer] .headline {
+  font-weight: 900;
+  text-wrap: balance;
+  word-spacing: .045em;
+  -webkit-text-stroke: .009em currentColor;
+}
+.slide[data-flyer="sauce"] .headline { font-weight: 700; letter-spacing: -.016em; }
+.slide[data-flyer] :is(.headline, .sub, .kicker, .cta, .headline mark) {
+  color: inherit; text-shadow: none;
+}
+.slide[data-flyer] .sub {
+  font-size: clamp(34px, calc(var(--fs) * .38), 47px);
+  line-height: 1.21; font-weight: 600; max-width: 100%;
+}
+.slide[data-flyer] .kicker, .slide[data-flyer] .cta {
+  font: 750 36px/1.1 var(--font-text);
+  letter-spacing: -.02em; text-transform: none;
+}
+.slide[data-flyer] :is(.layer-art > svg, .layer-photo) {
+  position: absolute;
+  inset: auto var(--flyer-right) calc(var(--flyer-bottom) + 62px) var(--safe-x);
+  height: var(--flyer-stage);
+  width: calc(100% - var(--safe-x) - var(--flyer-right));
+}
+.slide[data-flyer] .photo { object-fit: contain; }
+.slide[data-flyer] .flyer-footer {
+  position: absolute; bottom: var(--flyer-bottom);
+  left: var(--safe-x); right: var(--flyer-right);
+  display: flex; justify-content: space-between; gap: 24px;
+  font: 750 32px/1.1 var(--font-text);
+  white-space: nowrap;
+}
+.slide[data-flyer][data-variant="close"] .layer-type {
+  padding-bottom: calc(var(--flyer-bottom) + 70px);
+}
+.slide[data-flyer][data-variant="close"] .layer-photo { display: none; }
+.slide[data-flyer][data-variant="split"] .layer-type {
+  padding-right: 52%; padding-bottom: calc(var(--flyer-bottom) + 72px);
+}
+.slide[data-flyer][data-variant="split"] .type-box { padding-right: 0; }
+.slide[data-flyer][data-variant="split"] :is(.layer-art > svg, .layer-photo) {
+  left: 48%; width: calc(52% - var(--flyer-right));
+  top: var(--flyer-top); height: calc(100% - var(--flyer-top) - var(--flyer-bottom) - 72px);
+}
+
 /* === SAFE-ZONE X-RAY ====================================================
    Draws exactly what TikTok's chrome covers. Never exported.               */
 .layer-safe::before, .layer-safe::after, .layer-safe .rail {

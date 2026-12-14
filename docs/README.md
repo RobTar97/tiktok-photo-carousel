@@ -2,6 +2,12 @@
 
 Everything about tiktok-photo-carousel, by what you are trying to do.
 
+## Featured · Flyer Carousel
+
+[Crumb House](../skills/tiktok-photo-carousel/examples/crumb-house.json) and
+[Atarodo](../skills/tiktok-photo-carousel/examples/atarodo.json) work with code alone.
+[Choose scenes, edit the copy, export posting files and review optional AI artwork](../skills/tiktok-photo-carousel/references/flyer-carousel.md).
+
 Two kinds of document live in this repo:
 
 - **Guides** in `docs/` are written for people - using the skill, understanding
@@ -32,18 +38,18 @@ Two kinds of document live in this repo:
 
 ## Style
 
-The library includes **25 presets and 64 layouts**, with fifteen reference-led
+The library includes **27 presets and 68 layouts**, with fifteen reference-led
 families (**Sunlit, Together, Harvest, Weekender and Dew**) plus video-still,
 native pill, spec card, and seamless pan layouts. Browse the
 [interactive gallery](../examples/gallery.html) (`npm run gallery`), view the
-[README overview](../README.md#64-templates--25-presets), or extract a new preset via the
+[README overview](../README.md#68-templates--27-presets), or extract a new preset via the
 [Style-DNA schema](../skills/tiktok-photo-carousel/references/reference-styles.md#style-dna-reference-schema).
 
 | | |
 |---|---|
-| [Presets](../skills/tiktok-photo-carousel/references/presets.md) | The twenty-five ready-made looks, how to choose, how to make one |
+| [Presets](../skills/tiktok-photo-carousel/references/presets.md) | The twenty-seven ready-made looks, how to choose, how to make one |
 | [Reference-led styles & Style-DNA](../skills/tiktok-photo-carousel/references/reference-styles.md) | Sunlit, Together, Harvest, Weekender, Dew, and structured Style-DNA extraction |
-| [Templates](../skills/tiktok-photo-carousel/references/templates.md) | All 64 layouts, the nineteen covers, how to add one |
+| [Templates](../skills/tiktok-photo-carousel/references/templates.md) | All 68 layouts, the twenty-one covers, how to add one |
 | [Code-drawn art](../skills/tiktok-photo-carousel/references/art.md) | The 21 generators, placement, aiming art at the copy |
 | [Design system](../skills/tiktok-photo-carousel/references/design-system.md) | Colour, type, texture, legibility - the rules behind every preset |
 | [Brand kits](../skills/tiktok-photo-carousel/references/brand-kit.md) | Your fonts, colours and copy rules over any preset |

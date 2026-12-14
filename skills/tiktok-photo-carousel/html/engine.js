@@ -358,6 +358,9 @@
     slide.querySelector(".layer-art").appendChild(sticker);
   };
 
+  ART["cover-crumb-house"] = ART["crumb-house"] = window.FlyerArt;
+  ART["cover-atarodo"] = ART["atarodo"] = window.FlyerArt;
+
   /* Templates whose copy sits inside a card element. */
   var CARDED = { "frosted-card": 1, "notes-card": 1, "spec-card": 1 };
   var TEMPLATE_POS = {
@@ -884,7 +887,7 @@
           x2: W, y2: (1 - zones.bottom) * H
         });
       }
-      slide.querySelectorAll(".headline, .sub, .kicker, .cta, .card, .spec-list, .annotation").forEach(function (node) {
+      slide.querySelectorAll(".headline, .sub, .kicker, .cta, .card, .spec-list, .annotation, .flyer-footer .edge-label").forEach(function (node) {
         if (node.hidden) return;
         if (node.classList.contains("card")) return;      // the card's children are checked
         var r = node.getBoundingClientRect();

@@ -131,6 +131,10 @@ const TEMPLATES = [
   { preset: "personal-journal", template: "journal-note", photo: "a.png", photos: ["a.png", "b.png"], variant: "notebook", text: "I took the // _long way_", sub: "There was time to notice the light", scrim: .92 },
   { preset: "studio-index", role: "cover", template: "cover-studio-index", photo: "a.png", text: "Learning to // _look again_", kicker: "A visual study" },
   { preset: "studio-index", template: "studio-interview", photo: "b.png", text: "Leave a little // _space_", kicker: "Composition", scrim: .92 },
+  ...["crumb-house", "atarodo"].flatMap((preset) => {
+    const deck = require("../examples/" + preset + ".json");
+    return deck.slides.slice(0, 2).map((slide) => ({ preset, ...slide, handle: deck.handle }));
+  }),
   { preset: "pop-archive", role: "cover", template: "cover-pop-archive", photo: "cutout.png", variant: "cutout", text: "Three frames // worth keeping", sub: "The photo shelf" },
   { preset: "pop-archive", template: "pop-archive", photo: "b.png", text: "A wide // open view", bg: "#C0B0E9", sub: "The blue hour" },
 ];

@@ -123,6 +123,31 @@ function loadPreset(name) {
 }
 const presetNames = new Set();
 const deckTheme = deck.theme || {};
+const flyerStyles = ["crumb-house", "atarodo"];
+const flyerScenes = require("../html/flyers");
+const aiSlides = [];
+deck.slides.forEach((s, i) => {
+  const style = s.preset || deckTheme.preset;
+  if (!s.template && flyerStyles.includes(style)) {
+    s.template = i === 0 || s.role === "cover" ? "cover-" + style : style;
+  }
+  const layout = String(s.template || "").replace(/^cover-/, "");
+  if (!flyerStyles.includes(layout)) return;
+  if (!style) s.preset = layout;
+  if (s.scene && !flyerScenes.includes(s.scene)) errors.push(`slide ${i + 1}: unknown Flyer scene. Choose ${flyerScenes.join(", ")}.`);
+  if (s.artworkSource && !["ai", "local", "code"].includes(s.artworkSource)) {
+    errors.push(`slide ${i + 1}: artworkSource must be code, local or ai.`);
+  }
+  if (s.artworkSource === "code" && s.photo) errors.push(`slide ${i + 1}: remove photo to use code artwork.`);
+  if (s.variant === "close" && s.photo) errors.push(`slide ${i + 1}: close is type-only. Remove photo or change variant.`);
+  if (s.artworkSource === "ai") {
+    if (!s.photo) errors.push(`slide ${i + 1}: AI artwork needs a local photo filename.`);
+    aiSlides.push(i + 1);
+  }
+});
+if (aiSlides.length) {
+  warnings.push(`AI-generated artwork on slides ${aiSlides.join(", ")}. Review the images and disclosure settings before posting. Platforms may apply an AI label.`);
+}
 if (deckTheme.preset) presetNames.add(deckTheme.preset);
 deck.slides.forEach((s) => s.preset && presetNames.add(s.preset));
 const presets = {};
@@ -173,7 +198,10 @@ deck.slides.forEach((s, i) => {
   else s.pos = s.pos || DEFAULT_POS[s.template] || "upper";
   const used = [].concat(s.photo || [], s.photos || []);
   used.forEach((p) => {
-    if (!fs.existsSync(path.join(photosDir, p))) warnings.push(`slide ${i + 1}: photo not found - ${p}`);
+    if (!fs.existsSync(path.join(photosDir, p))) {
+      const messages = flyerStyles.includes(String(s.template).replace(/^cover-/, "")) ? errors : warnings;
+      messages.push(`slide ${i + 1}: photo not found - ${p}`);
+    }
     else if (Object.keys(analysis).length && !analysis[p]) warnings.push(`slide ${i + 1}: "${p}" is not in analysis.json - run analyze.py again`);
   });
   const a = s.photo ? analysis[s.photo] : null;
@@ -309,7 +337,7 @@ function lintCopy() {
     if (!board && i > 0 && s.template === deck.slides[i - 1].template &&
         !["numbered-moment", "diary-note", "routine-pair", "numbered-editorial", "native-caption", "triptych-strip", "seamless-pan", "spec-card",
           "glow-type", "studio-photo", "doodle-note", "cover-dream-stack", "creator-proof-panel",
-          "cutout-board", "journal-note", "studio-interview", "pop-archive"].includes(s.template)) {
+          "cutout-board", "journal-note", "studio-interview", "pop-archive", "crumb-house", "atarodo"].includes(s.template)) {
       lint.push(["warn", `${at}: same template as the slide before - neighbours should differ`]);
     }
     const low = all.toLowerCase();
@@ -341,10 +369,12 @@ const css = fs.readFileSync(path.join(HERE, "html", "templates.css"), "utf8") +
   "\n" + localFontCss([theme, ...Object.values(deck.presets), ...deck.slides.map((s) => s.fonts)]) +
   (presetCss ? "\n\n" + presetCss : "");
 const js = fs.readFileSync(path.join(HERE, "html", "art.js"), "utf8") + "\n" +
+  fs.readFileSync(path.join(HERE, "html", "flyers.js"), "utf8") + "\n" +
   fs.readFileSync(path.join(HERE, "html", "engine.js"), "utf8");
 
 const formatLabel = fmt.format !== "tiktok-9x16" ? `${fmt.format} (${fmt.w}x${fmt.h}) · ` : "";
 const meta =
+  (aiSlides.length ? "⚠ AI artwork · check disclosure before posting · " : "") +
   deck.slides.length + " slides · " +
   formatLabel +
   (deck.preset ? deck.preset.name + " · " : "") +

@@ -1,6 +1,6 @@
 # Templates
 
-Sixty-four composition archetypes across covers, editorial photography,
+Sixty-eight composition archetypes across covers, editorial photography,
 multi-frame sequences, spec cards, native pills, and photo closers. A template
 decides the **layout** of a slide, not its font. Fonts, colour and code-drawn
 art come from the preset and theme, so every template in a deck still looks
@@ -514,3 +514,10 @@ For Pop Archive, use a tightly cropped head or portrait PNG with
 Use `doodles: false` to hide the printed sticker shapes.
 
 See the [five runnable example decks](reference-styles.md#five-creator-and-editorial-references).
+
+## 65–68. Flyer Carousel
+
+Use `cover-crumb-house` and `crumb-house` for a process story, or
+`cover-atarodo` and `atarodo` for a product story. Both include SVG scenes,
+split layouts, a type-only close and an optional illustration slot.
+[See examples, posting checks and AI disclosure guidance](flyer-carousel.md).

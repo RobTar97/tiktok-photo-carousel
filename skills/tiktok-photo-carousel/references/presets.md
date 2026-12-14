@@ -12,7 +12,7 @@ Every preset spends its boldness on **one signature element** and keeps the
 rest quiet. Run the readability audit on the actual photos: crop, scrim and
 copy placement can need adjustment even when a preset passes the demo checks.
 
-## The twenty-five
+## The twenty-seven
 
 | Preset | For | Signature |
 |---|---|---|
@@ -41,6 +41,8 @@ copy placement can need adjustment even when a preset passes the demo checks.
 | `personal-journal` | reflective photo diaries, behind the scenes | warm photo grades, pink italic emphasis, and optional notebook binding |
 | `studio-index` | interviews, studio profiles, design insights | charcoal frames, coloured serif titles, and thin registration corners |
 | `pop-archive` | culture roundups, recommendations, collectibles | candy-coloured backgrounds, monochrome cutouts, and code-drawn sticker shapes |
+| `crumb-house` | Flyer Carousel · explainers and recipes | Oversized type and bakery illustrations |
+| `atarodo` | Flyer Carousel · products and humour | Rounded headlines and expressive pepper mascots |
 
 ## Choosing
 

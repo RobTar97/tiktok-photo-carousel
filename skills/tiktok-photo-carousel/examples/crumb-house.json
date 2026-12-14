@@ -1,0 +1,78 @@
+{
+  "title": "Crumb House",
+  "format": "ig-4x5",
+  "handle": "@crumbhouse.ng",
+  "theme": {
+    "preset": "crumb-house"
+  },
+  "slides": [
+    {
+      "role": "cover",
+      "template": "cover-crumb-house",
+      "scene": "bus",
+      "text": "36 // hours",
+      "sub": "One loaf. Why does it take so long?",
+      "bg": "#f6c700",
+      "size": 215
+    },
+    {
+      "role": "build",
+      "template": "crumb-house",
+      "scene": "starter",
+      "text": "Meet Iya Starter.",
+      "sub": "Flour and water keep her alive. She raises every loaf.",
+      "bg": "#d32b1e",
+      "variant": "split"
+    },
+    {
+      "role": "build",
+      "template": "crumb-house",
+      "scene": "flour",
+      "text": "Just three.",
+      "sub": "Flour, water and salt. The starter uses two of them.",
+      "bg": "#08743f"
+    },
+    {
+      "role": "build",
+      "template": "crumb-house",
+      "scene": "cold",
+      "text": "The long sleep.",
+      "sub": "The shaped dough rests overnight in the fridge.",
+      "bg": "#132259",
+      "variant": "split"
+    },
+    {
+      "role": "build",
+      "template": "crumb-house",
+      "scene": "loaf",
+      "text": "The maths.",
+      "sub": "A hungry starter, a long rest and a hot oven.",
+      "bg": "#ff7b00"
+    },
+    {
+      "role": "build",
+      "template": "crumb-house",
+      "scene": "compare",
+      "text": "Quick vs slow.",
+      "sub": "Soft by lunch, or a chewy crust tomorrow?",
+      "bg": "#5a2cc3"
+    },
+    {
+      "role": "build",
+      "template": "crumb-house",
+      "scene": "crumbs",
+      "text": "36 hours to make. // Minutes to finish.",
+      "sub": "We’ve made peace with that. Mostly.",
+      "bg": "#22a6e7"
+    },
+    {
+      "role": "cta",
+      "template": "crumb-house",
+      "scene": "starter",
+      "text": "Get your loaf.",
+      "sub": "Send us a DM to reserve one for tomorrow.",
+      "bg": "#f6c700",
+      "variant": "split"
+    }
+  ]
+}

@@ -2,11 +2,9 @@
 
 ### Does it use AI to make images?
 
-No. Every image is a photo you took, a frame from your own video, or a
-drawing made by code from your photo - contour lines traced from its light,
-halftone dots, ASCII characters, pixel tiles - or a decoration drawn by code
-(pen marks, seals, grids). The agent writes copy and makes design decisions;
-it never generates imagery, and it will not invent scenery.
+The default is your own media or code-drawn artwork. [Flyer Carousel](../skills/tiktok-photo-carousel/references/flyer-carousel.md)
+also supports explicitly requested AI illustrations. The agent warns before generation.
+Declare each generated image with `artworkSource: "ai"` for Studio and export warnings.
 
 ### Then what does the agent actually do?
 
