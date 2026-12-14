@@ -86,6 +86,17 @@ async function exportHtml(browser, htmlPath, outDir) {
   const report = await page.evaluate(() => window.CAROUSEL.verify());
   const boxes = await page.evaluate(() => window.CAROUSEL.measure());
   const fullCanvas = await page.evaluate(() => (window.CAROUSEL.deck && window.CAROUSEL.deck.canvas) || null);
+  const aiSlides = await page.evaluate(() => window.CAROUSEL.deck.slides
+    .flatMap((slide, i) => slide.artworkSource === "ai" ? [i + 1] : []));
+  const missingArt = await page.evaluate(() => window.CAROUSEL.slides.flatMap((slide, i) => {
+    const assets = slide.querySelectorAll(".layer-photo .photo, .flyer-logo");
+    return slide.dataset.flyer && Array.from(assets).some(img => !img.naturalWidth) ? [i + 1] : [];
+  }));
+  if (missingArt.length) throw new Error("Missing Flyer artwork on slides " + missingArt.join(", "));
+  if (aiSlides.length) {
+    console.warn("AI-generated artwork on slides " + aiSlides.join(", ") +
+      ". Check disclosure settings before posting. Platforms may apply an AI label.");
+  }
   const isCover = await page.evaluate(() =>
     window.CAROUSEL.slides.map(
       (s) => /^cover/.test(s.dataset.template) || s.dataset.role === "cover"
@@ -132,7 +143,7 @@ async function exportHtml(browser, htmlPath, outDir) {
   await page.addStyleTag({
     content:
       ".headline,.headline mark,.headline em,.native-line,.sub,.kicker,.cta,.counter,.edge-label," +
-      ".swipe,.note-bar,.spec-label,.spec-value,figcaption,.annotation{" +
+      ".swipe,.note-bar,.spec-label,.spec-value,figcaption,.annotation,.paper-label{" +
       "color:transparent!important;text-shadow:none!important;" +
       "-webkit-text-stroke-color:transparent!important}",
   });
@@ -163,7 +174,7 @@ async function exportHtml(browser, htmlPath, outDir) {
       {
         canvas: fullCanvas || canvas,
         slides: names, cover: coverName, coverSlide: coverIdx + 1,
-        issues: report, boxes, pageErrors: errors,
+        issues: report, boxes, pageErrors: errors, aiSlides,
       },
       null, 2
     )
@@ -201,6 +212,7 @@ async function exportHtml(browser, htmlPath, outDir) {
       const fmtOut = path.join(outRoot, fmtName);
       const htmlOut = path.join(fmtOut, "carousel.html");
       const bArgs = [buildScript, "--deck", path.resolve(deckArg), "--format", fmtName, "--out", htmlOut];
+      if (strict) bArgs.push("--strict");
       if (analysisArg && analysisArg !== true) bArgs.push("--analysis", path.resolve(analysisArg));
       if (brandArg && brandArg !== true) bArgs.push("--brand", path.resolve(brandArg));
       if (photosArg && photosArg !== true) bArgs.push("--photos", path.resolve(photosArg));

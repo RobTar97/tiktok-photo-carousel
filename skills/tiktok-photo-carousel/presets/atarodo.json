@@ -1,0 +1,22 @@
+{
+  "name": "atarodo",
+  "label": "Atarodo",
+  "signature": "Playful food mascots, saturated colours and a punchline on every swipe.",
+  "theme": {
+    "display": "'Carousel Fredoka', sans-serif",
+    "text": "'Carousel Inter', sans-serif",
+    "displayWeight": 700,
+    "sizeMax": 126,
+    "align": "left",
+    "bg": "#ffc532",
+    "ink": "#101010",
+    "inkDark": "#101010",
+    "accent": "#b72918",
+    "grain": 0,
+    "highlight": "plain"
+  },
+  "templates": [
+    "cover-atarodo",
+    "atarodo"
+  ]
+}

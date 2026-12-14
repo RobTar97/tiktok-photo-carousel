@@ -1,0 +1,30 @@
+{
+  "title": "Dream Stack",
+  "lang": "ja",
+  "photos": "../photos",
+  "theme": { "preset": "dream-stack" },
+  "slides": [
+    {
+      "role": "cover",
+      "template": "cover-dream-stack",
+      "photo": "hallway.jpg",
+      "text": "誰もいない // 通路",
+      "sub": "An empty corridor."
+    },
+    {
+      "role": "build",
+      "template": "cover-dream-stack",
+      "variant": "crt",
+      "photo": "sea.jpg",
+      "text": "窓の向こうへ",
+      "sub": "Beyond the glass."
+    },
+    {
+      "role": "payoff",
+      "template": "cover-dream-stack",
+      "photo": "sunset.jpg",
+      "text": "外はまだ // 明るい",
+      "sub": "It is still light outside."
+    }
+  ]
+}

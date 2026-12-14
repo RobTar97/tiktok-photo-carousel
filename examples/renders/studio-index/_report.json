@@ -1,0 +1,146 @@
+{
+  "canvas": {
+    "format": "tiktok-9x16",
+    "w": 1080,
+    "h": 1920,
+    "chrome": "tiktok",
+    "gridCrop": "1:1"
+  },
+  "slides": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg"
+  ],
+  "cover": "cover.jpg",
+  "coverSlide": 1,
+  "issues": [],
+  "boxes": [
+    {
+      "holes": [],
+      "slide": 1,
+      "el": "kicker",
+      "role": "cover",
+      "template": "cover-studio-index",
+      "box": [
+        76,
+        445,
+        864,
+        493
+      ],
+      "color": "rgb(230, 242, 159)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 32,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "A visual study"
+    },
+    {
+      "holes": [],
+      "slide": 1,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-studio-index",
+      "box": [
+        76,
+        511,
+        864,
+        776
+      ],
+      "color": "rgb(230, 242, 159)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 147,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "600",
+      "text": "Learning tolook again"
+    },
+    {
+      "holes": [],
+      "slide": 2,
+      "el": "kicker",
+      "role": "build",
+      "template": "studio-interview",
+      "box": [
+        76,
+        1017,
+        864,
+        1065
+      ],
+      "color": "rgb(245, 200, 87)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 32,
+      "scrim": 0.92,
+      "hasPhoto": true,
+      "weight": "400",
+      "text": "Composition"
+    },
+    {
+      "holes": [],
+      "slide": 2,
+      "el": "headline",
+      "role": "build",
+      "template": "studio-interview",
+      "box": [
+        76,
+        1083,
+        864,
+        1480
+      ],
+      "color": "rgb(245, 200, 87)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 147,
+      "scrim": 0.92,
+      "hasPhoto": true,
+      "weight": "600",
+      "text": "Leave a littlespace"
+    },
+    {
+      "holes": [],
+      "slide": 3,
+      "el": "headline",
+      "role": "payoff",
+      "template": "studio-interview",
+      "box": [
+        76,
+        918,
+        864,
+        1315
+      ],
+      "color": "rgb(191, 229, 241)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 147,
+      "scrim": 0.94,
+      "hasPhoto": true,
+      "weight": "600",
+      "text": "Let the lightclose the story"
+    },
+    {
+      "holes": [],
+      "slide": 3,
+      "el": "sub",
+      "role": "payoff",
+      "template": "studio-interview",
+      "box": [
+        76,
+        1333,
+        754,
+        1480
+      ],
+      "color": "rgb(240, 238, 230)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 56,
+      "scrim": 0.94,
+      "hasPhoto": true,
+      "weight": "500",
+      "text": "One frame can finish the thought."
+    }
+  ],
+  "pageErrors": []
+}

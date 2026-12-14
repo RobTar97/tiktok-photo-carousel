@@ -40,6 +40,6 @@ them to approve hex codes.
 
 ## Logos
 
-There is no logo template. If a deck needs a lockup, put it on the `end-card`
-and nowhere else — a logo on every slide is a brand's instinct and a viewer's
-cue to swipe past.
+For a photo story, reserve the lockup for the closing card. For Flyer Carousel,
+set the deck's `logo` to a local file in the photo folder. A slide-level
+`logo` overrides it, so the close can carry the full brand lockup.

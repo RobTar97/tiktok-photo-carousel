@@ -1,0 +1,41 @@
+{
+  "title": "Cutout Board",
+  "photos": "../photos",
+  "theme": {
+    "preset": "cutout-board"
+  },
+  "slides": [
+    {
+      "role": "cover",
+      "template": "cover-cutout-board",
+      "photos": [
+        "hallway.jpg",
+        "sea.jpg",
+        "sunset.jpg"
+      ],
+      "text": "Make a // photo board",
+      "kicker": "A small collage exercise",
+      "sub": "Three frames that belong together."
+    },
+    {
+      "role": "build",
+      "template": "cutout-board",
+      "photos": [
+        "hallway.jpg",
+        "sea.jpg"
+      ],
+      "text": "Start with // two lines",
+      "sub": "The corridor and the horizon both pull your eye forward."
+    },
+    {
+      "role": "payoff",
+      "template": "cutout-board",
+      "photos": [
+        "sea.jpg",
+        "sunset.jpg"
+      ],
+      "text": "End on // a warmer note",
+      "sub": "Use the last frame to change the mood."
+    }
+  ]
+}

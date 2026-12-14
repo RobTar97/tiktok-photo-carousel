@@ -1,0 +1,23 @@
+{
+  "name": "pop-archive",
+  "label": "Pop Archive",
+  "signature": "Candy paper, monochrome photo cutouts and colourful code-drawn stickers.",
+  "theme": {
+    "display": "'Carousel Inter', sans-serif",
+    "text": "'Carousel Inter', sans-serif",
+    "mono": "'Carousel Space Mono', monospace",
+    "displayWeight": 900,
+    "sizeMax": 122,
+    "align": "center",
+    "bg": "#EDBED0",
+    "ink": "#231D25",
+    "inkDark": "#231D25",
+    "accent": "#EB9147",
+    "grain": 0.022,
+    "highlight": "plain"
+  },
+  "templates": [
+    "cover-pop-archive",
+    "pop-archive"
+  ]
+}

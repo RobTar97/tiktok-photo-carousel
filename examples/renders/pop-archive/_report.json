@@ -1,0 +1,146 @@
+{
+  "canvas": {
+    "format": "tiktok-9x16",
+    "w": 1080,
+    "h": 1920,
+    "chrome": "tiktok",
+    "gridCrop": "1:1"
+  },
+  "slides": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg"
+  ],
+  "cover": "cover.jpg",
+  "coverSlide": 1,
+  "issues": [],
+  "boxes": [
+    {
+      "holes": [],
+      "slide": 1,
+      "el": "headline",
+      "role": "cover",
+      "template": "cover-pop-archive",
+      "box": [
+        76,
+        1056,
+        864,
+        1351
+      ],
+      "color": "rgb(35, 29, 37)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 108,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "Three framesworth keeping"
+    },
+    {
+      "holes": [],
+      "slide": 1,
+      "el": "sub",
+      "role": "cover",
+      "template": "cover-pop-archive",
+      "box": [
+        326,
+        1365,
+        613,
+        1419
+      ],
+      "color": "rgb(35, 29, 37)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 41,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "500",
+      "text": "The photo shelf"
+    },
+    {
+      "holes": [],
+      "slide": 2,
+      "el": "headline",
+      "role": "build",
+      "template": "pop-archive",
+      "box": [
+        149,
+        1056,
+        790,
+        1278
+      ],
+      "color": "rgb(14, 14, 16)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 122,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "A wideopen view"
+    },
+    {
+      "holes": [],
+      "slide": 2,
+      "el": "sub",
+      "role": "build",
+      "template": "pop-archive",
+      "box": [
+        327,
+        1292,
+        613,
+        1353
+      ],
+      "color": "rgb(14, 14, 16)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 46,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "500",
+      "text": "The blue hour"
+    },
+    {
+      "holes": [],
+      "slide": 3,
+      "el": "headline",
+      "role": "payoff",
+      "template": "pop-archive",
+      "box": [
+        104,
+        1056,
+        836,
+        1278
+      ],
+      "color": "rgb(14, 14, 16)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 122,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "900",
+      "text": "The lastwarm light"
+    },
+    {
+      "holes": [],
+      "slide": 3,
+      "el": "sub",
+      "role": "payoff",
+      "template": "pop-archive",
+      "box": [
+        255,
+        1292,
+        684,
+        1353
+      ],
+      "color": "rgb(14, 14, 16)",
+      "ownBg": "rgba(0, 0, 0, 0)",
+      "ownBgImage": false,
+      "fontSize": 46,
+      "scrim": null,
+      "hasPhoto": true,
+      "weight": "500",
+      "text": "Filed under evenings"
+    }
+  ],
+  "pageErrors": []
+}

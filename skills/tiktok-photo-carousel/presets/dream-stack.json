@@ -1,0 +1,22 @@
+{
+  "name": "dream-stack",
+  "label": "Dream Stack",
+  "for": "liminal photo diaries, dreamcore scenes, bilingual photo stories",
+  "signature": "Offline pixel type above a single photo window on a midnight ground, with an optional CRT frame and scanlines.",
+  "theme": {
+    "display": "'Carousel DotGothic16', monospace",
+    "text": "'Carousel DotGothic16', monospace",
+    "mono": "'Carousel DotGothic16', monospace",
+    "displayWeight": 400,
+    "sizeMax": 108,
+    "align": "center",
+    "bg": "#05050A",
+    "ink": "#F5F6FF",
+    "muted": "#C8CDE1",
+    "accent": "#DDE6FF",
+    "grain": 0.045,
+    "vignette": 0,
+    "highlight": "plain"
+  },
+  "templates": ["cover-dream-stack"]
+}

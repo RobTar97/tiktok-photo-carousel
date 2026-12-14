@@ -1,0 +1,24 @@
+{
+  "name": "cutout-board",
+  "label": "Cutout Board",
+  "signature": "Grid paper, stacked black type, outlined cutouts and code-drawn stationery.",
+  "theme": {
+    "display": "'Carousel Inter', sans-serif",
+    "text": "'Carousel Inter', sans-serif",
+    "mono": "'Carousel Space Mono', monospace",
+    "displayWeight": 900,
+    "sizeMax": 156,
+    "align": "center",
+    "paper": "#F2F1EB",
+    "bg": "#F2F1EB",
+    "ink": "#202121",
+    "inkDark": "#202121",
+    "accent": "#19487F",
+    "grain": 0.018,
+    "highlight": "plain"
+  },
+  "templates": [
+    "cover-cutout-board",
+    "cutout-board"
+  ]
+}

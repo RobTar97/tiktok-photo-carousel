@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * gallery.js - build a standalone interactive HTML gallery showing all 46
- * templates across all 15 presets using any real photo folder or demo photos.
+ * gallery.js - build a standalone interactive HTML gallery showing every
+ * template and preset using any real photo folder or demo photos.
  *
  *   node skills/tiktok-photo-carousel/scripts/gallery.js \
  *     --photos examples/photos --analysis examples/decks/analysis.json \
@@ -15,6 +15,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const localFontCss = require("./local-fonts");
 
 function argv(name, fallback) {
   const i = process.argv.indexOf("--" + name);
@@ -80,15 +81,15 @@ presetFiles.forEach((f) => {
   if (p.css) presetCssChunks.push(`/* === PRESET: ${name} === */\n${p.css}`);
   presetMeta.push({
     name,
-    vibe: p.notes || p.vibe || "",
+    vibe: p.notes || p.vibe || p.signature || "",
     useWhen: p.useWhen || "",
     templates: p.templates || [],
   });
 });
 
-/* --- catalog of all 46 templates ---------------------------------------- */
+/* --- template catalog -------------------------------------------------- */
 const CATEGORIES = [
-  { id: "all", label: "All 46" },
+  { id: "all", label: "All templates" },
   { id: "covers", label: "Covers" },
   { id: "editorial", label: "Editorial" },
   { id: "multi-photo", label: "Multi-Photo" },
@@ -149,6 +150,36 @@ const CATALOG = [
   { category: "diary-native", nativePreset: "sunlit", desc: "Ribbon place tag with corner flow accents", slide: { role: "build", template: "ribbon-destination", photo: pMain(0), kicker: "west bay", text: "Harbour // stairs." } },
   { category: "diary-native", nativePreset: "sunlit", desc: "Soft travel suggestion on warm film tint", slide: { role: "build", template: "ribbon-tip", photo: pMain(1), kicker: "worth the walk", text: "Stay late" } },
 
+  // Reference-led editorial layouts.
+  { category: "covers", nativePreset: "after-dark", desc: "Glowing white cover type over a muted photograph", slide: { role: "cover", template: "cover-glow-type", photo: pMain(0), kicker: "Look up", text: "After // dark", align: "center", scrim: 0.70 } },
+  { category: "editorial", nativePreset: "after-dark", desc: "Full-bleed monochrome editorial with optional outline type", slide: { template: "glow-type", photo: pMain(1), kicker: "Along the water", text: "*Late* light", pos: "lower", variant: "outline", scrim: 0.76 } },
+  { category: "covers", nativePreset: "cutout-press", desc: "Slanted condensed type and an orange-edged monochrome subject", slide: { role: "cover", template: "cover-cutout-poster", photo: pMain(1), text: "What // catches // *the light?*", scrim: 0.72 } },
+  { category: "covers", nativePreset: "studio-manifesto", desc: "Oxblood type on warm paper, with optional circled emphasis", slide: { role: "cover", template: "cover-studio-type", kicker: "Light study", text: "Follow // the *light.*", sub: "A short walk by the bay." } },
+  { category: "editorial", nativePreset: "studio-manifesto", desc: "Tight cream typography over photo, with a paper-and-photo variant", slide: { template: "studio-photo", photo: pMain(0), kicker: "At the rail", text: "Watch the // water.", pos: "middle", scrim: 0.76 } },
+  { category: "covers", nativePreset: "doodle-diary", desc: "Butter-yellow diary lettering over candid photography", slide: { role: "cover", template: "cover-doodle-diary", photo: pMain(2), text: "A walk by // the water", align: "center", scrim: 0.77 } },
+  { category: "diary-native", nativePreset: "doodle-diary", desc: "Tilted rounded title, blue paper strips and hand-drawn marks", slide: { template: "doodle-note", photo: pMain(1), text: "Stay a little", sub: "let the sky // change colour", variant: "tilted", pos: "middle", scrim: 0.77 } },
+  { category: "covers", nativePreset: "dream-stack", desc: "Pixel captions over a midnight photo window with an optional CRT bezel", slide: { role: "cover", template: "cover-dream-stack", photo: pMain(1), text: "窓の向こうへ", sub: "Beyond the glass.", variant: "crt" } },
+
+  { category: "covers", nativePreset: "creator-brief", desc: "Bold stacked white type over a creator photo", slide: { role: "cover", template: "cover-creator-brief", photo: pMain(0), text: "HOW I FRAME // A WALK", kicker: "Framing notes", align: "center", scrim: 0.86} },
+  { category: "editorial", nativePreset: "creator-brief", desc: "Article typography with a wide photo and inset proof", slide: { role: "build", template: "creator-proof-panel", photo: pMain(0), photos: [pMain(0), pMain(1)], text: "Find the // leading lines.", size: 116, sub: "Let one line pull the eye into the frame."} },
+  { category: "covers", nativePreset: "cutout-board", desc: "Graph-paper header with overlapping outlined photos", slide: { role: "cover", template: "cover-cutout-board", photos: [pMain(0), pMain(1), pMain(2)], text: "Make a // photo board", kicker: "A small collage exercise", sub: "Three frames that belong together."} },
+  { category: "editorial", nativePreset: "cutout-board", desc: "Two layered photos under an editable collage note", slide: { role: "build", template: "cutout-board", photos: [pMain(0), pMain(1)], text: "Start with // two lines", sub: "The corridor and the horizon both pull your eye forward."} },
+  { category: "covers", nativePreset: "personal-journal", desc: "Warm photo, pink italic type and an optional keepsake print", slide: { role: "cover", template: "cover-personal-journal", photo: pMain(2), photos: [pMain(2), pMain(1)], text: "A note from // _a slower day_", kicker: "From my photo diary", scrim: 0.81} },
+  { category: "editorial", nativePreset: "personal-journal", desc: "Notebook binding with a candid photo and editable diary copy", slide: { role: "build", template: "journal-note", photo: pMain(0), photos: [pMain(0), pMain(1)], variant: "notebook", text: "I took the // _long way_", sub: "There was time to notice the light.", scrim: 0.92} },
+  { category: "covers", nativePreset: "studio-index", desc: "Graphite cover, fine key lines and a contrast serif", slide: { role: "cover", template: "cover-studio-index", photo: pMain(0), text: "Learning to // _look again_", kicker: "A visual study"} },
+  { category: "editorial", nativePreset: "studio-index", desc: "Full-bleed editorial interview frame with a lower title", slide: { role: "build", template: "studio-interview", photo: pMain(1), text: "Leave a little // _space_", kicker: "Composition", scrim: 0.92} },
+  ...["crumb-house", "atarodo"].flatMap((nativePreset) => {
+    const deck = require("../examples/" + nativePreset + ".json");
+    return deck.slides.slice(0, 2).map((slide) => ({
+      category: slide.role === "cover" ? "covers" : "editorial",
+      nativePreset,
+      desc: "Flyer Carousel · " + deck.title + " · " + slide.scene,
+      slide: { ...slide, handle: deck.handle }
+    }));
+  }),
+  { category: "covers", nativePreset: "pop-archive", desc: "Candy-paper cover, monochrome photo and code-drawn stickers", slide: { role: "cover", template: "cover-pop-archive", photo: pMain(0), text: "Three frames // worth keeping", sub: "The photo shelf"} },
+  { category: "editorial", nativePreset: "pop-archive", desc: "A collectible photo card with a replaceable colour ground", slide: { role: "build", template: "pop-archive", photo: pMain(1), text: "A wide // open view", bg: "#C0B0E9", sub: "The blue hour"} },
+
   // Closers & FX (5)
   { category: "closers-fx", nativePreset: "atlas", desc: "Photo-backed closing frame with solid pill CTA", slide: { role: "cta", template: "photo-close", photo: pMain(2), text: "Save this route for your next free afternoon", sub: "keeps real photography through the last swipe", cta: "save" } },
   { category: "closers-fx", nativePreset: "together", desc: "Gentle closing line nested in parentheses", slide: { role: "cta", template: "soft-close", photo: pMain(0), text: "(send this to someone // you want to walk with)" } },
@@ -174,7 +205,7 @@ const shellVars = [grainMatch ? grainMatch[0] : "", linenMatch ? linenMatch[0] :
 function familyOf(css) {
   return css ? String(css).split(",")[0].replace(/['"]/g, "").trim() : "";
 }
-const GENERIC = /^(system-ui|ui-|serif|sans-serif|monospace|cursive|Georgia|Times New Roman)/;
+const GENERIC = /^(Carousel |system-ui|ui-|serif|sans-serif|monospace|cursive|Georgia|Times New Roman)/;
 const specs = new Map();
 const addSpec = (s) => { const f = s.split(":")[0].trim(); if (!specs.has(f)) specs.set(f, s.trim()); };
 const addFam = (css, w) => { const f = familyOf(css); if (f && !GENERIC.test(f) && !specs.has(f)) specs.set(f, f + ":wght@" + w); };
@@ -195,8 +226,9 @@ const fontsHtml =
   `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${q}&display=swap">`;
 
 const css = fs.readFileSync(path.join(HERE, "html", "templates.css"), "utf8") +
-  "\n\n" + presetCssChunks.join("\n\n");
+  "\n" + localFontCss(Object.values(presets)) + "\n\n" + presetCssChunks.join("\n\n");
 const js = fs.readFileSync(path.join(HERE, "html", "art.js"), "utf8") + "\n" +
+  fs.readFileSync(path.join(HERE, "html", "flyers.js"), "utf8") + "\n" +
   fs.readFileSync(path.join(HERE, "html", "engine.js"), "utf8");
 
 let photoBase = path.relative(path.dirname(outPath), photosDir).split(path.sep).join("/");
@@ -361,7 +393,7 @@ body {
     <span class="gal-title">${title.replace(/[<&]/g, "")}</span>
     <span class="gal-count" id="gal-count"></span>
     <div class="gal-tabs">
-      <button type="button" class="on" data-tab="templates">46 Templates</button>
+      <button type="button" class="on" data-tab="templates">${CATALOG.length} Templates</button>
       <button type="button" data-tab="presets">15 Presets Side-by-Side</button>
     </div>
     <input type="search" id="gal-search" placeholder="Filter templates...">
@@ -488,6 +520,13 @@ ${js}
       return DATA.presetMeta.filter(function (pm) {
         return !q || (pm.name + " " + pm.vibe + " " + pm.useWhen).toLowerCase().indexOf(q) >= 0;
       }).map(function (pm) {
+        var flyer = DATA.catalog.find(function (item) {
+          return item.slide.template === "cover-" + pm.name && ["crumb-house", "atarodo"].includes(pm.name);
+        });
+        if (flyer) return {
+          title: pm.name, badge: "Flyer Carousel", desc: flyer.desc,
+          slide: applyAnalysis(Object.assign({}, flyer.slide, { preset: pm.name }))
+        };
         return {
           title: pm.name,
           badge: "preset",

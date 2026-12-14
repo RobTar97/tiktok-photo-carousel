@@ -1,6 +1,6 @@
 ---
 name: tiktok-photo-carousel
-description: Create TikTok and Instagram photo-mode carousels from the user's photos and video clips. Includes fifteen style presets, forty-six layouts, multi-platform canvases (9:16, 4:5, 3:4, 1:1), non-destructive film grades, interactive showcase gallery, frame extraction, code-drawn art, an upgraded review studio, and readability audits. Use for photo carousels, travel or tips slides, photo dumps, and text over real photography; does not generate or source stock/AI replacement imagery.
+description: Create TikTok and Instagram photo-mode carousels from the user's photos and video clips. Includes twenty-seven style presets, sixty-eight layouts, multi-platform canvases (9:16, 4:5, 3:4, 1:1), non-destructive film grades, interactive showcase gallery, frame extraction, code-drawn art, an upgraded review studio, and readability audits. Use for photo carousels, travel or tips slides, photo dumps, and text over real photography; includes Flyer Carousel for code-drawn brand stories with optional AI illustration on explicit request.
 license: MIT
 metadata:
   version: "3.2.0"
@@ -12,9 +12,14 @@ Turns the user's photos and clips into a finished carousel (`tiktok-9x16`,
 `ig-4x5`, `ig-3x4`, `square-1x1`, or `editorial-clean`): designed, reviewed,
 approved, exported, and checked.
 
-**Imagery comes only from what the user shot.** Photos, frames pulled from
-their video, and drawings made by code from those photos. Never generate
-images with AI, and never use stock.
+**Use original photos, clips or code-drawn artwork by default.** For Flyer
+Carousel, follow [the flyer guide](references/flyer-carousel.md). Start from
+[Crumb House](examples/crumb-house.json) or [Atarodo](examples/atarodo.json).
+For code-only flyers, skip photo collection and use the bundled SVG scenes.
+Only request AI artwork when the user explicitly asks. Warn about possible
+platform AI labels, provider costs and disclosure settings before generation.
+Use the guide's native Codex, Codex CLI or Antigravity workflow. Mark every
+generated slide with `artworkSource: "ai"`. Keep private photos local.
 
 Your judgment goes into choosing frames, writing the hook, picking the style
 and ordering the deck. Geometry, contrast and type fitting are measured by
@@ -73,6 +78,11 @@ much it explains. Assign roles: cover, build, payoff, cta.
 ([references/video.md](references/video.md))
 
 ## Phase 2 - Hook and copy
+
+Apply the [title, story and final review rules](references/writing.md) to every
+deck, including user-selected templates. For Crumb House and Atarodo also use
+the [Flyer Carousel layout rules](references/flyer-carousel.md). Keep the
+user's supplied names, facts, spelling, accents and approved wording intact.
 
 The hook decides everything. Follow [references/hooks.md](references/hooks.md):
 write 8-10 candidates across four or more mechanisms, score them, and offer
@@ -196,13 +206,13 @@ Do not post anything for the user.
 | `scripts/frames.py` | clips -> scene-diverse best frames (ffmpeg, HDR tone-mapped), `_frames.html` picker, `--around` beats |
 | `scripts/analyze.py` | photos -> palette, focus, `subjectBox`, `faceHint`, `bestBand`, `recommendedTemplates`, `suggestedGrade`, grids; upright resized copies |
 | `scripts/build.js` | deck.json -> self-contained carousel.html (`--format`, `pos: "auto"`, copy lint, `--watch` live reload) |
-| `scripts/gallery.js` | interactive filterable showcase of all 46 templates × 15 presets on any photo folder |
+| `scripts/gallery.js` | interactive filterable showcase of all 68 templates and 27 presets on any photo folder |
 | `scripts/apply-edits.js` | merges `edits.json` copy, visual tunes (`focus`, `zoom`, `scrim`, `grade`), annotation positions, and slide `order` into `deck.json` |
 | `scripts/export.js` | single or multi-platform export (`--formats`), `upload/`, cover, contact sheet, safe-zone report |
 | `scripts/audit.py` | format-aware contrast and size audit of the shipped pixels; `--fix` |
 | `scripts/selftest.js` | renders every template, preset, gallery, video grab and generator and checks them |
 | `html/templates.css` `engine.js` `art.js` `shell.html` | the engine and interactive review studio |
-| `presets/*.json` | the fifteen ready-made looks |
+| `presets/*.json` | the twenty-seven ready-made looks |
 | `brand/` | brand kits |
 | `scripts/carousel.py` | legacy Pillow renderer - offline, text over photo only |
 

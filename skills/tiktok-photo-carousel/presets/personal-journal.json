@@ -1,0 +1,24 @@
+{
+  "name": "personal-journal",
+  "label": "Personal Journal",
+  "signature": "Candid photography, pink italic accents, inked notes and keepsake photo inserts.",
+  "theme": {
+    "display": "'Carousel Inter', sans-serif",
+    "text": "'Carousel Inter', sans-serif",
+    "serif": "'Carousel Lora', Georgia, serif",
+    "hand": "'Carousel Caveat', cursive",
+    "displayWeight": 800,
+    "sizeMax": 153,
+    "bg": "#30241F",
+    "ink": "#FFF1D7",
+    "muted": "#FFF5E6",
+    "accent": "#FFCEDA",
+    "grain": 0.05,
+    "vignette": 0.18,
+    "highlight": "plain"
+  },
+  "templates": [
+    "cover-personal-journal",
+    "journal-note"
+  ]
+}

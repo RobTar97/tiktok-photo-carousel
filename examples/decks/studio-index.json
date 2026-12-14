@@ -1,0 +1,34 @@
+{
+  "title": "Studio Index",
+  "photos": "../photos",
+  "theme": {
+    "preset": "studio-index"
+  },
+  "slides": [
+    {
+      "role": "cover",
+      "template": "cover-studio-index",
+      "photo": "hallway.jpg",
+      "text": "Learning to // _look again_",
+      "kicker": "A visual study"
+    },
+    {
+      "role": "build",
+      "template": "studio-interview",
+      "photo": "sea.jpg",
+      "text": "Leave a little // _space_",
+      "kicker": "Composition",
+      "accent": "#F5C857",
+      "scrim": 0.92
+    },
+    {
+      "role": "payoff",
+      "template": "studio-interview",
+      "photo": "sunset.jpg",
+      "text": "Let the light // _close the story_",
+      "sub": "One frame can finish the thought.",
+      "accent": "#BFE5F1",
+      "scrim": 0.94
+    }
+  ]
+}

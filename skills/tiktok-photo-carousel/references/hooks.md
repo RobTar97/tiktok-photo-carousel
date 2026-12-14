@@ -7,13 +7,18 @@ swiping.
 
 Everything else in the deck is wasted if the hook loses them.
 
-## The rules (the build linter checks these)
+## The rules
+
+Use the [writing checklist](writing.md) for the cover, supporting copy and close.
+The build checks length and flags common filler. Review truth, relevance and
+the promise of the headline yourself. Flyer covers can lead with a short
+number and unit when the supporting line explains the question.
 
 | Rule | Why |
 |---|---|
 | **5-9 words**, 7 or fewer is better | It has to land before the thumb moves |
 | **One highlighted word**, the payload | The eye lands there first |
-| **No place or brand name** | The name is the reveal - giving it away closes the question |
+| **Use a name when it matters** | Name the product or place if it helps the reader. Save it for the reveal when discovery drives the story. |
 | **No throat-clearing** | "Hi guys", "So I went to", "In this post" spend the only second you have |
 | **True** | Never invent a number, ranking, price or date. A hook that lies loses the comments |
 

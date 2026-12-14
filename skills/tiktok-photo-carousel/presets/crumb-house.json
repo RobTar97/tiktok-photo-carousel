@@ -1,0 +1,22 @@
+{
+  "name": "crumb-house",
+  "label": "Crumb House",
+  "signature": "Flat bakery illustrations, bold numbers and clear explanations.",
+  "theme": {
+    "display": "'Carousel Inter', sans-serif",
+    "text": "'Carousel Inter', sans-serif",
+    "displayWeight": 900,
+    "sizeMax": 126,
+    "align": "left",
+    "bg": "#f6c700",
+    "ink": "#101010",
+    "inkDark": "#101010",
+    "accent": "#b72918",
+    "grain": 0,
+    "highlight": "plain"
+  },
+  "templates": [
+    "cover-crumb-house",
+    "crumb-house"
+  ]
+}

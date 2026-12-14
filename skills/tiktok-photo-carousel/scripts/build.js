@@ -26,6 +26,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const localFontCss = require("./local-fonts");
 
 /* --- args ------------------------------------------------------------- */
 function argv(name, fallback) {
@@ -92,7 +93,12 @@ const FORMAT_ALIASES = {
   "clean": "editorial-clean", "universal": "editorial-clean",
 };
 const formatArg = argv("format");
-const rawFormat = String(formatArg && formatArg !== true ? formatArg : (deck.format || "tiktok-9x16")).toLowerCase().trim();
+const flyerStyles = ["crumb-house", "atarodo"];
+const isFlyer = (s) => flyerStyles.includes(s.template
+  ? s.template.replace(/^cover-/, "") : s.preset || deck.theme?.preset);
+const flyerDeck = deck.slides.length > 0 && deck.slides.every(isFlyer);
+const defaultFormat = flyerDeck ? "ig-4x5" : "tiktok-9x16";
+const rawFormat = String(formatArg && formatArg !== true ? formatArg : (deck.format || defaultFormat)).toLowerCase().trim();
 const canonicalFormat = FORMATS[rawFormat] ? rawFormat : FORMAT_ALIASES[rawFormat];
 if (!canonicalFormat) {
   errors.push(`unknown format "${rawFormat}" - available: ${Object.keys(FORMATS).join(", ")}`);
@@ -122,6 +128,31 @@ function loadPreset(name) {
 }
 const presetNames = new Set();
 const deckTheme = deck.theme || {};
+const flyerScenes = require("../html/flyers");
+const aiSlides = [];
+deck.slides.forEach((s, i) => {
+  const style = s.preset || deckTheme.preset;
+  if (!s.template && flyerStyles.includes(style)) {
+    s.template = i === 0 || s.role === "cover" ? "cover-" + style : style;
+  }
+  const layout = String(s.template || "").replace(/^cover-/, "");
+  if (!flyerStyles.includes(layout)) return;
+  if (!style) s.preset = layout;
+  if (s.bg != null && !/^#[0-9a-f]{6}$/i.test(s.bg)) errors.push(`slide ${i + 1}: use one solid #RRGGBB colour for the flyer.`);
+  if (s.scene && !flyerScenes.includes(s.scene)) errors.push(`slide ${i + 1}: unknown Flyer scene. Choose ${flyerScenes.join(", ")}.`);
+  if (s.artworkSource && !["ai", "local", "code"].includes(s.artworkSource)) {
+    errors.push(`slide ${i + 1}: artworkSource must be code, local or ai.`);
+  }
+  if (s.artworkSource === "code" && s.photo) errors.push(`slide ${i + 1}: remove photo to use code artwork.`);
+  if (s.variant === "close" && s.photo) errors.push(`slide ${i + 1}: close is type-only. Remove photo or change variant.`);
+  if (s.artworkSource === "ai") {
+    if (!s.photo) errors.push(`slide ${i + 1}: AI artwork needs a local photo filename.`);
+    aiSlides.push(i + 1);
+  }
+});
+if (aiSlides.length) {
+  warnings.push(`AI-generated artwork on slides ${aiSlides.join(", ")}. Review the images and disclosure settings before posting. Platforms may apply an AI label.`);
+}
 if (deckTheme.preset) presetNames.add(deckTheme.preset);
 deck.slides.forEach((s) => s.preset && presetNames.add(s.preset));
 const presets = {};
@@ -163,6 +194,7 @@ const DEFAULT_POS = {
   "inset-editorial": "lower",
   "seamless-pan": "lower",
   "spec-card": "lower",
+  "journal-note": "lower",
 };
 deck.grids = {};
 deck.slides.forEach((s, i) => {
@@ -170,8 +202,12 @@ deck.slides.forEach((s, i) => {
   if (s.pos === "auto") s.pos = (a0 && a0.bestBand) || DEFAULT_POS[s.template] || "upper";
   else s.pos = s.pos || DEFAULT_POS[s.template] || "upper";
   const used = [].concat(s.photo || [], s.photos || []);
+  if (isFlyer(s) && (s.logo || deck.logo)) used.push(s.logo || deck.logo);
   used.forEach((p) => {
-    if (!fs.existsSync(path.join(photosDir, p))) warnings.push(`slide ${i + 1}: photo not found - ${p}`);
+    if (!fs.existsSync(path.join(photosDir, p))) {
+      const messages = flyerStyles.includes(String(s.template).replace(/^cover-/, "")) ? errors : warnings;
+      messages.push(`slide ${i + 1}: photo not found - ${p}`);
+    }
     else if (Object.keys(analysis).length && !analysis[p]) warnings.push(`slide ${i + 1}: "${p}" is not in analysis.json - run analyze.py again`);
   });
   const a = s.photo ? analysis[s.photo] : null;
@@ -207,7 +243,7 @@ deck.slides.forEach((s, i) => {
 function familyOf(css) {
   return css ? String(css).split(",")[0].replace(/['"]/g, "").trim() : "";
 }
-const GENERIC = /^(system-ui|ui-|serif|sans-serif|monospace|cursive|Georgia|Times New Roman)/;
+const GENERIC = /^(Carousel |system-ui|ui-|serif|sans-serif|monospace|cursive|Georgia|Times New Roman)/;
 function fontsTag() {
   if (theme.fontLink) return theme.fontLink;
   if (theme.fontSource === "local" || theme.fontSource === "none") return "";
@@ -268,6 +304,9 @@ function lintCopy() {
   // A concept board is several decks' openers side by side, not a deck:
   // judge each slide's copy, skip the rules about the deck as a whole.
   const board = deck.board === true;
+  if (flyerDeck && !board && (n < 5 || n > 8)) {
+    lint.push(["warn", "Flyer Carousel usually fits 5–8 slides. Check the pacing."]);
+  }
   if (!board && n < 3) lint.push(["warn", `only ${n} slide(s) - a carousel needs at least 3 to earn a swipe`]);
   if (!board && n > fmt.maxSlides) {
     lint.push(["error", fmt.format === "tiktok-9x16"
@@ -290,21 +329,40 @@ function lintCopy() {
   const never = ((deck.brandRules && deck.brandRules.never) || []).map((w) => w.toLowerCase());
   deck.slides.forEach((s, i) => {
     const at = `slide ${i + 1}`;
+    const flyer = isFlyer(s);
+    const title = words(s.text).join(" ");
+    if (flyer && !title) lint.push(["error", `${at}: supply a visible headline in text. The deck title is metadata.`]);
+    if (flyer && s.kicker) lint.push(["warn", `${at}: fold the kicker into the headline or supporting copy.`]);
+    if (flyer && s.variant === "close" && s.template.startsWith("cover-")) {
+      lint.push(["error", `${at}: give the cover an illustration. Reserve close for the final slide.`]);
+    }
+    if (/[A-Z]{2}/.test(title) && !/[a-z]/.test(title) && title.split(" ").length >= 3) {
+      lint.push(["warn", `${at}: use sentence case unless the full headline is an official name.`]);
+    }
+    if (/^(?:in this (?:post|carousel)|hi guys|let.s dive in|everything you need to know)\b/i.test(title)) {
+      lint.push(["warn", `${at}: lead with the specific fact, question or surprise.`]);
+    }
+    if (!board && (s.cta || s.role === "cta") && i < n - 1) {
+      lint.push(["warn", `${at}: reserve the call to action for the closing slide.`]);
+    }
     const specVals = Array.isArray(s.specs) ? s.specs.map((r) => r && r.value).filter(Boolean) : [];
     const all = [s.kicker, s.text, s.sub, s.cta]
       .concat((s.annotations || []).map((a) => a.text), specVals)
       .filter(Boolean).join(" ");
     const count = ja ? all.replace(/\s|\*|_|\/\//g, "").length / 2.5 : words(all).length;
     // ~4 words a second on a phone; photo mode moves on after 3-5 seconds.
-    if (count > 18) lint.push(["error", `${at}: ~${Math.round(count)} words - nobody reads that before it advances; split the slide`]);
+    if (count > (flyer ? 25 : 18)) lint.push(["error", `${at}: ~${Math.round(count)} words - split the slide into two ideas`]);
     else if (count > 14) lint.push(["warn", `${at}: ~${Math.round(count)} words - tight for a 3-4 second slide`]);
     const marks = (String(s.text || "").match(/\*[^*]+\*/g) || []).length;
-    if (marks > 1) lint.push(["warn", `${at}: ${marks} highlights - one per slide, or none of them stands out`]);
+    const highlightLimit = s.template === "cover-cutout-poster" && s.variant === "cutout" ? 2 : 1;
+    if (marks > highlightLimit) lint.push(["warn", `${at}: ${marks} highlights - aim for ${highlightLimit} or fewer`]);
     if (s.cta || s.role === "cta") ctas++;
     if (LOUD.indexOf(s.template) >= 0) loud++;
     // Numbered lists, candid diaries, pans and native series can repeat intentionally.
     if (!board && i > 0 && s.template === deck.slides[i - 1].template &&
-        !["numbered-moment", "diary-note", "routine-pair", "numbered-editorial", "native-caption", "triptych-strip", "seamless-pan", "spec-card"].includes(s.template)) {
+        !["numbered-moment", "diary-note", "routine-pair", "numbered-editorial", "native-caption", "triptych-strip", "seamless-pan", "spec-card",
+          "glow-type", "studio-photo", "doodle-note", "cover-dream-stack", "creator-proof-panel",
+          "cutout-board", "journal-note", "studio-interview", "pop-archive", "crumb-house", "atarodo"].includes(s.template)) {
       lint.push(["warn", `${at}: same template as the slide before - neighbours should differ`]);
     }
     const low = all.toLowerCase();
@@ -317,6 +375,7 @@ function lintCopy() {
     }
   });
   if (!board && ctas > 1) lint.push(["warn", `${ctas} calls to action - keep one, on the last slide`]);
+  if (flyerDeck && !board && !ctas) lint.push(["warn", "End with one specific action. Mark the final slide with role cta or use the cta field."]);
   if (!board && loud > 3) lint.push(["warn", `${loud} loud templates - more than three and none of them is loud any more`]);
   return lint;
 }
@@ -333,12 +392,15 @@ const presetCss = Object.values(presets)
   .map((p) => `/* === PRESET: ${p.name} === */\n${p.css}`)
   .join("\n");
 const css = fs.readFileSync(path.join(HERE, "html", "templates.css"), "utf8") +
+  "\n" + localFontCss([theme, ...Object.values(deck.presets), ...deck.slides.map((s) => s.fonts)]) +
   (presetCss ? "\n\n" + presetCss : "");
 const js = fs.readFileSync(path.join(HERE, "html", "art.js"), "utf8") + "\n" +
+  fs.readFileSync(path.join(HERE, "html", "flyers.js"), "utf8") + "\n" +
   fs.readFileSync(path.join(HERE, "html", "engine.js"), "utf8");
 
 const formatLabel = fmt.format !== "tiktok-9x16" ? `${fmt.format} (${fmt.w}x${fmt.h}) · ` : "";
 const meta =
+  (aiSlides.length ? "⚠ AI artwork · check disclosure before posting · " : "") +
   deck.slides.length + " slides · " +
   formatLabel +
   (deck.preset ? deck.preset.name + " · " : "") +

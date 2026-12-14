@@ -1,0 +1,23 @@
+{
+  "name": "after-dark",
+  "label": "After Dark",
+  "signature": "Architecture and fashion photography with white high-impact type, glow and fine linework.",
+  "theme": {
+    "display": "'Carousel Inter', system-ui, sans-serif",
+    "text": "'Carousel Inter', system-ui, sans-serif",
+    "displayWeight": 900,
+    "sizeMax": 186,
+    "bg": "#171717",
+    "ink": "#FFFFFF",
+    "muted": "#FFFFFF",
+    "accent": "#FFFFFF",
+    "grain": 0.04,
+    "vignette": 0.19,
+    "highlight": "plain"
+  },
+  "art": {},
+  "templates": [
+    "cover-glow-type",
+    "glow-type"
+  ]
+}

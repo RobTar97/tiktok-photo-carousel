@@ -115,6 +115,28 @@ const TEMPLATES = [
   { template: "photo-close", role: "cta", photo: "b.png", text: "Save this walk for later", sub: "replaces flat end card", cta: "save" },
   { template: "seamless-pan", photo: "c.png", pan: "left", text: "Left half // of a wide shot" },
   { template: "seamless-pan", photo: "c.png", pan: "right", text: "Right half // across the swipe", sub: "exact pixel seam" },
+  { template: "cover-glow-type", preset: "after-dark", role: "cover", photo: "a.png", kicker: "Look up", text: "After // dark", scrim: .86 },
+  { template: "glow-type", preset: "after-dark", photo: "b.png", text: "*Late* light", variant: "outline", pos: "lower", scrim: .86 },
+  { template: "cover-cutout-poster", preset: "cutout-press", role: "cover", photo: "cutout.png", variant: "cutout", text: "What // changes // *when* // you // *look* // up?", scrim: .95 },
+  { template: "cover-studio-type", preset: "studio-manifesto", role: "cover", kicker: "Light study", text: "Follow // the *light.*" },
+  { template: "studio-photo", preset: "studio-manifesto", photo: "a.png", text: "Harbour // at dusk.", variant: "inset", pos: "middle" },
+  { template: "cover-doodle-diary", preset: "doodle-diary", role: "cover", photo: "a.png", text: "A walk // at dusk", scrim: .85 },
+  { template: "doodle-note", preset: "doodle-diary", photo: "b.png", text: "Stay a little", sub: "let the sky // change colour", variant: "tilted", scrim: .85 },
+  { template: "cover-dream-stack", preset: "dream-stack", role: "cover", photo: "a.png", text: "誰もいない // 通路", sub: "An empty corridor.", variant: "crt" },
+  { preset: "creator-brief", role: "cover", template: "cover-creator-brief", photo: "a.png", text: "How I frame // a walk", kicker: "Framing notes", align: "center", scrim: .86 },
+  { preset: "creator-brief", template: "creator-proof-panel", photo: "a.png", photos: ["a.png", "b.png"], text: "Find the // leading lines", sub: "Follow one line into the frame" },
+  { preset: "cutout-board", role: "cover", template: "cover-cutout-board", photos: ["cutout.png", "cutout.png", "cutout.png", "cutout.png"], variant: "cutouts", text: "Make a // photo board", kicker: "A collage exercise" },
+  { preset: "cutout-board", template: "cutout-board", photos: ["a.png", "b.png"], text: "Start with // two lines", sub: "Both lines pull your eye forward" },
+  { preset: "personal-journal", role: "cover", template: "cover-personal-journal", photo: "c.png", photos: ["c.png", "b.png"], text: "A note from // _a slower day_", kicker: "From my photo diary", scrim: .81 },
+  { preset: "personal-journal", template: "journal-note", photo: "a.png", photos: ["a.png", "b.png"], variant: "notebook", text: "I took the // _long way_", sub: "There was time to notice the light", scrim: .92 },
+  { preset: "studio-index", role: "cover", template: "cover-studio-index", photo: "a.png", text: "Learning to // _look again_", kicker: "A visual study" },
+  { preset: "studio-index", template: "studio-interview", photo: "b.png", text: "Leave a little // _space_", kicker: "Composition", scrim: .92 },
+  ...["crumb-house", "atarodo"].flatMap((preset) => {
+    const deck = require("../examples/" + preset + ".json");
+    return deck.slides.slice(0, 2).map((slide) => ({ preset, ...slide, handle: deck.handle }));
+  }),
+  { preset: "pop-archive", role: "cover", template: "cover-pop-archive", photo: "cutout.png", variant: "cutout", text: "Three frames // worth keeping", sub: "The photo shelf" },
+  { preset: "pop-archive", template: "pop-archive", photo: "b.png", text: "A wide // open view", bg: "#C0B0E9", sub: "The blue hour" },
 ];
 
 const PRESETS = fs.readdirSync(path.join(HERE, "presets")).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));
@@ -147,6 +169,9 @@ const ART = [
     await painter.setContent(`<body style="margin:0"><div style="width:1600px;height:1200px;background:${bg}"></div></body>`);
     await painter.screenshot({ path: path.join(PHOTOS, name) });
   }
+  await painter.setViewportSize({ width: 480, height: 720 });
+  await painter.setContent('<body style="margin:0"><div style="width:480px;height:720px;background:#554;clip-path:ellipse(43% 49%)"></div></body>');
+  await painter.screenshot({ path: path.join(PHOTOS, "cutout.png"), omitBackground: true });
   await browser.close();
   step("placeholder photos drawn");
 
@@ -456,7 +481,7 @@ const ART = [
   }
   step("multi-platform export: ig-4x5 (1080x1350) & ig-3x4 (1080x1440) clear and audited");
 
-  /* --- 8. interactive showcase gallery (46 templates x 15 presets) ------ */
+  /* --- 8. interactive showcase gallery --------------------------------- */
   const galHtml = path.join(TMP, "gallery.html");
   const galArgs = ["--photos", PHOTOS, "--out", galHtml].concat(py ? ["--analysis", analysis] : []);
   node("gallery.js", galArgs);
@@ -465,17 +490,20 @@ const ART = [
   const galErrs = [];
   gp.on("pageerror", (e) => galErrs.push(String(e)));
   await gp.goto("file:///" + galHtml.replace(/\\/g, "/"));
-  await gp.waitForFunction(() => window.GALLERY && window.GALLERY.count === 46);
-  const g46 = await gp.evaluate(() => document.querySelectorAll("#gal-grid .gal-card").length);
+  const templateCount = new Set(TEMPLATES.map((slide) => slide.template)).size;
+  await gp.waitForFunction((count) => window.GALLERY && window.GALLERY.count === count, templateCount);
+  const galleryTemplates = await gp.evaluate(() => document.querySelectorAll("#gal-grid .gal-card").length);
   await gp.evaluate(() => window.GALLERY_SET({ preset: "riso", format: "ig-4x5" }));
   await gp.waitForFunction(() => window.GALLERY && window.GALLERY.preset === "riso" && window.GALLERY.format === "ig-4x5");
   await gp.evaluate(() => window.GALLERY_SET({ tab: "presets" }));
-  await gp.waitForFunction(() => window.GALLERY && window.GALLERY.tab === "presets" && window.GALLERY.count === 15);
-  const g15 = await gp.evaluate(() => document.querySelectorAll("#gal-grid .gal-card").length);
+  await gp.waitForFunction((count) => window.GALLERY && window.GALLERY.tab === "presets" && window.GALLERY.count === count, PRESETS.length);
+  const galleryPresets = await gp.evaluate(() => document.querySelectorAll("#gal-grid .gal-card").length);
   await b3.close();
   if (galErrs.length) fail("gallery errors: " + galErrs.join("; "));
-  if (g46 !== 46 || g15 !== 15) fail(`gallery counts mismatch: templates=${g46}, presets=${g15}`);
-  step("gallery.js: 46 templates & 15 presets interactive views rendered with 0 errors");
+  if (galleryTemplates !== templateCount || galleryPresets !== PRESETS.length) {
+    fail(`gallery counts mismatch: templates=${galleryTemplates}, presets=${galleryPresets}`);
+  }
+  step(`gallery.js: ${templateCount} templates & ${PRESETS.length} presets rendered with 0 errors`);
 
   fs.rmSync(TMP, { recursive: true, force: true });
   console.log("OK - " + slides.length + " slides, " + TEMPLATES.length + " template cases, " +

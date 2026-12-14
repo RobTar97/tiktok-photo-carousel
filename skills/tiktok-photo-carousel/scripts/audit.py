@@ -280,6 +280,11 @@ def main():
         c_worst = contrast(text_rgb, worst_bg)
 
         floor = MIN_HEADLINE if b["el"] in ("headline", "highlight") else MIN_BODY
+        if b.get("template") in ("cover-crumb-house", "crumb-house", "cover-atarodo", "atarodo"):
+            if b["el"] in ("headline", "highlight"):
+                floor = 60
+            elif b["el"] in ("sub", "cta", "kicker"):
+                floor = 36
         small = b["fontSize"] < floor
 
         if c_worst < GOOD and b["el"] in ("headline", "sub", "highlight", "edge-label", "annotation"):

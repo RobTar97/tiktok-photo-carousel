@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+- Add shared headline and story guidance, Flyer Carousel title checks, branded footers and format-aware type checks.
+
+- Feature Flyer Carousel with Crumb House and Atarodo, four layouts, 12 code-drawn scenes, two editable example decks and opt-in AI illustration warnings.
+
+- Refine the Pop Archive transparent-portrait variant with larger monochrome cutouts, flat colour grounds and code-drawn printed stickers.
+
+- Refine the Cutout Board transparent-photo variant with one- to four-subject arrangements, foreground layering, and code-drawn paper stickers.
+
+- Add Creator Brief, Cutout Board, Personal Journal, Studio Index and Pop Archive with ten editable layouts and demo decks.
+
+- Add Dream Stack with offline DotGothic16 captions, a framed photo layout and an optional code-drawn CRT bezel.
+
+- Add After Dark, Cutout Press, Studio Manifesto and Doodle Diary with seven editable reference-led layouts, offline display fonts, and examples in the gallery.
+
 ## 3.2.0
 
 Major engine, template, studio, gallery, and pipeline upgrade (still 100% real user photos, video frames, and code-drawn art — zero AI imagery). Also rolls up the five reference-led families (`Sunlit`, `Together`, `Harvest`, `Weekender`, `Dew`) alongside:

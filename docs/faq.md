@@ -2,11 +2,9 @@
 
 ### Does it use AI to make images?
 
-No. Every image is a photo you took, a frame from your own video, or a
-drawing made by code from your photo - contour lines traced from its light,
-halftone dots, ASCII characters, pixel tiles - or a decoration drawn by code
-(pen marks, seals, grids). The agent writes copy and makes design decisions;
-it never generates imagery, and it will not invent scenery.
+The default is your own media or code-drawn artwork. [Flyer Carousel](../skills/tiktok-photo-carousel/references/flyer-carousel.md)
+also supports explicitly requested AI illustrations. The agent warns before generation.
+Declare each generated image with `artworkSource: "ai"` for Studio and export warnings.
 
 ### Then what does the agent actually do?
 
@@ -56,7 +54,7 @@ past about 10; the build warns above 12.
 
 ### What if I do not like any of the three directions?
 
-Say so. Ask for a mix ("A's type with C's colours"), browse all 46 × 15
+Say so. Ask for a mix ("A's type with C's colours"), browse all templates and presets
 combinations locally in `examples/gallery.html` (`npm run gallery`), or supply
 your own reference slideshows to extract a custom preset via the
 [Style-DNA schema](../skills/tiktok-photo-carousel/references/reference-styles.md#style-dna-reference-schema).

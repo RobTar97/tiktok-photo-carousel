@@ -1,0 +1,24 @@
+{
+  "name": "creator-brief",
+  "label": "Creator Brief",
+  "signature": "Video-led creator covers with tightly stacked white type and a paper-backed proof panel.",
+  "theme": {
+    "display": "'Carousel Inter', sans-serif",
+    "text": "'Carousel Inter', sans-serif",
+    "mono": "'Carousel Space Mono', monospace",
+    "displayWeight": 900,
+    "sizeMax": 154,
+    "bg": "#17191B",
+    "ink": "#FFFFFF",
+    "inkDark": "#191919",
+    "paper": "#F5F2EB",
+    "accent": "#ECE8DB",
+    "grain": 0.02,
+    "vignette": 0.15,
+    "highlight": "plain"
+  },
+  "templates": [
+    "cover-creator-brief",
+    "creator-proof-panel"
+  ]
+}

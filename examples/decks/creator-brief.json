@@ -1,0 +1,38 @@
+{
+  "title": "Creator Brief",
+  "photos": "../photos",
+  "theme": {
+    "preset": "creator-brief"
+  },
+  "slides": [
+    {
+      "role": "cover",
+      "template": "cover-creator-brief",
+      "photo": "hallway.jpg",
+      "text": "HOW I FRAME // A WALK",
+      "kicker": "Framing notes",
+      "align": "center",
+      "scrim": 0.86
+    },
+    {
+      "role": "build",
+      "template": "creator-proof-panel",
+      "photo": "hallway.jpg",
+      "photos": [
+        "hallway.jpg",
+        "sea.jpg"
+      ],
+      "text": "Find the // leading lines.",
+      "size": 116,
+      "sub": "Let one line pull the eye into the frame."
+    },
+    {
+      "role": "payoff",
+      "template": "creator-proof-panel",
+      "photo": "sunset.jpg",
+      "text": "Leave room // for the sky.",
+      "size": 116,
+      "sub": "A quiet edge gives the eye somewhere to rest."
+    }
+  ]
+}

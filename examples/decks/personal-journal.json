@@ -1,0 +1,42 @@
+{
+  "title": "Personal Journal",
+  "photos": "../photos",
+  "theme": {
+    "preset": "personal-journal"
+  },
+  "slides": [
+    {
+      "role": "cover",
+      "template": "cover-personal-journal",
+      "photo": "sunset.jpg",
+      "photos": [
+        "sunset.jpg",
+        "sea.jpg"
+      ],
+      "text": "A note from // _a slower day_",
+      "kicker": "From my photo diary",
+      "scrim": 0.81
+    },
+    {
+      "role": "build",
+      "template": "journal-note",
+      "photo": "hallway.jpg",
+      "photos": [
+        "hallway.jpg",
+        "sea.jpg"
+      ],
+      "variant": "notebook",
+      "text": "I took the // _long way_",
+      "sub": "There was time to notice the light.",
+      "scrim": 0.92
+    },
+    {
+      "role": "payoff",
+      "template": "journal-note",
+      "photo": "sea.jpg",
+      "text": "The water // _was enough_",
+      "sub": "A quiet place to end the walk.",
+      "scrim": 0.86
+    }
+  ]
+}
